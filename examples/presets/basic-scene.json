@@ -1,0 +1,30 @@
+{
+  "body": {
+    "schema": 2,
+    "presets": [
+      {
+        "id": "hp-example-forest-scene-v1",
+        "name": "Forest at golden hour",
+        "kind": "scene",
+        "schema": 2,
+        "version": 1,
+        "owns": [
+          "scene",
+          "background",
+          "lighting"
+        ],
+        "rotaries": {
+          "scene": "scene:forest",
+          "background": "background:waterfall%20mist",
+          "lighting": "lighting:golden%20hour%20sunlight"
+        },
+        "chips": [],
+        "notes": "Scene-only preset. Choose an adult subject, age, and render style separately.",
+        "source": "authored",
+        "createdAt": "2026-11-25T00:00:00.000Z",
+        "quarantined": false
+      }
+    ]
+  },
+  "sha256": "4d56110820e465501923e9d1324690b1b4dcbaaee9d7e91dee74ae8c55546bf5"
+}

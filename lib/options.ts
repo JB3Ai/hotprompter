@@ -6,6 +6,7 @@ export type FieldDef = {
   group: string;
   options: string[];
   explicit?: boolean;
+  core?: boolean;
 };
 
 export const EXPLICIT_GROUP = "Adult Explicit (18+)";
@@ -26,7 +27,7 @@ export const GROUPS = [
 
 export const FIELD_DEFS: FieldDef[] = [
   // ---------- Render Style ----------
-  { key: "renderStyle", label: "Art / Render Style", group: "Render Style", options: [
+  { key: "renderStyle", label: "Art / Render Style", group: "Render Style", core: true, options: [
     "photorealistic photograph", "hyperrealistic photo", "cinematic photograph",
     "editorial fashion photograph", "35mm film photograph", "polaroid snapshot",
     "anime illustration (seinen style)", "retro 90s anime style", "manga style",
@@ -34,20 +35,20 @@ export const FIELD_DEFS: FieldDef[] = [
     "3D render (Unreal Engine)", "stylized 3D animated look",
     "cyberpunk concept art", "gothic dark art", "pixel art"
   ]},
-  { key: "persona", label: "Persona", group: "Render Style", options: [
+  { key: "persona", label: "Persona", group: "Render Style", core: true, options: [
     "woman", "man", "androgynous person", "nonbinary person"
   ]},
   { key: "fantasyRace", label: "Race / Species (optional)", group: "Render Style", options: [
     "human", "elf", "dark elf", "orc", "tiefling", "vampire", "angel", "demon",
     "android", "cat-person", "mermaid", "fairy"
   ]},
-  { key: "age", label: "Age (adults only)", group: "Render Style", options: [
-    "21", "25", "30", "35", "40", "45", "50", "55", "60", "65"
+  { key: "age", label: "Age (adults only)", group: "Render Style", core: true, options: [
+    "21", "25", "30", "35", "40", "45", "55"
   ]},
 
   // ---------- Character ----------
   { key: "heritage", label: "Heritage / Country", group: "Character", options: [
-    "Japanese", "Korean", "Chinese", "Thai", "Vietnamese", "Filipino",
+    "American", "european", "Japanese", "Korean", "Chinese", "Thai", "Vietnamese", "Filipino",
     "Indian", "Pakistani", "Iranian", "Turkish", "Egyptian", "Moroccan",
     "Nigerian", "Ethiopian", "Kenyan", "African-American", "Afro-Caribbean",
     "Brazilian", "Mexican", "Colombian", "Argentinian", "Cuban",
@@ -55,7 +56,7 @@ export const FIELD_DEFS: FieldDef[] = [
     "Swedish", "Norwegian", "Danish", "Polish", "Ukrainian", "Russian",
     "Greek", "Australian", "Māori", "Samoan", "Inuit", "Kazakh", "Mongolian"
   ]},
-  { key: "body", label: "Build / Body Type", group: "Character", options: [
+  { key: "body", label: "Build / Body Type", group: "Character", core: true, options: [
     "slim", "lean and toned", "athletic", "muscular", "curvy", "voluptuous",
     "petite", "tall and statuesque", "plus-size", "average build"
   ]},
@@ -69,7 +70,7 @@ export const FIELD_DEFS: FieldDef[] = [
   ]},
 
   // ---------- Hair ----------
-  { key: "hairColor", label: "Hair Color", group: "Hair", options: [
+  { key: "hairColor", label: "Hair Color", group: "Hair", core: true, options: [
     "jet black", "dark brown", "chestnut brown", "auburn", "copper red",
     "bright red", "strawberry blonde", "golden blonde", "ash blonde",
     "platinum blonde", "silver", "grey", "white", "pastel pink",
@@ -82,7 +83,7 @@ export const FIELD_DEFS: FieldDef[] = [
     "buzz cut", "pixie cut", "short", "chin-length bob", "shoulder-length",
     "mid-back length", "waist-length"
   ]},
-  { key: "hairStyle", label: "Hairstyle", group: "Hair", options: [
+  { key: "hairStyle", label: "Hairstyle", group: "Hair", core: true, options: [
     "worn loose", "high ponytail", "low ponytail", "messy bun", "sleek bun",
     "single french braid", "twin braids", "dreadlocks", "afro",
     "undercut", "wolf cut", "layered cut", "hime cut with blunt bangs",
@@ -92,7 +93,7 @@ export const FIELD_DEFS: FieldDef[] = [
   // ---------- Look ----------
   { key: "outfit", label: "Outfit", group: "Look", options: [
     "pajamas", "swimsuit", "gothic fashion", "e-girl fashion", "maid outfit",
-    "nurse outfit", "college casual", "librarian style", "business attire",
+    "nurse outfit","yoga tight sweatpants", "college casual", "librarian style", "business attire",
     "police uniform", "military uniform", "pilot uniform", "chef whites",
     "scientist outfit", "futuristic scientist", "cyberpunk fashion",
     "fantasy outfit", "royal attire", "nun habit", "cowgirl outfit",
@@ -107,7 +108,7 @@ export const FIELD_DEFS: FieldDef[] = [
   ]},
 
   // ---------- Scene & Action ----------
-  { key: "scene", label: "Scene / Location", group: "Scene & Action", options: [
+  { key: "scene", label: "Scene / Location", group: "Scene & Action", core: true, options: [
     "bedroom", "living room", "shower", "disco", "mountain viewpoint", "park",
     "public transport", "fantasy dungeon", "beach", "desert", "swimming pool",
     "city", "graveyard", "restaurant", "dojo", "church", "cave", "casino",
@@ -117,7 +118,7 @@ export const FIELD_DEFS: FieldDef[] = [
     "hot spring", "rooftop terrace", "beach bungalow", "kitchen", "art loft",
     "wine cellar", "chalet", "library", "outdoor lounge", "treehouse", "castle hall"
   ]},
-  { key: "action", label: "Action / Pose", group: "Scene & Action", options: [
+  { key: "action", label: "Action / Pose", group: "Scene & Action", core: true, options: [
     "kneeling", "sitting", "stretching", "lying down", "squatting", "twerking",
     "dancing", "ready to kiss", "kissing", "lying on stomach", "on all fours",
     "arched back", "against the wall", "both legs raised", "one leg raised",
@@ -136,13 +137,13 @@ export const FIELD_DEFS: FieldDef[] = [
   ]},
 
   // ---------- Technical ----------
-  { key: "lighting", label: "Lighting", group: "Technical", options: [
+  { key: "lighting", label: "Lighting", group: "Technical", core: true, options: [
     "golden hour sunlight", "soft window light", "warm low-key lighting",
     "neon rim lighting", "high-key softbox lighting", "overcast diffused light",
     "cool moonlight", "flickering candlelight", "dramatic chiaroscuro",
     "sunset backlight", "blue hour ambient light"
   ]},
-  { key: "camera", label: "Camera / Framing", group: "Technical", options: [
+  { key: "camera", label: "Camera / Framing", group: "Technical", core: true, options: [
     "35mm lens", "50mm lens", "85mm portrait lens", "100mm macro lens",
     "wide-angle lens", "shallow depth of field", "deep focus",
     "cinematic framing", "editorial framing", "symmetrical composition"
@@ -150,7 +151,7 @@ export const FIELD_DEFS: FieldDef[] = [
 
   // ---------- Adult Styling & Camera (18+) ----------
   { key: "wearing", label: "Wearing", group: ADULT_STYLE_GROUP, explicit: true, options: [
-    "naked", "underwear", "lingerie", "stockings", "pantyhose", "towel",
+    "completely naked", "naked", "underwear", "lingerie", "stockings", "pantyhose", "towel",
     "swimsuit", "latex outfit", "dominatrix outfit", "gothic outfit", "e-girl outfit",
     "bunny outfit", "maid outfit", "nurse roleplay outfit", "business attire",
     "police roleplay outfit", "military outfit", "pilot outfit", "fantasy outfit",
@@ -205,13 +206,40 @@ export const FIELD_DEFS: FieldDef[] = [
     "solo portrait", "romantic couple embracing", "intimate couple, consensual adults",
     "passionate kiss", "sensual dance for a partner", "lovers in afterglow, relaxed"
   ]},
-  { key: "adultTheme", label: "Adult Theme", group: EXPLICIT_GROUP, explicit: true, options: [
-    "boudoir photography session", "erotic fine art study", "romantic evening together",
-    "sensual morning light", "candlelit bedroom scene", "luxurious bath scene"
-  ]},
   { key: "composition", label: "Framing / Composition", group: EXPLICIT_GROUP, explicit: true, options: [
     "tasteful crop", "full-body composition", "close-up on expression",
     "over-the-shoulder silhouette", "mirror reflection", "sheet-draped recline"
+  ]},
+  { key: "adultTheme", label: "Scene Premise", group: EXPLICIT_GROUP, explicit: true, options: [
+    "waking up together", "shower together", "undressing for bed",
+    "lazy sunday morning", "coming home from work", "stolen moment",
+    "photoshoot gone further", "massage that escalates", "truth or dare",
+    "skinny dipping", "stuck in the rain", "power cut by candlelight",
+    "snowed in", "last night of the holiday", "reunion after time apart"
+  ]},
+  { key: "genitalDetail", label: "Genital Detail", group: EXPLICIT_GROUP, explicit: true, options: [
+    "visible labia", "pussy close-up", "spread pussy", "wet pussy",
+    "glistening folds", "clit visible", "erect cock", "veiny cock",
+    "circumcised", "uncircumcised", "cock close-up", "balls visible",
+    "cum strings", "dripping", "wetness on thighs"
+  ]},
+  { key: "fluids", label: "Fluids / Mess", group: EXPLICIT_GROUP, explicit: true, options: [
+    "clean", "sweaty skin", "glistening skin", "wet hair", "wet body",
+    "dripping wet", "slick with oil", "baby oil sheen", "drool",
+    "saliva strings", "tears", "runny makeup", "cum on skin",
+    "cum dripping", "squirt", "wet sheets", "steam on skin"
+  ]},
+  { key: "bodyDetail", label: "Body Detail", group: EXPLICIT_GROUP, explicit: true, options: [
+    "visible ribs", "collarbone definition", "hip bones", "soft belly folds",
+    "cellulite", "stretch marks", "tan lines", "bikini tan lines",
+    "goosebumps", "flushed chest", "hard nipples through fabric",
+    "nipples visible", "bouncing breasts", "breasts pressed against a surface",
+    "ass pressed against a surface", "thighs pressed together"
+  ]},
+  { key: "finish", label: "Quality Tail", group: EXPLICIT_GROUP, explicit: true, options: [
+    "high detail", "photoreal skin texture", "sharp focus on the eyes",
+    "professional quality", "8k detail", "film grain", "natural imperfections",
+    "candid feel", "polished retouch", "raw unretouched"
   ]}
 ];
 
@@ -221,10 +249,27 @@ export const EXPLICIT_KEYS = new Set(
 
 export const emptyDraft: Draft = Object.fromEntries(FIELD_DEFS.map((f) => [f.key, ""]));
 
+/** Nude by default; the user opts into clothing via `wearing`. */
+export const defaultDraft: Draft = { ...emptyDraft, wearing: "completely naked" };
+
+const CORE_KEYS = FIELD_DEFS.filter((f) => f.core).map((f) => f.key);
+const SPICE_KEYS = FIELD_DEFS.filter((f) => !f.core).map((f) => f.key);
+
+function pick<T>(list: readonly T[]): T {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+/** Randomises the core fields, then sprinkles a few optional ones. */
 export function randomizeDraft(): Draft {
   const d: Draft = {};
-  for (const f of FIELD_DEFS) {
-    d[f.key] = f.options[Math.floor(Math.random() * f.options.length)];
+  for (const key of CORE_KEYS) {
+    const field = FIELD_DEFS.find((f) => f.key === key);
+    if (field) d[key] = pick(field.options);
+  }
+  const extras = [...SPICE_KEYS].sort(() => Math.random() - 0.5).slice(0, 4);
+  for (const key of extras) {
+    const field = FIELD_DEFS.find((f) => f.key === key);
+    if (field) d[key] = pick(field.options);
   }
   if (d.fantasyRace === "human") d.fantasyRace = "";
   if (d.features === "none") d.features = "";

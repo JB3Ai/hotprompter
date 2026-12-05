@@ -52,3 +52,8 @@ next-env.d.ts
 !.dev.vars.example
 
 !.env.example
+
+# local benchmark captures and separate scratch project
+/bench/
+/raspy-mode-0669/
+*.lnk

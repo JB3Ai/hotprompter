@@ -1,0 +1,2246 @@
+{
+  "source": {
+    "branch": "main",
+    "commit": "8e392be"
+  },
+  "fieldCount": 32,
+  "namedOptionCount": 470,
+  "blankSelectionAvailable": true,
+  "generation": {
+    "imageSizeUI": [
+      {
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "imageDimensionsAPI": {
+      "min": 256,
+      "max": 512,
+      "increment": 16,
+      "widthAndHeightIndependent": true
+    },
+    "steps": {
+      "min": 8,
+      "max": 50,
+      "increment": 1,
+      "default": 12
+    },
+    "requestedCfg": {
+      "min": 1,
+      "max": 6,
+      "increment": 0.1,
+      "default": 1
+    },
+    "resolvedCfg": {
+      "emptyNegative": 1,
+      "nonemptyNegativeRequestedBelow2_5": 3,
+      "otherwise": "requested CFG"
+    },
+    "seed": {
+      "min": 0,
+      "max": 4294967295,
+      "blank": "random"
+    },
+    "negativeGroups": [
+      "qualityFloor",
+      "anatomy",
+      "text",
+      "artifacts"
+    ],
+    "negativePrompt": {
+      "editable": true,
+      "editorMaxCharacters": 1200,
+      "maxTerms": 40,
+      "maxCharacters": 900,
+      "builderEstimatedTokenBudget": 70
+    },
+    "profiles": {
+      "draft": {
+        "label": "Draft",
+        "steps": 12,
+        "cfg": 1,
+        "groups": {
+          "qualityFloor": false,
+          "anatomy": false,
+          "text": false,
+          "artifacts": false
+        }
+      },
+      "balanced": {
+        "label": "Balanced",
+        "steps": 20,
+        "cfg": 2.5,
+        "groups": {
+          "qualityFloor": true,
+          "anatomy": false,
+          "text": false,
+          "artifacts": false
+        }
+      },
+      "final": {
+        "label": "Final",
+        "steps": 30,
+        "cfg": 3.5,
+        "groups": {
+          "qualityFloor": true,
+          "anatomy": true,
+          "text": true,
+          "artifacts": true
+        }
+      }
+    },
+    "fixedWorkflow": {
+      "sampler": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "batchSize": 1
+    },
+    "enhancementProviders": [
+      "ollama",
+      "lmstudio"
+    ],
+    "textModels": "Discovered dynamically; not verified because the dashboard was offline during this inventory."
+  },
+  "presetScopes": {
+    "complete": [
+      "renderStyle",
+      "persona",
+      "fantasyRace",
+      "age",
+      "heritage",
+      "body",
+      "eyeColor",
+      "features",
+      "hairColor",
+      "hairTexture",
+      "hairLength",
+      "hairStyle",
+      "outfit",
+      "mood",
+      "scene",
+      "action",
+      "background",
+      "expression",
+      "lighting",
+      "camera"
+    ],
+    "scene": [
+      "scene",
+      "action",
+      "background",
+      "expression",
+      "lighting"
+    ],
+    "subject": [
+      "persona",
+      "fantasyRace",
+      "age",
+      "heritage",
+      "body",
+      "eyeColor",
+      "features",
+      "hairColor",
+      "hairTexture",
+      "hairLength",
+      "hairStyle",
+      "outfit",
+      "mood"
+    ],
+    "camera": [
+      "renderStyle",
+      "camera"
+    ]
+  },
+  "controls": [
+    {
+      "key": "renderStyle",
+      "label": "Art / Render Style",
+      "group": "Render Style",
+      "options": [
+        "photorealistic photograph",
+        "hyperrealistic photo",
+        "cinematic photograph",
+        "editorial fashion photograph",
+        "35mm film photograph",
+        "polaroid snapshot",
+        "anime illustration (seinen style)",
+        "retro 90s anime style",
+        "manga style",
+        "digital painting",
+        "fantasy oil painting",
+        "watercolor illustration",
+        "3D render (Unreal Engine)",
+        "stylized 3D animated look",
+        "cyberpunk concept art",
+        "gothic dark art",
+        "pixel art"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "photorealistic photograph",
+          "id": "renderStyle:photorealistic%20photograph"
+        },
+        {
+          "value": "hyperrealistic photo",
+          "id": "renderStyle:hyperrealistic%20photo"
+        },
+        {
+          "value": "cinematic photograph",
+          "id": "renderStyle:cinematic%20photograph"
+        },
+        {
+          "value": "editorial fashion photograph",
+          "id": "renderStyle:editorial%20fashion%20photograph"
+        },
+        {
+          "value": "35mm film photograph",
+          "id": "renderStyle:35mm%20film%20photograph"
+        },
+        {
+          "value": "polaroid snapshot",
+          "id": "renderStyle:polaroid%20snapshot"
+        },
+        {
+          "value": "anime illustration (seinen style)",
+          "id": "renderStyle:anime%20illustration%20(seinen%20style)"
+        },
+        {
+          "value": "retro 90s anime style",
+          "id": "renderStyle:retro%2090s%20anime%20style"
+        },
+        {
+          "value": "manga style",
+          "id": "renderStyle:manga%20style"
+        },
+        {
+          "value": "digital painting",
+          "id": "renderStyle:digital%20painting"
+        },
+        {
+          "value": "fantasy oil painting",
+          "id": "renderStyle:fantasy%20oil%20painting"
+        },
+        {
+          "value": "watercolor illustration",
+          "id": "renderStyle:watercolor%20illustration"
+        },
+        {
+          "value": "3D render (Unreal Engine)",
+          "id": "renderStyle:3D%20render%20(Unreal%20Engine)"
+        },
+        {
+          "value": "stylized 3D animated look",
+          "id": "renderStyle:stylized%203D%20animated%20look"
+        },
+        {
+          "value": "cyberpunk concept art",
+          "id": "renderStyle:cyberpunk%20concept%20art"
+        },
+        {
+          "value": "gothic dark art",
+          "id": "renderStyle:gothic%20dark%20art"
+        },
+        {
+          "value": "pixel art",
+          "id": "renderStyle:pixel%20art"
+        }
+      ]
+    },
+    {
+      "key": "persona",
+      "label": "Persona",
+      "group": "Render Style",
+      "options": [
+        "woman",
+        "man",
+        "androgynous person",
+        "nonbinary person"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "woman",
+          "id": "persona:woman"
+        },
+        {
+          "value": "man",
+          "id": "persona:man"
+        },
+        {
+          "value": "androgynous person",
+          "id": "persona:androgynous%20person"
+        },
+        {
+          "value": "nonbinary person",
+          "id": "persona:nonbinary%20person"
+        }
+      ]
+    },
+    {
+      "key": "fantasyRace",
+      "label": "Race / Species (optional)",
+      "group": "Render Style",
+      "options": [
+        "human",
+        "elf",
+        "dark elf",
+        "orc",
+        "tiefling",
+        "vampire",
+        "angel",
+        "demon",
+        "android",
+        "cat-person",
+        "mermaid",
+        "fairy"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "human",
+          "id": "fantasyRace:human"
+        },
+        {
+          "value": "elf",
+          "id": "fantasyRace:elf"
+        },
+        {
+          "value": "dark elf",
+          "id": "fantasyRace:dark%20elf"
+        },
+        {
+          "value": "orc",
+          "id": "fantasyRace:orc"
+        },
+        {
+          "value": "tiefling",
+          "id": "fantasyRace:tiefling"
+        },
+        {
+          "value": "vampire",
+          "id": "fantasyRace:vampire"
+        },
+        {
+          "value": "angel",
+          "id": "fantasyRace:angel"
+        },
+        {
+          "value": "demon",
+          "id": "fantasyRace:demon"
+        },
+        {
+          "value": "android",
+          "id": "fantasyRace:android"
+        },
+        {
+          "value": "cat-person",
+          "id": "fantasyRace:cat-person"
+        },
+        {
+          "value": "mermaid",
+          "id": "fantasyRace:mermaid"
+        },
+        {
+          "value": "fairy",
+          "id": "fantasyRace:fairy"
+        }
+      ]
+    },
+    {
+      "key": "age",
+      "label": "Age (adults only)",
+      "group": "Render Style",
+      "options": [
+        "21",
+        "25",
+        "30",
+        "35",
+        "40",
+        "45",
+        "50",
+        "55",
+        "60",
+        "65"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "21",
+          "id": "age:21"
+        },
+        {
+          "value": "25",
+          "id": "age:25"
+        },
+        {
+          "value": "30",
+          "id": "age:30"
+        },
+        {
+          "value": "35",
+          "id": "age:35"
+        },
+        {
+          "value": "40",
+          "id": "age:40"
+        },
+        {
+          "value": "45",
+          "id": "age:45"
+        },
+        {
+          "value": "50",
+          "id": "age:50"
+        },
+        {
+          "value": "55",
+          "id": "age:55"
+        },
+        {
+          "value": "60",
+          "id": "age:60"
+        },
+        {
+          "value": "65",
+          "id": "age:65"
+        }
+      ]
+    },
+    {
+      "key": "heritage",
+      "label": "Heritage / Country",
+      "group": "Character",
+      "options": [
+        "Japanese",
+        "Korean",
+        "Chinese",
+        "Thai",
+        "Vietnamese",
+        "Filipino",
+        "Indian",
+        "Pakistani",
+        "Iranian",
+        "Turkish",
+        "Egyptian",
+        "Moroccan",
+        "Nigerian",
+        "Ethiopian",
+        "Kenyan",
+        "African-American",
+        "Afro-Caribbean",
+        "Brazilian",
+        "Mexican",
+        "Colombian",
+        "Argentinian",
+        "Cuban",
+        "Italian",
+        "Spanish",
+        "French",
+        "German",
+        "British",
+        "Irish",
+        "Swedish",
+        "Norwegian",
+        "Danish",
+        "Polish",
+        "Ukrainian",
+        "Russian",
+        "Greek",
+        "Australian",
+        "Māori",
+        "Samoan",
+        "Inuit",
+        "Kazakh",
+        "Mongolian"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "Japanese",
+          "id": "heritage:Japanese"
+        },
+        {
+          "value": "Korean",
+          "id": "heritage:Korean"
+        },
+        {
+          "value": "Chinese",
+          "id": "heritage:Chinese"
+        },
+        {
+          "value": "Thai",
+          "id": "heritage:Thai"
+        },
+        {
+          "value": "Vietnamese",
+          "id": "heritage:Vietnamese"
+        },
+        {
+          "value": "Filipino",
+          "id": "heritage:Filipino"
+        },
+        {
+          "value": "Indian",
+          "id": "heritage:Indian"
+        },
+        {
+          "value": "Pakistani",
+          "id": "heritage:Pakistani"
+        },
+        {
+          "value": "Iranian",
+          "id": "heritage:Iranian"
+        },
+        {
+          "value": "Turkish",
+          "id": "heritage:Turkish"
+        },
+        {
+          "value": "Egyptian",
+          "id": "heritage:Egyptian"
+        },
+        {
+          "value": "Moroccan",
+          "id": "heritage:Moroccan"
+        },
+        {
+          "value": "Nigerian",
+          "id": "heritage:Nigerian"
+        },
+        {
+          "value": "Ethiopian",
+          "id": "heritage:Ethiopian"
+        },
+        {
+          "value": "Kenyan",
+          "id": "heritage:Kenyan"
+        },
+        {
+          "value": "African-American",
+          "id": "heritage:African-American"
+        },
+        {
+          "value": "Afro-Caribbean",
+          "id": "heritage:Afro-Caribbean"
+        },
+        {
+          "value": "Brazilian",
+          "id": "heritage:Brazilian"
+        },
+        {
+          "value": "Mexican",
+          "id": "heritage:Mexican"
+        },
+        {
+          "value": "Colombian",
+          "id": "heritage:Colombian"
+        },
+        {
+          "value": "Argentinian",
+          "id": "heritage:Argentinian"
+        },
+        {
+          "value": "Cuban",
+          "id": "heritage:Cuban"
+        },
+        {
+          "value": "Italian",
+          "id": "heritage:Italian"
+        },
+        {
+          "value": "Spanish",
+          "id": "heritage:Spanish"
+        },
+        {
+          "value": "French",
+          "id": "heritage:French"
+        },
+        {
+          "value": "German",
+          "id": "heritage:German"
+        },
+        {
+          "value": "British",
+          "id": "heritage:British"
+        },
+        {
+          "value": "Irish",
+          "id": "heritage:Irish"
+        },
+        {
+          "value": "Swedish",
+          "id": "heritage:Swedish"
+        },
+        {
+          "value": "Norwegian",
+          "id": "heritage:Norwegian"
+        },
+        {
+          "value": "Danish",
+          "id": "heritage:Danish"
+        },
+        {
+          "value": "Polish",
+          "id": "heritage:Polish"
+        },
+        {
+          "value": "Ukrainian",
+          "id": "heritage:Ukrainian"
+        },
+        {
+          "value": "Russian",
+          "id": "heritage:Russian"
+        },
+        {
+          "value": "Greek",
+          "id": "heritage:Greek"
+        },
+        {
+          "value": "Australian",
+          "id": "heritage:Australian"
+        },
+        {
+          "value": "Māori",
+          "id": "heritage:M%C4%81ori"
+        },
+        {
+          "value": "Samoan",
+          "id": "heritage:Samoan"
+        },
+        {
+          "value": "Inuit",
+          "id": "heritage:Inuit"
+        },
+        {
+          "value": "Kazakh",
+          "id": "heritage:Kazakh"
+        },
+        {
+          "value": "Mongolian",
+          "id": "heritage:Mongolian"
+        }
+      ]
+    },
+    {
+      "key": "body",
+      "label": "Build / Body Type",
+      "group": "Character",
+      "options": [
+        "slim",
+        "lean and toned",
+        "athletic",
+        "muscular",
+        "curvy",
+        "voluptuous",
+        "petite",
+        "tall and statuesque",
+        "plus-size",
+        "average build"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "slim",
+          "id": "body:slim"
+        },
+        {
+          "value": "lean and toned",
+          "id": "body:lean%20and%20toned"
+        },
+        {
+          "value": "athletic",
+          "id": "body:athletic"
+        },
+        {
+          "value": "muscular",
+          "id": "body:muscular"
+        },
+        {
+          "value": "curvy",
+          "id": "body:curvy"
+        },
+        {
+          "value": "voluptuous",
+          "id": "body:voluptuous"
+        },
+        {
+          "value": "petite",
+          "id": "body:petite"
+        },
+        {
+          "value": "tall and statuesque",
+          "id": "body:tall%20and%20statuesque"
+        },
+        {
+          "value": "plus-size",
+          "id": "body:plus-size"
+        },
+        {
+          "value": "average build",
+          "id": "body:average%20build"
+        }
+      ]
+    },
+    {
+      "key": "eyeColor",
+      "label": "Eye Color",
+      "group": "Character",
+      "options": [
+        "dark brown",
+        "amber",
+        "hazel",
+        "green",
+        "blue",
+        "grey",
+        "heterochromia (one blue, one gold)",
+        "crimson red",
+        "metallic gold"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "dark brown",
+          "id": "eyeColor:dark%20brown"
+        },
+        {
+          "value": "amber",
+          "id": "eyeColor:amber"
+        },
+        {
+          "value": "hazel",
+          "id": "eyeColor:hazel"
+        },
+        {
+          "value": "green",
+          "id": "eyeColor:green"
+        },
+        {
+          "value": "blue",
+          "id": "eyeColor:blue"
+        },
+        {
+          "value": "grey",
+          "id": "eyeColor:grey"
+        },
+        {
+          "value": "heterochromia (one blue, one gold)",
+          "id": "eyeColor:heterochromia%20(one%20blue%2C%20one%20gold)"
+        },
+        {
+          "value": "crimson red",
+          "id": "eyeColor:crimson%20red"
+        },
+        {
+          "value": "metallic gold",
+          "id": "eyeColor:metallic%20gold"
+        }
+      ]
+    },
+    {
+      "key": "features",
+      "label": "Distinguishing Features",
+      "group": "Character",
+      "options": [
+        "none",
+        "freckles",
+        "beauty mark",
+        "arm tattoos",
+        "full sleeve tattoos",
+        "delicate piercings",
+        "stylish glasses",
+        "subtle scar",
+        "dimples"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "none",
+          "id": "features:none"
+        },
+        {
+          "value": "freckles",
+          "id": "features:freckles"
+        },
+        {
+          "value": "beauty mark",
+          "id": "features:beauty%20mark"
+        },
+        {
+          "value": "arm tattoos",
+          "id": "features:arm%20tattoos"
+        },
+        {
+          "value": "full sleeve tattoos",
+          "id": "features:full%20sleeve%20tattoos"
+        },
+        {
+          "value": "delicate piercings",
+          "id": "features:delicate%20piercings"
+        },
+        {
+          "value": "stylish glasses",
+          "id": "features:stylish%20glasses"
+        },
+        {
+          "value": "subtle scar",
+          "id": "features:subtle%20scar"
+        },
+        {
+          "value": "dimples",
+          "id": "features:dimples"
+        }
+      ]
+    },
+    {
+      "key": "hairColor",
+      "label": "Hair Color",
+      "group": "Hair",
+      "options": [
+        "jet black",
+        "dark brown",
+        "chestnut brown",
+        "auburn",
+        "copper red",
+        "bright red",
+        "strawberry blonde",
+        "golden blonde",
+        "ash blonde",
+        "platinum blonde",
+        "silver",
+        "grey",
+        "white",
+        "pastel pink",
+        "lavender",
+        "violet",
+        "blue",
+        "teal",
+        "mint green",
+        "two-tone black and red"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "jet black",
+          "id": "hairColor:jet%20black"
+        },
+        {
+          "value": "dark brown",
+          "id": "hairColor:dark%20brown"
+        },
+        {
+          "value": "chestnut brown",
+          "id": "hairColor:chestnut%20brown"
+        },
+        {
+          "value": "auburn",
+          "id": "hairColor:auburn"
+        },
+        {
+          "value": "copper red",
+          "id": "hairColor:copper%20red"
+        },
+        {
+          "value": "bright red",
+          "id": "hairColor:bright%20red"
+        },
+        {
+          "value": "strawberry blonde",
+          "id": "hairColor:strawberry%20blonde"
+        },
+        {
+          "value": "golden blonde",
+          "id": "hairColor:golden%20blonde"
+        },
+        {
+          "value": "ash blonde",
+          "id": "hairColor:ash%20blonde"
+        },
+        {
+          "value": "platinum blonde",
+          "id": "hairColor:platinum%20blonde"
+        },
+        {
+          "value": "silver",
+          "id": "hairColor:silver"
+        },
+        {
+          "value": "grey",
+          "id": "hairColor:grey"
+        },
+        {
+          "value": "white",
+          "id": "hairColor:white"
+        },
+        {
+          "value": "pastel pink",
+          "id": "hairColor:pastel%20pink"
+        },
+        {
+          "value": "lavender",
+          "id": "hairColor:lavender"
+        },
+        {
+          "value": "violet",
+          "id": "hairColor:violet"
+        },
+        {
+          "value": "blue",
+          "id": "hairColor:blue"
+        },
+        {
+          "value": "teal",
+          "id": "hairColor:teal"
+        },
+        {
+          "value": "mint green",
+          "id": "hairColor:mint%20green"
+        },
+        {
+          "value": "two-tone black and red",
+          "id": "hairColor:two-tone%20black%20and%20red"
+        }
+      ]
+    },
+    {
+      "key": "hairTexture",
+      "label": "Hair Texture",
+      "group": "Hair",
+      "options": [
+        "straight",
+        "wavy",
+        "curly",
+        "coily",
+        "kinky",
+        "slicked-back"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "straight",
+          "id": "hairTexture:straight"
+        },
+        {
+          "value": "wavy",
+          "id": "hairTexture:wavy"
+        },
+        {
+          "value": "curly",
+          "id": "hairTexture:curly"
+        },
+        {
+          "value": "coily",
+          "id": "hairTexture:coily"
+        },
+        {
+          "value": "kinky",
+          "id": "hairTexture:kinky"
+        },
+        {
+          "value": "slicked-back",
+          "id": "hairTexture:slicked-back"
+        }
+      ]
+    },
+    {
+      "key": "hairLength",
+      "label": "Hair Length",
+      "group": "Hair",
+      "options": [
+        "buzz cut",
+        "pixie cut",
+        "short",
+        "chin-length bob",
+        "shoulder-length",
+        "mid-back length",
+        "waist-length"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "buzz cut",
+          "id": "hairLength:buzz%20cut"
+        },
+        {
+          "value": "pixie cut",
+          "id": "hairLength:pixie%20cut"
+        },
+        {
+          "value": "short",
+          "id": "hairLength:short"
+        },
+        {
+          "value": "chin-length bob",
+          "id": "hairLength:chin-length%20bob"
+        },
+        {
+          "value": "shoulder-length",
+          "id": "hairLength:shoulder-length"
+        },
+        {
+          "value": "mid-back length",
+          "id": "hairLength:mid-back%20length"
+        },
+        {
+          "value": "waist-length",
+          "id": "hairLength:waist-length"
+        }
+      ]
+    },
+    {
+      "key": "hairStyle",
+      "label": "Hairstyle",
+      "group": "Hair",
+      "options": [
+        "worn loose",
+        "high ponytail",
+        "low ponytail",
+        "messy bun",
+        "sleek bun",
+        "single french braid",
+        "twin braids",
+        "dreadlocks",
+        "afro",
+        "undercut",
+        "wolf cut",
+        "layered cut",
+        "hime cut with blunt bangs",
+        "curtain bangs",
+        "side-swept bangs",
+        "top knot"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "worn loose",
+          "id": "hairStyle:worn%20loose"
+        },
+        {
+          "value": "high ponytail",
+          "id": "hairStyle:high%20ponytail"
+        },
+        {
+          "value": "low ponytail",
+          "id": "hairStyle:low%20ponytail"
+        },
+        {
+          "value": "messy bun",
+          "id": "hairStyle:messy%20bun"
+        },
+        {
+          "value": "sleek bun",
+          "id": "hairStyle:sleek%20bun"
+        },
+        {
+          "value": "single french braid",
+          "id": "hairStyle:single%20french%20braid"
+        },
+        {
+          "value": "twin braids",
+          "id": "hairStyle:twin%20braids"
+        },
+        {
+          "value": "dreadlocks",
+          "id": "hairStyle:dreadlocks"
+        },
+        {
+          "value": "afro",
+          "id": "hairStyle:afro"
+        },
+        {
+          "value": "undercut",
+          "id": "hairStyle:undercut"
+        },
+        {
+          "value": "wolf cut",
+          "id": "hairStyle:wolf%20cut"
+        },
+        {
+          "value": "layered cut",
+          "id": "hairStyle:layered%20cut"
+        },
+        {
+          "value": "hime cut with blunt bangs",
+          "id": "hairStyle:hime%20cut%20with%20blunt%20bangs"
+        },
+        {
+          "value": "curtain bangs",
+          "id": "hairStyle:curtain%20bangs"
+        },
+        {
+          "value": "side-swept bangs",
+          "id": "hairStyle:side-swept%20bangs"
+        },
+        {
+          "value": "top knot",
+          "id": "hairStyle:top%20knot"
+        }
+      ]
+    },
+    {
+      "key": "outfit",
+      "label": "Outfit",
+      "group": "Look",
+      "options": [
+        "pajamas",
+        "swimsuit",
+        "gothic fashion",
+        "e-girl fashion",
+        "maid outfit",
+        "nurse outfit",
+        "college casual",
+        "librarian style",
+        "business attire",
+        "police uniform",
+        "military uniform",
+        "pilot uniform",
+        "chef whites",
+        "scientist outfit",
+        "futuristic scientist",
+        "cyberpunk fashion",
+        "fantasy outfit",
+        "royal attire",
+        "nun habit",
+        "cowgirl outfit",
+        "elegant fashion",
+        "glamorous fashion",
+        "party outfit",
+        "dancer outfit",
+        "fitness wear",
+        "tennis outfit",
+        "streetwear",
+        "skater style",
+        "hipster style",
+        "punk style",
+        "rocker style",
+        "biker style",
+        "bohemian style",
+        "vintage fashion",
+        "artist outfit",
+        "traveler outfit"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "pajamas",
+          "id": "outfit:pajamas"
+        },
+        {
+          "value": "swimsuit",
+          "id": "outfit:swimsuit"
+        },
+        {
+          "value": "gothic fashion",
+          "id": "outfit:gothic%20fashion"
+        },
+        {
+          "value": "e-girl fashion",
+          "id": "outfit:e-girl%20fashion"
+        },
+        {
+          "value": "maid outfit",
+          "id": "outfit:maid%20outfit"
+        },
+        {
+          "value": "nurse outfit",
+          "id": "outfit:nurse%20outfit"
+        },
+        {
+          "value": "college casual",
+          "id": "outfit:college%20casual"
+        },
+        {
+          "value": "librarian style",
+          "id": "outfit:librarian%20style"
+        },
+        {
+          "value": "business attire",
+          "id": "outfit:business%20attire"
+        },
+        {
+          "value": "police uniform",
+          "id": "outfit:police%20uniform"
+        },
+        {
+          "value": "military uniform",
+          "id": "outfit:military%20uniform"
+        },
+        {
+          "value": "pilot uniform",
+          "id": "outfit:pilot%20uniform"
+        },
+        {
+          "value": "chef whites",
+          "id": "outfit:chef%20whites"
+        },
+        {
+          "value": "scientist outfit",
+          "id": "outfit:scientist%20outfit"
+        },
+        {
+          "value": "futuristic scientist",
+          "id": "outfit:futuristic%20scientist"
+        },
+        {
+          "value": "cyberpunk fashion",
+          "id": "outfit:cyberpunk%20fashion"
+        },
+        {
+          "value": "fantasy outfit",
+          "id": "outfit:fantasy%20outfit"
+        },
+        {
+          "value": "royal attire",
+          "id": "outfit:royal%20attire"
+        },
+        {
+          "value": "nun habit",
+          "id": "outfit:nun%20habit"
+        },
+        {
+          "value": "cowgirl outfit",
+          "id": "outfit:cowgirl%20outfit"
+        },
+        {
+          "value": "elegant fashion",
+          "id": "outfit:elegant%20fashion"
+        },
+        {
+          "value": "glamorous fashion",
+          "id": "outfit:glamorous%20fashion"
+        },
+        {
+          "value": "party outfit",
+          "id": "outfit:party%20outfit"
+        },
+        {
+          "value": "dancer outfit",
+          "id": "outfit:dancer%20outfit"
+        },
+        {
+          "value": "fitness wear",
+          "id": "outfit:fitness%20wear"
+        },
+        {
+          "value": "tennis outfit",
+          "id": "outfit:tennis%20outfit"
+        },
+        {
+          "value": "streetwear",
+          "id": "outfit:streetwear"
+        },
+        {
+          "value": "skater style",
+          "id": "outfit:skater%20style"
+        },
+        {
+          "value": "hipster style",
+          "id": "outfit:hipster%20style"
+        },
+        {
+          "value": "punk style",
+          "id": "outfit:punk%20style"
+        },
+        {
+          "value": "rocker style",
+          "id": "outfit:rocker%20style"
+        },
+        {
+          "value": "biker style",
+          "id": "outfit:biker%20style"
+        },
+        {
+          "value": "bohemian style",
+          "id": "outfit:bohemian%20style"
+        },
+        {
+          "value": "vintage fashion",
+          "id": "outfit:vintage%20fashion"
+        },
+        {
+          "value": "artist outfit",
+          "id": "outfit:artist%20outfit"
+        },
+        {
+          "value": "traveler outfit",
+          "id": "outfit:traveler%20outfit"
+        }
+      ]
+    },
+    {
+      "key": "mood",
+      "label": "Mood",
+      "group": "Look",
+      "options": [
+        "confident",
+        "romantic",
+        "playful",
+        "mysterious",
+        "dramatic",
+        "sensual",
+        "serene",
+        "melancholic",
+        "empowering",
+        "mischievous",
+        "calm"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "confident",
+          "id": "mood:confident"
+        },
+        {
+          "value": "romantic",
+          "id": "mood:romantic"
+        },
+        {
+          "value": "playful",
+          "id": "mood:playful"
+        },
+        {
+          "value": "mysterious",
+          "id": "mood:mysterious"
+        },
+        {
+          "value": "dramatic",
+          "id": "mood:dramatic"
+        },
+        {
+          "value": "sensual",
+          "id": "mood:sensual"
+        },
+        {
+          "value": "serene",
+          "id": "mood:serene"
+        },
+        {
+          "value": "melancholic",
+          "id": "mood:melancholic"
+        },
+        {
+          "value": "empowering",
+          "id": "mood:empowering"
+        },
+        {
+          "value": "mischievous",
+          "id": "mood:mischievous"
+        },
+        {
+          "value": "calm",
+          "id": "mood:calm"
+        }
+      ]
+    },
+    {
+      "key": "scene",
+      "label": "Scene / Location",
+      "group": "Scene & Action",
+      "options": [
+        "bedroom",
+        "living room",
+        "shower",
+        "disco",
+        "mountain viewpoint",
+        "park",
+        "public transport",
+        "fantasy dungeon",
+        "beach",
+        "desert",
+        "swimming pool",
+        "city",
+        "graveyard",
+        "restaurant",
+        "dojo",
+        "church",
+        "cave",
+        "casino",
+        "pool-table room",
+        "garage",
+        "shopping mall",
+        "castle courtyard",
+        "waterfall",
+        "forest",
+        "inside a car",
+        "airplane cabin",
+        "cinema",
+        "office",
+        "restroom",
+        "jacuzzi",
+        "sauna",
+        "bathroom",
+        "tent",
+        "yacht",
+        "penthouse suite",
+        "hot spring",
+        "rooftop terrace",
+        "beach bungalow",
+        "kitchen",
+        "art loft",
+        "wine cellar",
+        "chalet",
+        "library",
+        "outdoor lounge",
+        "treehouse",
+        "castle hall"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "bedroom",
+          "id": "scene:bedroom"
+        },
+        {
+          "value": "living room",
+          "id": "scene:living%20room"
+        },
+        {
+          "value": "shower",
+          "id": "scene:shower"
+        },
+        {
+          "value": "disco",
+          "id": "scene:disco"
+        },
+        {
+          "value": "mountain viewpoint",
+          "id": "scene:mountain%20viewpoint"
+        },
+        {
+          "value": "park",
+          "id": "scene:park"
+        },
+        {
+          "value": "public transport",
+          "id": "scene:public%20transport"
+        },
+        {
+          "value": "fantasy dungeon",
+          "id": "scene:fantasy%20dungeon"
+        },
+        {
+          "value": "beach",
+          "id": "scene:beach"
+        },
+        {
+          "value": "desert",
+          "id": "scene:desert"
+        },
+        {
+          "value": "swimming pool",
+          "id": "scene:swimming%20pool"
+        },
+        {
+          "value": "city",
+          "id": "scene:city"
+        },
+        {
+          "value": "graveyard",
+          "id": "scene:graveyard"
+        },
+        {
+          "value": "restaurant",
+          "id": "scene:restaurant"
+        },
+        {
+          "value": "dojo",
+          "id": "scene:dojo"
+        },
+        {
+          "value": "church",
+          "id": "scene:church"
+        },
+        {
+          "value": "cave",
+          "id": "scene:cave"
+        },
+        {
+          "value": "casino",
+          "id": "scene:casino"
+        },
+        {
+          "value": "pool-table room",
+          "id": "scene:pool-table%20room"
+        },
+        {
+          "value": "garage",
+          "id": "scene:garage"
+        },
+        {
+          "value": "shopping mall",
+          "id": "scene:shopping%20mall"
+        },
+        {
+          "value": "castle courtyard",
+          "id": "scene:castle%20courtyard"
+        },
+        {
+          "value": "waterfall",
+          "id": "scene:waterfall"
+        },
+        {
+          "value": "forest",
+          "id": "scene:forest"
+        },
+        {
+          "value": "inside a car",
+          "id": "scene:inside%20a%20car"
+        },
+        {
+          "value": "airplane cabin",
+          "id": "scene:airplane%20cabin"
+        },
+        {
+          "value": "cinema",
+          "id": "scene:cinema"
+        },
+        {
+          "value": "office",
+          "id": "scene:office"
+        },
+        {
+          "value": "restroom",
+          "id": "scene:restroom"
+        },
+        {
+          "value": "jacuzzi",
+          "id": "scene:jacuzzi"
+        },
+        {
+          "value": "sauna",
+          "id": "scene:sauna"
+        },
+        {
+          "value": "bathroom",
+          "id": "scene:bathroom"
+        },
+        {
+          "value": "tent",
+          "id": "scene:tent"
+        },
+        {
+          "value": "yacht",
+          "id": "scene:yacht"
+        },
+        {
+          "value": "penthouse suite",
+          "id": "scene:penthouse%20suite"
+        },
+        {
+          "value": "hot spring",
+          "id": "scene:hot%20spring"
+        },
+        {
+          "value": "rooftop terrace",
+          "id": "scene:rooftop%20terrace"
+        },
+        {
+          "value": "beach bungalow",
+          "id": "scene:beach%20bungalow"
+        },
+        {
+          "value": "kitchen",
+          "id": "scene:kitchen"
+        },
+        {
+          "value": "art loft",
+          "id": "scene:art%20loft"
+        },
+        {
+          "value": "wine cellar",
+          "id": "scene:wine%20cellar"
+        },
+        {
+          "value": "chalet",
+          "id": "scene:chalet"
+        },
+        {
+          "value": "library",
+          "id": "scene:library"
+        },
+        {
+          "value": "outdoor lounge",
+          "id": "scene:outdoor%20lounge"
+        },
+        {
+          "value": "treehouse",
+          "id": "scene:treehouse"
+        },
+        {
+          "value": "castle hall",
+          "id": "scene:castle%20hall"
+        }
+      ]
+    },
+    {
+      "key": "action",
+      "label": "Action / Pose",
+      "group": "Scene & Action",
+      "options": [
+        "kneeling",
+        "sitting",
+        "stretching",
+        "lying down",
+        "squatting",
+        "twerking",
+        "dancing",
+        "ready to kiss",
+        "kissing",
+        "lying on stomach",
+        "on all fours",
+        "arched back",
+        "against the wall",
+        "both legs raised",
+        "one leg raised",
+        "sleeping",
+        "mirror selfie",
+        "standing from behind",
+        "looking over the shoulder"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "kneeling",
+          "id": "action:kneeling"
+        },
+        {
+          "value": "sitting",
+          "id": "action:sitting"
+        },
+        {
+          "value": "stretching",
+          "id": "action:stretching"
+        },
+        {
+          "value": "lying down",
+          "id": "action:lying%20down"
+        },
+        {
+          "value": "squatting",
+          "id": "action:squatting"
+        },
+        {
+          "value": "twerking",
+          "id": "action:twerking"
+        },
+        {
+          "value": "dancing",
+          "id": "action:dancing"
+        },
+        {
+          "value": "ready to kiss",
+          "id": "action:ready%20to%20kiss"
+        },
+        {
+          "value": "kissing",
+          "id": "action:kissing"
+        },
+        {
+          "value": "lying on stomach",
+          "id": "action:lying%20on%20stomach"
+        },
+        {
+          "value": "on all fours",
+          "id": "action:on%20all%20fours"
+        },
+        {
+          "value": "arched back",
+          "id": "action:arched%20back"
+        },
+        {
+          "value": "against the wall",
+          "id": "action:against%20the%20wall"
+        },
+        {
+          "value": "both legs raised",
+          "id": "action:both%20legs%20raised"
+        },
+        {
+          "value": "one leg raised",
+          "id": "action:one%20leg%20raised"
+        },
+        {
+          "value": "sleeping",
+          "id": "action:sleeping"
+        },
+        {
+          "value": "mirror selfie",
+          "id": "action:mirror%20selfie"
+        },
+        {
+          "value": "standing from behind",
+          "id": "action:standing%20from%20behind"
+        },
+        {
+          "value": "looking over the shoulder",
+          "id": "action:looking%20over%20the%20shoulder"
+        }
+      ]
+    },
+    {
+      "key": "background",
+      "label": "Background",
+      "group": "Scene & Action",
+      "options": [
+        "blurred city bokeh",
+        "sunset sky",
+        "glowing neon signs",
+        "rain-streaked window",
+        "cherry blossoms",
+        "ocean horizon",
+        "floor-to-ceiling bookshelf",
+        "minimalist concrete wall",
+        "gradient studio backdrop",
+        "warm string lights",
+        "drifting autumn leaves",
+        "starry night sky",
+        "waterfall mist"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "blurred city bokeh",
+          "id": "background:blurred%20city%20bokeh"
+        },
+        {
+          "value": "sunset sky",
+          "id": "background:sunset%20sky"
+        },
+        {
+          "value": "glowing neon signs",
+          "id": "background:glowing%20neon%20signs"
+        },
+        {
+          "value": "rain-streaked window",
+          "id": "background:rain-streaked%20window"
+        },
+        {
+          "value": "cherry blossoms",
+          "id": "background:cherry%20blossoms"
+        },
+        {
+          "value": "ocean horizon",
+          "id": "background:ocean%20horizon"
+        },
+        {
+          "value": "floor-to-ceiling bookshelf",
+          "id": "background:floor-to-ceiling%20bookshelf"
+        },
+        {
+          "value": "minimalist concrete wall",
+          "id": "background:minimalist%20concrete%20wall"
+        },
+        {
+          "value": "gradient studio backdrop",
+          "id": "background:gradient%20studio%20backdrop"
+        },
+        {
+          "value": "warm string lights",
+          "id": "background:warm%20string%20lights"
+        },
+        {
+          "value": "drifting autumn leaves",
+          "id": "background:drifting%20autumn%20leaves"
+        },
+        {
+          "value": "starry night sky",
+          "id": "background:starry%20night%20sky"
+        },
+        {
+          "value": "waterfall mist",
+          "id": "background:waterfall%20mist"
+        }
+      ]
+    },
+    {
+      "key": "expression",
+      "label": "Expression",
+      "group": "Scene & Action",
+      "options": [
+        "neutral",
+        "happy",
+        "laughing",
+        "shy",
+        "serious",
+        "sad",
+        "angry",
+        "flirty",
+        "exhausted",
+        "shocked"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "neutral",
+          "id": "expression:neutral"
+        },
+        {
+          "value": "happy",
+          "id": "expression:happy"
+        },
+        {
+          "value": "laughing",
+          "id": "expression:laughing"
+        },
+        {
+          "value": "shy",
+          "id": "expression:shy"
+        },
+        {
+          "value": "serious",
+          "id": "expression:serious"
+        },
+        {
+          "value": "sad",
+          "id": "expression:sad"
+        },
+        {
+          "value": "angry",
+          "id": "expression:angry"
+        },
+        {
+          "value": "flirty",
+          "id": "expression:flirty"
+        },
+        {
+          "value": "exhausted",
+          "id": "expression:exhausted"
+        },
+        {
+          "value": "shocked",
+          "id": "expression:shocked"
+        }
+      ]
+    },
+    {
+      "key": "lighting",
+      "label": "Lighting",
+      "group": "Technical",
+      "options": [
+        "golden hour sunlight",
+        "soft window light",
+        "warm low-key lighting",
+        "neon rim lighting",
+        "high-key softbox lighting",
+        "overcast diffused light",
+        "cool moonlight",
+        "flickering candlelight",
+        "dramatic chiaroscuro",
+        "sunset backlight",
+        "blue hour ambient light"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "golden hour sunlight",
+          "id": "lighting:golden%20hour%20sunlight"
+        },
+        {
+          "value": "soft window light",
+          "id": "lighting:soft%20window%20light"
+        },
+        {
+          "value": "warm low-key lighting",
+          "id": "lighting:warm%20low-key%20lighting"
+        },
+        {
+          "value": "neon rim lighting",
+          "id": "lighting:neon%20rim%20lighting"
+        },
+        {
+          "value": "high-key softbox lighting",
+          "id": "lighting:high-key%20softbox%20lighting"
+        },
+        {
+          "value": "overcast diffused light",
+          "id": "lighting:overcast%20diffused%20light"
+        },
+        {
+          "value": "cool moonlight",
+          "id": "lighting:cool%20moonlight"
+        },
+        {
+          "value": "flickering candlelight",
+          "id": "lighting:flickering%20candlelight"
+        },
+        {
+          "value": "dramatic chiaroscuro",
+          "id": "lighting:dramatic%20chiaroscuro"
+        },
+        {
+          "value": "sunset backlight",
+          "id": "lighting:sunset%20backlight"
+        },
+        {
+          "value": "blue hour ambient light",
+          "id": "lighting:blue%20hour%20ambient%20light"
+        }
+      ]
+    },
+    {
+      "key": "camera",
+      "label": "Camera / Framing",
+      "group": "Technical",
+      "options": [
+        "35mm lens",
+        "50mm lens",
+        "85mm portrait lens",
+        "100mm macro lens",
+        "wide-angle lens",
+        "shallow depth of field",
+        "deep focus",
+        "cinematic framing",
+        "editorial framing",
+        "symmetrical composition"
+      ],
+      "adultOnly": false,
+      "presetLibrarySupported": true,
+      "optionIds": [
+        {
+          "value": "35mm lens",
+          "id": "camera:35mm%20lens"
+        },
+        {
+          "value": "50mm lens",
+          "id": "camera:50mm%20lens"
+        },
+        {
+          "value": "85mm portrait lens",
+          "id": "camera:85mm%20portrait%20lens"
+        },
+        {
+          "value": "100mm macro lens",
+          "id": "camera:100mm%20macro%20lens"
+        },
+        {
+          "value": "wide-angle lens",
+          "id": "camera:wide-angle%20lens"
+        },
+        {
+          "value": "shallow depth of field",
+          "id": "camera:shallow%20depth%20of%20field"
+        },
+        {
+          "value": "deep focus",
+          "id": "camera:deep%20focus"
+        },
+        {
+          "value": "cinematic framing",
+          "id": "camera:cinematic%20framing"
+        },
+        {
+          "value": "editorial framing",
+          "id": "camera:editorial%20framing"
+        },
+        {
+          "value": "symmetrical composition",
+          "id": "camera:symmetrical%20composition"
+        }
+      ]
+    },
+    {
+      "key": "wearing",
+      "label": "Wearing",
+      "group": "Adult Styling & Camera (18+)",
+      "explicit": true,
+      "options": [
+        "naked",
+        "underwear",
+        "lingerie",
+        "stockings",
+        "pantyhose",
+        "towel",
+        "swimsuit",
+        "latex outfit",
+        "dominatrix outfit",
+        "gothic outfit",
+        "e-girl outfit",
+        "bunny outfit",
+        "maid outfit",
+        "nurse roleplay outfit",
+        "business attire",
+        "police roleplay outfit",
+        "military outfit",
+        "pilot outfit",
+        "fantasy outfit",
+        "royal attire",
+        "nun roleplay outfit",
+        "cowgirl outfit",
+        "elegant outfit",
+        "glamorous outfit",
+        "party outfit",
+        "dancer outfit",
+        "fitness outfit"
+      ],
+      "adultOnly": true,
+      "presetLibrarySupported": false,
+      "optionIds": null
+    },
+    {
+      "key": "cameraAngle",
+      "label": "Camera Angle",
+      "group": "Adult Styling & Camera (18+)",
+      "explicit": true,
+      "options": [
+        "eye level",
+        "low angle",
+        "high angle",
+        "POV",
+        "over-the-shoulder",
+        "close-up",
+        "medium shot",
+        "full body",
+        "side profile",
+        "selfie",
+        "top-down",
+        "focus blur",
+        "cinematic framing"
+      ],
+      "adultOnly": true,
+      "presetLibrarySupported": false,
+      "optionIds": null
+    },
+    {
+      "key": "breastSize",
+      "label": "Breast Size",
+      "group": "Adult Styling & Camera (18+)",
+      "explicit": true,
+      "options": [
+        "small breasts",
+        "medium breasts",
+        "large breasts",
+        "extra-large breasts",
+        "very large breasts"
+      ],
+      "adultOnly": true,
+      "presetLibrarySupported": false,
+      "optionIds": null
+    },
+    {
+      "key": "buttSize",
+      "label": "Butt Size",
+      "group": "Adult Styling & Camera (18+)",
+      "explicit": true,
+      "options": [
+        "small butt",
+        "slim butt",
+        "athletic butt",
+        "firm butt",
+        "large butt",
+        "very large butt"
+      ],
+      "adultOnly": true,
+      "presetLibrarySupported": false,
+      "optionIds": null
+    },
+    {
+      "key": "adultAction",
+      "label": "Adult Act / Pose",
+      "group": "Adult Theme & Personality (18+)",
+      "explicit": true,
+      "options": [
+        "breast reveal",
+        "breast grab",
+        "squeezing breasts",
+        "spreading buttocks",
+        "spreading vulva",
+        "fingering",
+        "squirting",
+        "riding a dildo",
+        "striptease",
+        "lap dance",
+        "footjob",
+        "handjob",
+        "oral sex while kneeling",
+        "deep throat",
+        "titjob",
+        "facial",
+        "creampie",
+        "ejaculate on body",
+        "bukkake",
+        "gangbang",
+        "missionary position",
+        "mating press",
+        "doggystyle",
+        "cowgirl position",
+        "reverse cowgirl",
+        "squatting on top",
+        "spooning",
+        "anal sex",
+        "69 position",
+        "facesitting",
+        "rimming",
+        "fingered by partner"
+      ],
+      "adultOnly": true,
+      "presetLibrarySupported": false,
+      "optionIds": null
+    },
+    {
+      "key": "additionalTheme",
+      "label": "Additional Theme",
+      "group": "Adult Theme & Personality (18+)",
+      "explicit": true,
+      "options": [
+        "consensual BDSM",
+        "brat taming roleplay",
+        "breeding fantasy",
+        "cuckolding fantasy",
+        "femdom",
+        "foot fetish",
+        "furry fantasy",
+        "trans / futanari fantasy",
+        "guided masturbation",
+        "lesbian scene",
+        "lingerie fantasy",
+        "RPG fantasy",
+        "goth fantasy",
+        "mafia fantasy",
+        "travel romance"
+      ],
+      "adultOnly": true,
+      "presetLibrarySupported": false,
+      "optionIds": null
+    },
+    {
+      "key": "relationshipDynamic",
+      "label": "Relationship / Scenario",
+      "group": "Adult Theme & Personality (18+)",
+      "explicit": true,
+      "options": [
+        "best friends",
+        "coworkers",
+        "girlfriends",
+        "gym partners",
+        "long-distance partners",
+        "neighbors",
+        "roommates",
+        "first date",
+        "holiday getaway",
+        "outdoor adventure",
+        "workplace crush",
+        "coffee-shop date",
+        "cozy night in"
+      ],
+      "adultOnly": true,
+      "presetLibrarySupported": false,
+      "optionIds": null
+    },
+    {
+      "key": "personality",
+      "label": "Personality",
+      "group": "Adult Theme & Personality (18+)",
+      "explicit": true,
+      "options": [
+        "surprise me",
+        "seductive",
+        "playful",
+        "dominant",
+        "submissive",
+        "passionate",
+        "loyal",
+        "mysterious",
+        "kinky",
+        "rebellious",
+        "adventurous",
+        "sweet",
+        "shy",
+        "empathetic",
+        "creative",
+        "quirky",
+        "witty",
+        "nerdy"
+      ],
+      "adultOnly": true,
+      "presetLibrarySupported": false,
+      "optionIds": null
+    },
+    {
+      "key": "nudityLevel",
+      "label": "Nudity Level",
+      "group": "Adult Explicit (18+)",
+      "explicit": true,
+      "options": [
+        "fully clothed",
+        "lingerie / boudoir attire",
+        "implied nudity, strategically covered",
+        "partial nudity",
+        "full nudity, artistic",
+        "full nudity, natural"
+      ],
+      "adultOnly": true,
+      "presetLibrarySupported": false,
+      "optionIds": null
+    },
+    {
+      "key": "intimacy",
+      "label": "Intimacy Context",
+      "group": "Adult Explicit (18+)",
+      "explicit": true,
+      "options": [
+        "solo portrait",
+        "romantic couple embracing",
+        "intimate couple, consensual adults",
+        "passionate kiss",
+        "sensual dance for a partner",
+        "lovers in afterglow, relaxed"
+      ],
+      "adultOnly": true,
+      "presetLibrarySupported": false,
+      "optionIds": null
+    },
+    {
+      "key": "adultTheme",
+      "label": "Adult Theme",
+      "group": "Adult Explicit (18+)",
+      "explicit": true,
+      "options": [
+        "boudoir photography session",
+        "erotic fine art study",
+        "romantic evening together",
+        "sensual morning light",
+        "candlelit bedroom scene",
+        "luxurious bath scene"
+      ],
+      "adultOnly": true,
+      "presetLibrarySupported": false,
+      "optionIds": null
+    },
+    {
+      "key": "composition",
+      "label": "Framing / Composition",
+      "group": "Adult Explicit (18+)",
+      "explicit": true,
+      "options": [
+        "tasteful crop",
+        "full-body composition",
+        "close-up on expression",
+        "over-the-shoulder silhouette",
+        "mirror reflection",
+        "sheet-draped recline"
+      ],
+      "adultOnly": true,
+      "presetLibrarySupported": false,
+      "optionIds": null
+    }
+  ]
+}
