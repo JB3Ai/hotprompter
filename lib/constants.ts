@@ -7,7 +7,7 @@ export const SUBJECT_KEYS = ["persona", "age", "fantasyRace"] as const;
 
 /** Values omitted when building the prompt. */
 export const NULL_VALUES = new Set([
-  "none", "no props", "clean", "human", "no tattoos", "no piercings",
+  "surprise me", "none", "no props", "clean", "human", "no tattoos", "no piercings",
   "no glasses", "no freckles", "no body hair", "barefoot"
 ]);
 

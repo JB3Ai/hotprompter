@@ -43,6 +43,6 @@ The Worker is a separate deployment from the PC tunnel. Cloudflare Workers canno
 - [Preset Library import guide](docs/preset-library-import-guide.md)
 - [Example preset upload](examples/presets/basic-scene.json)
 
-The field catalogue and prompt builder are in `lib/options.ts`, `lib/prompt-fields.ts`, `lib/prompt.ts` and `lib/prompt-rules.ts`. Negative generation presets and validation are in `lib/negative.ts`.
+The shared field catalogue is in `lib/options.ts`; `lib/fieldDefs.ts` re-exports it. Prompt generation and conflict rules are in `lib/prompt.ts` and `lib/prompt-rules.ts`. Negative generation presets and validation are in `lib/negative.ts`.
 
 Keep credentials in local environment files or managed secrets. Local model files, runtime data and benchmark artifacts are not release assets.

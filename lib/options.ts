@@ -158,10 +158,11 @@ export const FIELD_DEFS: FieldDef[] = [
     "royal attire", "nun roleplay outfit", "cowgirl outfit", "elegant outfit",
     "glamorous outfit", "party outfit", "dancer outfit", "fitness outfit"
   ]},
-  { key: "cameraAngle", label: "Camera Angle", group: ADULT_STYLE_GROUP, explicit: true, options: [
+  { key: "cameraAngle", label: "Camera Angle", group: ADULT_STYLE_GROUP, options: [
     "eye level", "low angle", "high angle", "POV", "over-the-shoulder",
-    "close-up", "medium shot", "full body", "side profile", "selfie",
-    "top-down", "focus blur", "cinematic framing"
+    "close-up", "medium shot", "full body", "cowboy shot", "extreme close-up",
+    "extreme wide shot", "macro detail",
+    "side profile", "selfie", "top-down", "focus blur", "cinematic framing"
   ]},
   { key: "breastSize", label: "Breast Size", group: ADULT_STYLE_GROUP, explicit: true, options: [
     "small breasts", "medium breasts", "large breasts", "extra-large breasts", "very large breasts"
@@ -236,7 +237,7 @@ export const FIELD_DEFS: FieldDef[] = [
     "nipples visible", "bouncing breasts", "breasts pressed against a surface",
     "ass pressed against a surface", "thighs pressed together"
   ]},
-  { key: "finish", label: "Quality Tail", group: EXPLICIT_GROUP, explicit: true, options: [
+  { key: "finish", label: "Quality Tail", group: EXPLICIT_GROUP, options: [
     "high detail", "photoreal skin texture", "sharp focus on the eyes",
     "professional quality", "8k detail", "film grain", "natural imperfections",
     "candid feel", "polished retouch", "raw unretouched"
