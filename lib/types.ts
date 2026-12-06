@@ -6,4 +6,5 @@ export type FieldDef = {
   group: string;
   options: string[];
   explicit?: boolean;
+  core?: boolean;
 };

@@ -31,14 +31,7 @@ export const GROUPS = [
   EXPLICIT_GROUP
 ] as const;
 
-/** Keys consumed by buildPrompt's subject clause instead of the generic walk. */
-export const SUBJECT_KEYS = ["persona", "age", "fantasyRace"] as const;
-
-/** Values that carry no information and are dropped from the prompt. */
-export const NULL_VALUES = new Set([
-  "none", "no props", "clean", "human", "no tattoos", "no piercings",
-  "no glasses", "no freckles", "no body hair", "barefoot"
-]);
+export { SUBJECT_KEYS, NULL_VALUES } from "./constants";
 
 export const FIELD_DEFS: FieldDef[] = [
   // ---------- Render Style ----------
