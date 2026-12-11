@@ -24,25 +24,7 @@ export type Rule = {
 };
 
 export const RULES: Rule[] = [
-  // bare states own the wardrobe axis
-  { when: { key: "wearing", values: ["completely naked", "naked"] },
-    suppress: ["nudityLevel", "outfit"] },
-  { when: { key: "wearing", values: ["underwear", "lingerie"] },
-    suppress: ["outfit"] },
-  // nudity level is redundant once bare
-  { when: { key: "nudityLevel", values: ["full nudity, artistic", "full nudity, natural"] },
-    suppress: ["outfit"] },
-  // clothed hides genitalia
-  { when: { key: "nudityLevel", values: ["fully clothed", "lingerie / boudoir attire"] },
-    suppress: ["genitalDetail"] },
-  // hair length owns the hair axis
+  { when: { key: "attire", values: ["fully clothed", "lingerie / boudoir attire"] }, suppress: ["genitalDetail"] },
   { when: { key: "hairLength", values: ["buzz cut", "pixie cut"] }, suppress: ["hairStyle"] },
-  // no chest descriptors
   { when: { key: "persona", values: ["man"] }, suppress: ["breastSize"] },
-  // the act implies the state of dress
-  { when: { key: "adultAction", values: ["striptease"] }, suppress: ["wearing", "nudityLevel"] },
-  { when: { key: "adultTheme", values: ["undressing for bed"] }, suppress: ["wearing"] },
-  // genital detail is invisible in a full-body frame
-  { when: { key: "cameraAngle", values: ["full body", "extreme wide shot"] },
-    suppress: ["genitalDetail", "bodyDetail"] },
 ];

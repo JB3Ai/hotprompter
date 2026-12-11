@@ -41,7 +41,7 @@ export async function POST(req:Request){
         let choices:string[]=[""];
         if(body.action==="variants"){
           const count=Number(body.count);if(!Number.isInteger(count)||count<2||count>6||!keysForKind(parent.kind).includes(body.key))throw new Error("Choose one owned key and 2–6 variants.");
-          const field=FIELD_DEFS.find(field=>!field.explicit && field.key===body.key);
+          const field=FIELD_DEFS.find(field=>field.key===body.key);
           choices=(field?.options ?? []).filter(value=>optionId(body.key,value)!==parent.rotaries[body.key]).slice(0,count);
           if(choices.length!==count)throw new Error("This control has too few distinct options.");
         }

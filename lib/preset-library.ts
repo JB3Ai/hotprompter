@@ -1,4 +1,5 @@
-import { FIELD_DEFS, type Draft } from "./options";
+import { FIELD_DEFS, migrateDraft, migrateFieldKey, type Draft } from "./options";
+import { SUBJECT_GROUP, LOOK_GROUP, SCENE_GROUP } from "./constants";
 import type { PresetKind } from "./provenance";
 
 export type LibraryPreset = {
@@ -10,14 +11,50 @@ export type LibraryPreset = {
 export const LIBRARY_KINDS: PresetKind[] = ["complete", "scene", "subject", "camera"];
 const safeFields = FIELD_DEFS.filter(field => !field.explicit);
 export function keysForKind(kind: PresetKind): string[] {
-  if (kind === "complete") return safeFields.map(field => field.key);
-  return safeFields.filter(field => kind === "scene" ? ["scene", "background", "lighting", "action", "expression"].includes(field.key)
-    : kind === "camera" ? ["camera", "renderStyle"].includes(field.key)
-    : !["scene", "background", "lighting", "action", "expression", "camera", "renderStyle"].includes(field.key)).map(field => field.key);
+  if (kind === "complete") return FIELD_DEFS.map(field => field.key);
+  const group = kind === "scene" ? SCENE_GROUP : kind === "camera" ? LOOK_GROUP : SUBJECT_GROUP;
+  return safeFields.filter(field => field.group === group).map(field => field.key);
+}
+
+/** Migrate encoded controls on read without changing identity or broadening ownership. */
+export function migrateLibraryPreset(preset: LibraryPreset): LibraryPreset {
+  if (preset.schema !== 2 || !LIBRARY_KINDS.includes(preset.kind)) return preset;
+  const allowed = new Set(keysForKind(preset.kind));
+  let lostSelection = false;
+  const decode = (key: string, id: string): string | undefined => {
+    if (typeof id !== "string" || !id.startsWith(`${key}:`)) return undefined;
+    try { return decodeURIComponent(id.slice(key.length + 1)); } catch { return undefined; }
+  };
+  const owns = [...new Set(preset.owns.map(migrateFieldKey).filter((key): key is string => key !== undefined && allowed.has(key)))];
+  const decoded: Draft = {};
+  for (const [key, id] of Object.entries(preset.rotaries)) {
+    const value = decode(key, id);
+    if (value !== undefined) decoded[key] = value;
+    else lostSelection = true;
+  }
+  const migrated = migrateDraft(decoded);
+  const rotaries: Record<string, string> = {};
+  for (const [key, value] of Object.entries(migrated)) {
+    if (owns.includes(key)) rotaries[key] = optionId(key, value);
+  }
+  for (const [key, value] of Object.entries(decoded)) {
+    const canonical = migrateFieldKey(key);
+    if (!canonical || !owns.includes(canonical) || migrated[canonical] !== value) lostSelection = true;
+  }
+  const chips: string[] = [];
+  for (const id of preset.chips) {
+    const key = id.split(":", 1)[0];
+    const value = decode(key, id);
+    const entries = value === undefined ? [] : Object.entries(migrateDraft({ [key]: value }));
+    const entry = entries.find(([canonical]) => owns.includes(canonical));
+    if (entry) chips.push(optionId(entry[0], entry[1]));
+    else lostSelection = true;
+  }
+  return { ...preset, owns, rotaries, chips: [...new Set(chips)], quarantined: preset.quarantined || lostSelection };
 }
 export function optionId(key: string, value: string): string { return `${key}:${encodeURIComponent(value)}`; }
 export function optionValue(key: string, id: string): string | null {
-  const field = safeFields.find(field => field.key === key);
+  const field = FIELD_DEFS.find(field => field.key === key);
   return field?.options.find(value => optionId(key, value) === id) ?? null;
 }
 export function presetValues(preset: LibraryPreset): Draft {
@@ -49,7 +86,7 @@ export function validateLibraryPreset(raw: unknown): LibraryPreset {
 }
 export function capturePreset(draft: Draft, kind: PresetKind): Pick<LibraryPreset, "owns" | "rotaries" | "chips"> {
   const owns = keysForKind(kind);
-  const rotaries = Object.fromEntries(owns.filter(key => draft[key] && safeFields.find(field => field.key === key)?.options.includes(draft[key])).map(key => [key, optionId(key, draft[key])]));
+  const rotaries = Object.fromEntries(owns.filter(key => draft[key] && FIELD_DEFS.find(field => field.key === key)?.options.includes(draft[key])).map(key => [key, optionId(key, draft[key])]));
   return { owns, rotaries, chips: [] };
 }
 export function mergePresetStack(stack: LibraryPreset[], manual: Draft, locks: string[] = [], current: Draft = {}) {

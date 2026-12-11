@@ -1,11 +1,27 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { sanitizeDraft } from "@/lib/options";
+import { migrateDraft, sanitizeDraft } from "@/lib/options";
 import { buildPrompt, validatePrompt } from "@/lib/prompt";
 
 export async function GET() {
   const presets = await prisma.preset.findMany({ orderBy: { createdAt: "desc" } });
-  return NextResponse.json({ presets });
+  try {
+    const migrated = presets.map(preset => {
+      const stored: unknown = JSON.parse(preset.draft);
+      if (!stored || typeof stored !== "object" || Array.isArray(stored)
+        || Object.values(stored).some(value => typeof value !== "string")) {
+        throw new Error("Stored preset draft is invalid.");
+      }
+      const draft = migrateDraft(stored as Record<string, string>);
+      const prompt = buildPrompt(draft, { allowExplicit: true });
+      const validation = validatePrompt(prompt);
+      if (!validation.allowed) throw new Error(validation.reason ?? "Stored preset failed validation.");
+      return { ...preset, draft: JSON.stringify(draft), prompt };
+    });
+    return NextResponse.json({ presets: migrated });
+  } catch {
+    return NextResponse.json({ error: "A stored preset could not be migrated or validated." }, { status: 500 });
+  }
 }
 
 export async function POST(req: Request) {

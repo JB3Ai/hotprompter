@@ -3,7 +3,8 @@
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import type { DashboardStatusResponse } from "@/lib/dashboard-contract";
-import { GROUPS, EXPLICIT_GROUP, ADULT_STYLE_GROUP, ADULT_THEME_GROUP, EXPLICIT_KEYS, FIELD_DEFS, emptyDraft, randomizeDraft, hasExplicitSelections, type Draft } from "@/lib/options";
+import { EXPLICIT_KEYS, FIELD_DEFS, emptyDraft, randomizeDraft, hasExplicitSelections, type Draft } from "@/lib/options";
+import { GROUPS, SUBJECT_GROUP, EXPLICIT_GROUP, LOOK_GROUP, SCENE_GROUP } from "@/lib/constants";
 import { buildPrompt, validatePrompt, type ValidationResult } from "@/lib/prompt";
 import { buildNegativePrompt, GENERATION_PRESETS, validateNegativePrompt, type GenerationPresetId, type NegativeGroups } from "@/lib/negative";
 import PresetsPanel from "../presets-panel";
@@ -287,10 +288,17 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
   function renderFieldGroup(group: (typeof GROUPS)[number]) {
     return (
       <details key={group} className="field-group" open><summary>{group}</summary>
-        <div className="rotary-grid">{FIELD_DEFS.filter((field) => field.group === group).map((field) => <div key={field.key}><RotaryField id={`prompt-${field.key}`} label={field.label} value={draft[field.key]} options={field.options} onChange={(value) => { manualDraftRef.current[field.key]=value;setDraft((previous) => ({ ...previous, [field.key]: value })); setPromptSource("controls"); }} /><button type="button" className="control-pin" aria-pressed={lockedKeys.includes(field.key)} aria-label={`${lockedKeys.includes(field.key)?'Unpin':'Pin'} ${field.label}`} onClick={()=>onToggleKey(field.key)}>{lockedKeys.includes(field.key)?'Pinned':'Pin'}</button></div>)}</div>
+        <div className="rotary-grid">{FIELD_DEFS.filter((field) => field.group === group && (explicitMode || !field.explicit)).map((field) => <div key={field.key}><RotaryField id={`prompt-${field.key}`} label={field.label} value={draft[field.key]} options={field.options} onChange={(value) => { manualDraftRef.current[field.key]=value;setDraft((previous) => ({ ...previous, [field.key]: value })); setPromptSource("controls"); }} /><button type="button" className="control-pin" aria-pressed={lockedKeys.includes(field.key)} aria-label={`${lockedKeys.includes(field.key)?'Unpin':'Pin'} ${field.label}`} onClick={()=>onToggleKey(field.key)}>{lockedKeys.includes(field.key)?'Pinned':'Pin'}</button></div>)}</div>
       </details>
     );
   }
+
+  const groupEnabled = {
+    [SUBJECT_GROUP]: true,
+    [EXPLICIT_GROUP]: explicitMode,
+    [LOOK_GROUP]: true,
+    [SCENE_GROUP]: true,
+  };
 
   return (
     <div className="prompt-workspace">
@@ -350,14 +358,9 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
           <div className="row-between"><div><p className="eyebrow">Prompt controls</p><h2>Build with controls</h2></div><button type="button" className="btn" onClick={() => { const next=randomizeDraft();for(const key of lockedKeys)next[key]=draft[key];manualDraftRef.current={...next};setDraft(next);setPromptSource("controls"); }}>Randomize</button></div>
           <label className="check-row warn"><input type="checkbox" checked={explicitMode} onChange={(event) => { const on = event.target.checked; setExplicitMode(on); setPromptSource("controls"); if (!on) { const clean = { ...draft }; for (const key of EXPLICIT_KEYS) clean[key] = ""; setDraft(clean); } }} /><span>Enable explicit content options (18+)</span></label>
           <div className="control-groups">
-            {renderFieldGroup("Render Style")}
-            {renderFieldGroup("Character")}
-            {renderFieldGroup("Hair")}
-            <div className="control-group-stack">{renderFieldGroup("Look")}{renderFieldGroup("Technical")}</div>
-            {renderFieldGroup("Scene & Action")}
-            {explicitMode ? renderFieldGroup(ADULT_STYLE_GROUP) : <ReservedControlGroup label="Adult Styling & Camera" />}
-            {explicitMode ? renderFieldGroup(EXPLICIT_GROUP) : <div className="explicit-space-note">Enable 18+ controls to display the Adult Explicit group here.</div>}
-            {explicitMode ? renderFieldGroup(ADULT_THEME_GROUP) : <ReservedControlGroup label="Adult Theme & Personality" />}
+            {GROUPS.map((group) => groupEnabled[group]
+              ? renderFieldGroup(group)
+              : <ReservedControlGroup key={group} label={group} />)}
           </div>
         </section>
 

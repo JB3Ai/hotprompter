@@ -1,13 +1,16 @@
 import path from "node:path";
 import { mkdir, readFile, writeFile, rename, unlink } from "node:fs/promises";
 import { createHash, randomUUID } from "node:crypto";
-import { validateLibraryPreset, type LibraryPreset } from "./preset-library";
+import { migrateLibraryPreset, validateLibraryPreset, type LibraryPreset } from "./preset-library";
 
 type Library = { presets: LibraryPreset[]; tombstones: Array<{id:string;schema:number}> };
 const destination=path.join(process.cwd(),".data","preset-library.json");
 const shared=globalThis as typeof globalThis & { hotprompterLibraryWrites?: Promise<unknown> };
 export async function readLibrary(): Promise<Library> {
-  try {return JSON.parse(await readFile(destination,"utf8")) as Library;}
+  try {
+    const library = JSON.parse(await readFile(destination,"utf8")) as Library;
+    return { ...library, presets: library.presets.map(migrateLibraryPreset).map(validateLibraryPreset) };
+  }
   catch(error){if((error as NodeJS.ErrnoException).code === "ENOENT")return {presets:[],tombstones:[]};throw error;}
 }
 export async function mutateLibrary<T>(mutate:(library:Library)=>T):Promise<T> {
@@ -41,7 +44,7 @@ export function verifyLibraryImport(raw:unknown):LibraryPreset[]{
   if(!envelope?.body || envelope.body.schema!==2 || !Array.isArray(envelope.body.presets)
     || envelope.body.presets.length>500 || !/^[a-f0-9]{64}$/.test(envelope.sha256 ?? ""))throw new Error("Invalid preset export.");
   if(createHash("sha256").update(canonicalJson(envelope.body)).digest("hex")!==envelope.sha256)throw new Error("Preset import checksum does not match.");
-  const presets=envelope.body.presets.map(validateLibraryPreset);
+  const presets=envelope.body.presets.map(migrateLibraryPreset).map(validateLibraryPreset);
   if(new Set(presets.map(p=>p.id)).size!==presets.length)throw new Error("Duplicate preset IDs in import.");
   return presets;
 }

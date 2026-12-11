@@ -1,5 +1,5 @@
 import type { Draft } from "./types";
-import { FIELD_DEFS } from "./options";
+import { FIELD_DEFS, migrateDraft } from "./options";
 import { SUBJECT_KEYS, NULL_VALUES } from "./constants";
 import { EXPLICIT_KEYS } from "./options";
 import { RULES, FRAMING_TIER, TIER_BUDGET, FULL_BODY_HIDDEN, type Tier } from "./prompt-rules";
@@ -18,22 +18,18 @@ export function resolveDraft(draft: Draft): Draft {
   return out;
 }
 
-/** style → subject → head → body → explicit → wardrobe → pose → scene → camera → finish */
+/** Subject, explicit/look, then scene; finish is outside the budget. */
 const ORDER: string[] = [
-  "renderStyle",
-  "persona", "age", "fantasyRace", "heritage",
-  "eyeColor", "features",
-  "hairColor", "hairTexture", "hairLength", "hairStyle",
-  "body", "breastSize", "buttSize",
-  "wearing", "nudityLevel", "outfit", "genitalDetail", "bodyDetail", "fluids",
-  "action", "adultAction", "intimacy", "relationshipDynamic",
-  "expression", "mood", "personality", "additionalTheme", "adultTheme",
-  "scene", "background", "lighting", "composition", "camera", "cameraAngle",
+  "persona", "fantasyRace", "age", "heritage", "body", "breastSize", "buttSize", "bodyDetail", "hairColor",
+  "hairLength", "hairStyle", "eyeColor",
+  "attire", "adultAction", "genitalDetail", "fluids",
+  "expression", "look", "cameraAngle",
+  "theme", "scene",
 ];
 
-const S1 = new Set(ORDER.slice(0, ORDER.indexOf("wearing")));
-const S2 = new Set(ORDER.slice(ORDER.indexOf("wearing"), ORDER.indexOf("scene")));
-const S3 = new Set(ORDER.slice(ORDER.indexOf("scene")));
+const S1 = new Set(ORDER.slice(0, ORDER.indexOf("attire")));
+const S2 = new Set(ORDER.slice(ORDER.indexOf("attire"), ORDER.indexOf("theme")));
+const S3 = new Set(ORDER.slice(ORDER.indexOf("theme")));
 const SUBJ = new Set<string>(SUBJECT_KEYS);
 
 function score(key: string, tier: Tier): number {
@@ -49,13 +45,13 @@ function score(key: string, tier: Tier): number {
 function subjectClause(d: Draft): string {
   const persona = d.persona ?? "woman";
   const age = d.age ? `${d.age}-year-old ` : "";
-  const race = d.fantasyRace && d.fantasyRace !== "human" ? ` ${d.fantasyRace}` : "";
+  const species = d.fantasyRace && d.fantasyRace !== "human" ? `${d.fantasyRace} ` : "";
   const heritage = d.heritage ? ` of ${d.heritage} heritage` : "";
-  return `an adult ${age}${persona}${race}${heritage}`;
+  return `an adult ${age}${species}${persona}${heritage}`;
 }
 
 export function buildPrompt(raw: Draft, opts: BuildOptions = {}): string {
-  const d = resolveDraft(raw);
+  const d = resolveDraft(migrateDraft(raw));
   if (!opts.allowExplicit) for (const key of EXPLICIT_KEYS) delete d[key];
 
   const tier = FRAMING_TIER[d.cameraAngle ?? ""] ?? "medium";
