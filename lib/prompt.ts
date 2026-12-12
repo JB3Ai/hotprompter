@@ -23,8 +23,7 @@ const ORDER: string[] = [
   "persona", "fantasyRace", "age", "heritage", "body", "breastSize", "buttSize", "bodyDetail", "hairColor",
   "hairLength", "hairStyle", "eyeColor",
   "attire", "adultAction", "genitalDetail", "fluids",
-  "expression", "look", "cameraAngle",
-  "theme", "scene",
+  "expression", "look", "theme", "scene", "cameraAngle",
 ];
 
 const S1 = new Set(ORDER.slice(0, ORDER.indexOf("attire")));
@@ -50,6 +49,16 @@ function subjectClause(d: Draft): string {
   return `an adult ${age}${species}${persona}${heritage}`;
 }
 
+const NOUN_SUFFIX: Record<string, (v: string) => string> = {
+  body: (v) => (/(frame|build|figure|physique)$/.test(v) ? v : `${v} build`),
+  hairColor: (v) => `${v} hair`,
+  eyeColor: (v) => `${v} eyes`,
+  hairLength: (v) => (v.endsWith("-length") || v === "mid-back" ? `${v} hair` : v),
+};
+
+/** Control fields that never compete for budget. */
+const FORCED = new Set(["cameraAngle"]);
+
 export function buildPrompt(raw: Draft, opts: BuildOptions = {}): string {
   const d = resolveDraft(migrateDraft(raw));
   if (!opts.allowExplicit) for (const key of EXPLICIT_KEYS) delete d[key];
@@ -72,22 +81,30 @@ export function buildPrompt(raw: Draft, opts: BuildOptions = {}): string {
       .map((s) => s.k),
   );
 
-  const pick = (bucket: Set<string>) =>
-    ORDER.filter((k) => bucket.has(k) && kept.has(k)).map((k) => d[k]);
+  for (const key of FORCED) if (d[key]) kept.add(key);
 
-  const sentences = [
+  const label = (k: string) => NOUN_SUFFIX[k]?.(d[k]) ?? d[k];
+  const pick = (bucket: Set<string>) =>
+    ORDER.filter((k) => bucket.has(k) && kept.has(k)).map(label);
+
+  const base = [
     [subjectClause(d), ...pick(S1)].filter(Boolean).join(", "),
     pick(S2).join(", "),
     pick(S3).join(", "),
   ].filter(Boolean);
 
+  // Fold fragments into the preceding sentence.
+  const merged: string[] = [];
+  for (const s of base) {
+    if (s.split(", ").length < 2 && merged.length) merged[merged.length - 1] += `, ${s}`;
+    else merged.push(s);
+  }
+
   const absences = ORDER.filter((k) => d[k]?.startsWith("no ")).map((k) => d[k]);
-  if (absences.length) sentences.push(absences.join(", "));
+  if (absences.length) merged.push(absences.join(", "));
+  if (d.finish) merged.push(d.finish);
 
-  // quality tail always emits, outside the budget
-  if (d.finish) sentences.push(d.finish);
-
-  return sentences.join(". ") + ".";
+  return merged.join(". ") + ".";
 }
 
 export function buildNegativePrompt(): string {

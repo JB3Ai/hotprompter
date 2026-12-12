@@ -50,6 +50,25 @@ assert.equal(prompt.split(draft.heritage).length - 1, 1);
 assert(prompt.includes('full body'));
 assert(prompt.endsWith(`${draft.finish}.`));
 assert(!prompt.includes('fully clothed'));
+const crowded = { persona: 'woman', age: '35', heritage: 'British', body: 'athletic', breastSize: 'small breasts',
+  buttSize: 'small butt', bodyDetail: 'collarbone definition', hairColor: 'chestnut brown', hairLength: 'shoulder-length',
+  hairStyle: 'messy bun', eyeColor: 'green', attire: 'fully clothed', fluids: 'sweaty skin', expression: 'confident',
+  look: 'photorealistic photograph', cameraAngle: 'full body', theme: 'solo portrait', scene: 'park', finish: 'high detail' };
+const full = buildPrompt(crowded, { allowExplicit: true });
+assert(full.includes('park, full body.'));
+assert(full.includes('athletic build'));
+const nounedBody = buildPrompt({ persona: 'woman', age: '35', body: 'average build' });
+assert(nounedBody.includes('average build'));assert(!nounedBody.includes('build build'));
+assert(full.includes('chestnut brown hair'));
+assert(!full.includes('. park.'));
+assert(!full.includes(crowded.bodyDetail));
+for (const sentence of full.split('. ').slice(0, -1)) assert(sentence.split(', ').length >= 2);
+const close = buildPrompt({ ...crowded, cameraAngle: 'close-up', attire: 'business attire' }, { allowExplicit: true });
+for (const words of ['green eyes', 'chestnut brown hair', 'shoulder-length hair', crowded.bodyDetail]) assert(close.includes(words));
+const sfw = buildPrompt({ ...crowded, cameraAngle: 'medium shot' });
+assert(sfw.includes('medium shot'));assert(sfw.endsWith('high detail.'));
+assert(sfw.includes('park, medium shot.'));
+for (const key of options.EXPLICIT_KEYS) if (crowded[key]) assert(!sfw.includes(crowded[key]));
 const detail = value('genitalDetail');
 for (const framing of ['full body', 'extreme wide shot']) {
   assert(!buildPrompt({ persona: 'woman', age: '35', cameraAngle: framing, genitalDetail: detail }, { allowExplicit: true }).includes(detail));
