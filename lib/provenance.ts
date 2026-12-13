@@ -1,5 +1,8 @@
 export type PresetKind = "subject" | "scene" | "camera" | "complete";
+/** Historical metadata only; active requests always use LM Studio. */
+export type HistoricalPromptProvider = "lmstudio" | "ollama";
 export type Provenance = {
+  provider?: HistoricalPromptProvider;
   jobHash: string;
   presetStack: Array<{ id: string; kind: PresetKind; version: number; name?:string }>;
   presetContrib: Record<string, string>;

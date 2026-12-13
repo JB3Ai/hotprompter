@@ -6,7 +6,7 @@
 - Outputs are capped server-side at 512 in each dimension; UI offers 512 only.
 - Encoder selection checks actual ComfyUI inventory, switches loader by extension, and warns on INT8 fallback. New snapshots/hash/PNG metadata record the selected model names and loader.
 - Deterministic negatives, server-resolved CFG, frozen hashes/settings, seed capture and reuse are preserved from the previous implementation.
-- Ollama 1.05 repeat penalty / 140 predicted tokens; shared 60-second inventory cache, concurrent-request deduplication, and asynchronous startup discovery.
+- LM Studio enhancement uses a 4096-token context, temperature 0.75 and at most 120 output tokens. Load the selected model with GPU offload disabled.
 
 ## Corrections to the supplied example
 

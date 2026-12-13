@@ -96,7 +96,6 @@
       "batchSize": 1
     },
     "enhancementProviders": [
-      "ollama",
       "lmstudio"
     ],
     "textModels": "Discovered dynamically; not verified because the dashboard was offline during this inventory."

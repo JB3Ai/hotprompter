@@ -30,17 +30,29 @@ assert.equal(graph['4'].inputs.negative_prompt,'blur');
 assert(Object.isFrozen(job.models));
 assert.notEqual(job.hash,freezeJob({...input,models:{...job.models,clip:fallback,clipLoader:'CLIPLoader'}}).hash);
 (async()=>{
- const originalFetch=global.fetch;let tags=0;let sent;
+ const originalFetch=global.fetch;let sent;let chatRequest;let visionAvailable=false;
  global.fetch=async(url,options)=>{
-   if(String(url).endsWith('/api/tags')) {tags++;await new Promise(r=>setTimeout(r,10));return Response.json({models:[{name:'test-model'}]})}
+   if(String(url).endsWith('/api/v1/models')) return Response.json({models:visionAvailable?[{key:'vision-fixture',capabilities:{vision:true},loaded_instances:[{id:'vision-fixture'}]}]:[]});
+   if(String(url).endsWith('/v1/models')) return Response.json({data:[{id:'test-model'}]});
+   if(String(url).endsWith('/api/v1/chat')) {chatRequest=JSON.parse(options.body);return Response.json({output:[{type:'message',content:'an adult 35-year-old gardener, studio portrait'}],model_instance_id:'test-model'})}
    if(String(url).endsWith('/object_info')) return Response.json(info);
    assert(String(url).endsWith('/prompt'));sent=JSON.parse(options.body);return Response.json({prompt_id:'mock-hardening-job'});
  };
  try{
-  const {listOllamaModels}=require('../lib/ollama.ts');
-  await Promise.all([listOllamaModels(),listOllamaModels(),listOllamaModels()]);
-  assert.equal(tags,1);await listOllamaModels();assert.equal(tags,1);
-  global.hotprompterOllamaModels.expiresAt=0;await listOllamaModels();assert.equal(tags,2);
+  const {enhanceImagePrompt,describeLocalImage}=require('../lib/lmstudio.ts');
+  const {isLocalAiUrl}=require('../lib/local-ai-url.ts');
+  assert(isLocalAiUrl('http://127.0.0.1:1234'));
+  for(const endpoint of ['http://127.0.0.1:11434','http://example.com:1234','http://127.0.0.1:8188'])assert(!isLocalAiUrl(endpoint));
+  const {isLocalAiUrl:isComfyUrl}=require('../lib/local-comfy-url.ts');assert(isComfyUrl('http://127.0.0.1:8188'));
+  await enhanceImagePrompt(input.prompt,'test-model');
+  assert.equal(chatRequest.temperature,0.75);assert.equal(chatRequest.max_output_tokens,120);assert.equal(chatRequest.context_length,4096);assert.equal(chatRequest.reasoning,'off');
+  await assert.rejects(()=>enhanceImagePrompt(input.prompt,'missing-model'),/not available/);
+  await assert.rejects(()=>describeLocalImage('data:image/png;base64,AA=='),/vision-capable/);
+  visionAvailable=true;await describeLocalImage('data:image/png;base64,AA==');
+  assert.equal(chatRequest.input[1].type,'image');assert.equal(chatRequest.max_output_tokens,120);
+  const modelList=await require('../app/api/prompt-models/route.ts').GET();assert.deepEqual(Object.keys(await modelList.json()),['lmstudio']);
+  const enhanced=await require('../app/api/enhance-prompt/route.ts').POST(new Request('http://127.0.0.1/api/enhance-prompt',{method:'POST',body:JSON.stringify({prompt:input.prompt,model:'test-model',provider:'retired-provider'})}));
+  assert.equal(enhanced.status,200);assert.equal((await enhanced.json()).provider,'lmstudio');
   const {POST}=require('../app/api/generate-image/route.ts');
   const response=await POST(new Request('http://127.0.0.1/api/generate-image',{method:'POST',body:JSON.stringify({...input,cfg:1,width:1024,height:768})}));
   assert.equal(response.status,202);const result=await response.json();
@@ -48,6 +60,6 @@ assert.notEqual(job.hash,freezeJob({...input,models:{...job.models,clip:fallback
   assert.equal(result.models.clip,fallback);
   assert.equal(sent.extra_data.extra_pnginfo.hotprompter.seed,42);
   assert.equal(sent.extra_data.extra_pnginfo.hotprompter.hash,result.hash);
-  console.log('PASS: GGUF selection, missing-file fallback, missing-model failure, correct loader inputs, model-aware frozen hashes, shared/concurrent/expired model cache, 512 cap, CFG coercion and metadata. No real submissions.');
+  console.log('PASS: GGUF selection, model-aware frozen hashes, LM Studio limits and missing-model errors, local endpoint guards, vision capability handling, sole-provider API, 512 cap, CFG coercion and metadata. No real submissions.');
  }finally{global.fetch=originalFetch;process.chdir(originalCwd)}
 })().catch(error=>{console.error(error);process.exitCode=1});

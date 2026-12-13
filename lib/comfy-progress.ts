@@ -1,5 +1,5 @@
 import { COMFYUI_URL } from "./comfyui";
-import { assertLocalAiUrl } from "./local-ai-url";
+import { assertLocalAiUrl } from "./local-comfy-url";
 
 export type JobProgress = {
   connected: boolean;

@@ -3,7 +3,6 @@ import { IMAGE_PROMPT_ENHANCER_PERSONA } from "./enhancer-persona";
 
 export const LM_STUDIO_URL = (
   process.env.LM_STUDIO_URL ??
-  process.env.OLLAMA_URL ??
   "http://127.0.0.1:1234"
 ).replace(/\/$/, "");
 
@@ -62,8 +61,9 @@ export async function enhanceImagePrompt(prompt: string, requestedModel?: string
       system_prompt: IMAGE_PROMPT_ENHANCER_PERSONA,
       input: prompt,
       reasoning: "off",
-      temperature: 0.45,
-      max_output_tokens: 180,
+      context_length: 4096,
+      temperature: 0.75,
+      max_output_tokens: 120,
       stream: false,
       store: false
     })
@@ -89,4 +89,28 @@ export async function enhanceImagePrompt(prompt: string, requestedModel?: string
     model: data.model_instance_id ?? model,
     stats: data.stats ?? null
   };
+}
+
+/** Use an already-loaded local vision model; never route images to another service. */
+export async function describeLocalImage(dataUrl: string) {
+  const inventory = await lmStudioFetch("/api/v1/models", {}, 8_000);
+  if (!inventory.ok) throw new Error("LM Studio model inventory is unavailable.");
+  const catalog = await inventory.json() as { models?: Array<{
+    key: string; capabilities?: { vision?: boolean }; loaded_instances?: Array<{ id: string }>
+  }> };
+  const vision = catalog.models?.find(model => model.capabilities?.vision && model.loaded_instances?.length);
+  if (!vision) throw new Error("Load a vision-capable model in LM Studio to describe images.");
+  const model = vision.loaded_instances![0].id;
+  const response = await lmStudioFetch("/api/v1/chat", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ model, input: [
+      { type: "text", content: "Describe the image for an image-generation prompt. Summarize the subject, clothing, pose, setting, light and framing. Return only the description." },
+      { type: "image", data_url: dataUrl }
+    ], context_length: 4096, temperature: 0.75, max_output_tokens: 120, stream: false, store: false })
+  });
+  if (!response.ok) throw new Error(`LM Studio image description failed (${response.status}).`);
+  const data = await response.json() as ChatResponse;
+  const description = data.output?.filter(item => item.type === "message").map(item => item.content?.trim()).filter(Boolean).join("\n").trim();
+  if (!description) throw new Error("LM Studio returned no image description.");
+  return { description, model: data.model_instance_id ?? model };
 }

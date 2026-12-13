@@ -15,10 +15,8 @@ import { mergePresetStack, type LibraryPreset } from "@/lib/preset-library";
 import type { PanelRequest } from "./job-detail";
 
 type ComfyStatus = { connected: boolean; ready: boolean; missing: string[]; workflow: string; encoder?: { filename: string; loader: string; warning: string | null } };
-type PromptProvider = "lmstudio" | "ollama";
-type PromptSource = "controls" | "manual" | PromptProvider | "notepad";
+type PromptSource = "controls" | "manual" | "lmstudio" | "notepad";
 type GenerationMode = GenerationPresetId | "custom";
-type OllamaModelOption = { name: string; model: string; size: number; details?: { family?: string; parameter_size?: string; quantization_level?: string } };
 
 function ReservedControlGroup({ label }: { label: string }) {
   return (
@@ -65,11 +63,8 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
   const [enhancing, setEnhancing] = useState(false);
   const [enhanceError, setEnhanceError] = useState("");
   const [enhanceModel, setEnhanceModel] = useState("");
-  const [provider, setProvider] = useState<PromptProvider>("ollama");
   const [lmStudioModels, setLmStudioModels] = useState<string[]>([]);
   const [lmStudioModel, setLmStudioModel] = useState("");
-  const [ollamaModels, setOllamaModels] = useState<OllamaModelOption[]>([]);
-  const [ollamaModel, setOllamaModel] = useState("");
   const [providerModelsError, setProviderModelsError] = useState("");
   const [uploadingImage, setUploadingImage] = useState(false);
   const [describeError, setDescribeError] = useState("");
@@ -86,11 +81,9 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
   const resolvedCfgPreview = negativeValidation.value && requestedCfg < 2.5 ? 3 : negativeValidation.value ? requestedCfg : 1;
   const serviceStateMap = Object.fromEntries((dashboardStatus?.services ?? []).map((service) => [service.id, service]));
   const lmStudioService = serviceStateMap.lmstudio;
-  const ollamaService = serviceStateMap.ollama;
   const lmStudioReady = lmStudioService?.state === "online" && Boolean(lmStudioModel);
-  const ollamaReady = ollamaService?.state === "online" && Boolean(ollamaModel);
-  const providerReady = provider === "lmstudio" ? lmStudioReady : ollamaReady;
-  const providerLabel = provider === "lmstudio" ? "LM Studio" : "Ollama";
+  const providerReady = lmStudioReady;
+  const providerLabel = "LM Studio";
   const latestJobActive = Boolean(job && !job.image && !job.error);
   const queueHasJobs = (dashboardStatus?.queue.total ?? 0) > 0;
 
@@ -144,17 +137,13 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
       .then(async (response) => {
         const data = await response.json() as {
           lmstudio?: { models?: string[]; selected?: string; error?: string | null };
-          ollama?: { models?: OllamaModelOption[]; selected?: string; error?: string | null };
         };
         if (!response.ok) throw new Error("Prompt model lists unavailable");
         if (!live) return;
         const lmModels = data.lmstudio?.models ?? [];
-        const ollamaOptions = data.ollama?.models ?? [];
         setLmStudioModels(lmModels);
         setLmStudioModel(lmModels.includes(data.lmstudio?.selected ?? "") ? data.lmstudio?.selected ?? "" : lmModels[0] ?? "");
-        setOllamaModels(ollamaOptions);
-        setOllamaModel(ollamaOptions.find((model) => model.name === data.ollama?.selected || model.model === data.ollama?.selected)?.name ?? ollamaOptions[0]?.name ?? "");
-        setProviderModelsError(data.lmstudio?.error || data.ollama?.error || "");
+        setProviderModelsError(data.lmstudio?.error || "");
       })
       .catch((error) => { if (live) setProviderModelsError(error instanceof Error ? error.message : "Prompt model lists unavailable"); });
     return () => { live = false; };
@@ -188,10 +177,10 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
     if (!providerReady) { setEnhanceError(`${providerLabel} is not ready. Start the configured local model, then refresh status.`); return; }
     setEnhancing(true); setEnhanceError("");
     try {
-      const response = await fetch("/api/enhance-prompt", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ draft, prompt: activePrompt, provider, model: provider === "ollama" ? ollamaModel : lmStudioModel }) });
+      const response = await fetch("/api/enhance-prompt", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ draft, prompt: activePrompt, model: lmStudioModel }) });
       const data = await response.json();
       if (!response.ok || typeof data.prompt !== "string" || !data.prompt.trim()) { setEnhanceError(data.error ?? `${providerLabel} could not enhance this prompt.`); return; }
-      setActivePrompt(data.prompt); setPromptSource(provider); setEnhanceModel(data.model ?? providerLabel); setValidation(data.validation ?? validatePrompt(data.prompt)); setServerChecked(true);
+      setActivePrompt(data.prompt); setPromptSource("lmstudio"); setEnhanceModel(data.model ?? providerLabel); setValidation(data.validation ?? validatePrompt(data.prompt)); setServerChecked(true);
     } catch { setEnhanceError(`HOTPROMPTER could not reach ${providerLabel} on the local network.`); }
     finally { setEnhancing(false); }
   }
@@ -304,15 +293,13 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
     <div className="prompt-workspace">
       {mounted && document.getElementById("provider-toolbar-slot") && createPortal(
         <div className="provider-toolbar">
-          <div className="provider-toggle" aria-label="Prompt provider">
-            <button type="button" className={`provider-switch ${provider === "lmstudio" ? "is-selected" : ""}`} aria-pressed={provider === "lmstudio"} disabled={!lmStudioReady} onClick={() => setProvider("lmstudio")}><span className={`dot dot--${lmStudioService?.state ?? "not-configured"}`} aria-hidden="true" />LM Studio</button>
-            <button type="button" className={`provider-switch ${provider === "ollama" ? "is-selected" : ""}`} aria-pressed={provider === "ollama"} disabled={!ollamaReady} onClick={() => setProvider("ollama")}><span className={`dot dot--${ollamaService?.state ?? "not-configured"}`} aria-hidden="true" />Ollama</button>
+          <div className="row-gap" role="status" aria-label="LM Studio connection status">
+            <span className={`dot dot--${lmStudioService?.state ?? "not-configured"}`} aria-hidden="true" />
+            <span>LM Studio · {lmStudioService?.state ?? "checking"}</span>
           </div>
           <label className="provider-model-select" htmlFor="prompt-provider-model"><span className="sr-only">{providerLabel} model</span>
-            <select id="prompt-provider-model" aria-label={`${providerLabel} model`} value={provider === "ollama" ? ollamaModel : lmStudioModel} onChange={(event) => provider === "ollama" ? setOllamaModel(event.target.value) : setLmStudioModel(event.target.value)}>
-              {provider === "ollama"
-                ? ollamaModels.map((model) => <option key={model.name} value={model.name}>{model.name}{model.details?.parameter_size ? ` · ${model.details.parameter_size}` : ""}</option>)
-                : lmStudioModels.map((model) => <option key={model} value={model}>{model}</option>)}
+            <select id="prompt-provider-model" aria-label={`${providerLabel} model`} value={lmStudioModel} onChange={(event) => setLmStudioModel(event.target.value)}>
+              {lmStudioModels.map((model) => <option key={model} value={model}>{model}</option>)}
             </select>
           </label>
         </div>,
@@ -321,7 +308,7 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
       <section className="panel-card prompt-console">
         <div className="console-title row-between">
           <div><p className="eyebrow">Prompt console</p><h2>Active prompt</h2></div>
-          <span className="muted small">{providerLabel} · {provider === "ollama" ? ollamaModel : lmStudioModel}</span>
+          <span className="muted small">{providerLabel} · {lmStudioModel}</span>
         </div>
         {providerModelsError && <p className="error-text small">Provider models: {providerModelsError}</p>}
         <label className="console-label" htmlFor="active-prompt">Active prompt <span>source: {promptSource} · {activePrompt.length} / 6000</span></label>

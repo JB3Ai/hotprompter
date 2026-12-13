@@ -2,7 +2,7 @@ export type ServiceState = "online" | "offline" | "degraded" | "not-configured";
 export type QueueJobState = "running" | "pending";
 
 export type LocalServiceStatus = {
-  id: "hotprompter" | "lmstudio" | "ollama" | "comfyui";
+  id: "hotprompter" | "lmstudio" | "comfyui";
   label: string;
   state: ServiceState;
   detail: string;

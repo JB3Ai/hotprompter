@@ -26,9 +26,7 @@ The graphical implementation may be replaced or merged later, but the API contra
 - Route Handlers under `app/api` keep model URLs and environment variables server-side.
 - SQLite and Prisma store prompt presets locally.
 - LM Studio supplies the current prompt-enhancement model.
-- LM Studio and Ollama are active local prompt-enhancement providers.
-- Ollama model selection is populated from its server-side local model inventory.
-- The preferred default prompt model is `goonsai/qwen2.5-1.5B-goonsai-nsfw-10k:latest` through Ollama; users may still choose another online local model.
+- LM Studio are active local prompt-enhancement providers.
 - ComfyUI performs image generation and saves images locally.
 - No cloud AI, cloud storage, analytics, telemetry, remote fonts, CDNs, or externally hosted UI assets.
 
@@ -40,39 +38,17 @@ The top-level dashboard must make the local system state visible at a glance:
 
 - HOTPROMPTER: online/offline.
 - LM Studio: online, degraded, or offline; show the selected local model.
-- Ollama: show online, degraded, or offline plus the selected installed local model.
 - ComfyUI: ready, generating, degraded, or offline.
 - Persistent text label: `Local AI workspace · No cloud processing`.
 
 Never communicate state by color alone. Every status dot must have a text label and accessible name.
 
-### 2. Prompt-provider rollout
+### 2. Prompt enhancement
 
-Current release:
-
-- LM Studio is the only usable prompt provider.
-- The interface identifies the selected provider and model and whether that provider is online.
-- `POST /api/enhance-prompt` accepts the backward-compatible draft plus optional `provider`, `model`, and manually edited `prompt` fields.
-
-Current Ollama integration:
-
-- Discover locally installed Ollama models through the server-side `/api/tags` adapter.
-- Let the user select LM Studio or Ollama, followed by a model available from that provider.
-- Keep provider URLs server-side and keep browser requests same-origin.
-- Enable Ollama only when its server is online and an installed model is selected.
-
-Possible future implementation keys:
-
-```ts
-type PromptProviderId = "lmstudio" | "ollama";
-
-type PromptProviderChoice = {
-  provider: PromptProviderId;
-  model: string;
-};
-```
-
-Supporting both providers simultaneously is not part of the current release. If parallel comparison is added later, preserve provider/model attribution and never silently blend or overwrite outputs.
+- LM Studio is the sole active prompt provider. Show its connection status and a local model picker.
+- Browser requests stay same-origin; the server owns the fixed loopback endpoint.
+- Enhancement uses a 4096-token context, temperature 0.75 and at most 120 output tokens.
+- Load the selected model with GPU offload disabled; keep model attribution on enhanced prompts.
 
 ### 3. Image queue
 
@@ -107,7 +83,7 @@ type DashboardStatusResponse = {
   localOnly: true;
   generatedAt: string;
   services: Array<{
-    id: "hotprompter" | "lmstudio" | "ollama" | "comfyui";
+    id: "hotprompter" | "lmstudio" | "comfyui";
     label: string;
     state: "online" | "offline" | "degraded" | "not-configured";
     detail: string;
@@ -204,14 +180,14 @@ Product workflow:
 1. The user confirms they are an adult.
 2. The user builds an image prompt using grouped fields, randomization, image-to-prompt, and a notepad.
 3. The user validates the prompt locally.
-4. The user selects LM Studio or Ollama for prompt enhancement. Show the selected provider, online state, and model attribution.
+4. The user selects LM Studio for prompt enhancement. Show the selected provider, online state, and model attribution.
 5. The user submits the selected prompt to local ComfyUI.
 6. The dashboard displays truthful queued/running/decoding/saving/complete states, live queue counts, individual queue rows, and a per-job Cancel action.
 7. Finished images appear in a viewer with a local PNG download action.
 8. The user can save the current prompt, load saved prompts, and delete saved prompts with confirmation. Loading never automatically generates. Deleting a saved prompt never cancels an image job.
 
 Required primary screen regions:
-- Compact top status rail: “Local AI workspace · No cloud processing”; HOTPROMPTER, LM Studio, Ollama, and ComfyUI statuses; running/waiting/total image counts.
+- Compact top status rail: “Local AI workspace · No cloud processing”; HOTPROMPTER, LM Studio, and ComfyUI statuses; running/waiting/total image counts.
 - Left editor region: grouped prompt controls, adult mode, image-to-prompt, randomize, and validation.
 - Main result region: base prompt, LM Studio enhanced prompt with model attribution, negative prompt, copy controls, and local notepad.
 - Image generation region: ComfyUI workflow identity, image size, queue/generation state, generated image viewer, and download.
@@ -255,8 +231,7 @@ Use realistic local states and the exact labels above. Do not invent cloud accou
 - One queue job can be cancelled without clearing or replaying other jobs.
 - Saved prompts can be added, loaded, and deleted independently.
 - Completed HOTPROMPTER images can be deleted only after confirmation and only from the configured local ComfyUI output root.
-- LM Studio and Ollama are independently identifiable and selectable only while online.
-- Ollama model selection lists installed local models and never exposes or accepts a browser-supplied server URL.
+- LM Studio are independently identifiable and selectable only while online.
 - Offline and not-configured are visually distinct.
 - Image generation is not marked complete before a saved image is returned.
 - Refreshing the browser does not enqueue a duplicate image.

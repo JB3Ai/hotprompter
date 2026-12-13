@@ -1,4 +1,4 @@
-import { assertLocalAiUrl } from "./local-ai-url";
+import { assertLocalAiUrl } from "./local-comfy-url";
 import type { FrozenJob } from "./snapshot";
 import { COMFY_MODELS } from "./comfy-config";
 export { COMFY_MODELS } from "./comfy-config";

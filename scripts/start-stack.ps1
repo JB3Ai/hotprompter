@@ -7,8 +7,7 @@ param(
     [string]$ComfyOutput = 'C:\Users\OB1JB\Desktop\SERVER_DUMPBOX\COMFIUI OUTPUT',
     [ValidatePattern('^[A-Za-z0-9_.-]+$')][string]$TunnelService = 'Cloudflared',
     [uri]$PublicUrl = 'https://xxx.jb3ai.com',
-    [string]$LmCli = "$env:USERPROFILE\.lmstudio\bin\lms.exe",
-    [string]$OllamaExe = "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe"
+    [string]$LmCli = "$env:USERPROFILE\.lmstudio\bin\lms.exe"
 )
 
 $ErrorActionPreference = 'Stop'
@@ -69,11 +68,6 @@ $services = @(
         RequiredFile = $LmCli
     },
     [pscustomobject]@{
-        Name = 'Ollama'; Port = 11434; Url = 'http://127.0.0.1:11434/api/tags'
-        Exe = $OllamaExe; Directory = $repoRoot
-        Arguments = @('serve'); RequiredFile = $OllamaExe
-    },
-    [pscustomobject]@{
         Name = 'ComfyUI'; Port = 8188; Url = 'http://127.0.0.1:8188/system_stats'
         Exe = $ComfyPython; Directory = $ComfyRoot
         Arguments = @('-s', 'ComfyUI\main.py', '--listen', '127.0.0.1', '--port', '8188',
@@ -126,11 +120,9 @@ try {
             # New services are started without waiting for other services to warm up.
             # Start-Process does not quote ArgumentList entries automatically.
             $quotedArguments = @($service.Arguments | ForEach-Object { '"' + $_ + '"' })
-            $previousOllamaHost = $env:OLLAMA_HOST
             $previousElectronMode = $env:ELECTRON_RUN_AS_NODE
             $previousComfyOutput = $env:COMFYUI_OUTPUT_DIR
             try {
-                if ($service.Name -eq 'Ollama') { $env:OLLAMA_HOST = '127.0.0.1:11434' }
                 # Coding terminals can set this flag, causing Electron apps to exit as Node.
                 if ($service.Name -eq 'LMStudio') { $env:ELECTRON_RUN_AS_NODE = $null }
                 if ($service.Name -eq 'HOTPROMPTER') { $env:COMFYUI_OUTPUT_DIR = $ComfyOutput }
@@ -138,7 +130,6 @@ try {
                     -WorkingDirectory $service.Directory -WindowStyle Hidden `
                     -RedirectStandardOutput $outLog -RedirectStandardError $errLog -PassThru
             } finally {
-                if ($service.Name -eq 'Ollama') { $env:OLLAMA_HOST = $previousOllamaHost }
                 if ($service.Name -eq 'LMStudio') { $env:ELECTRON_RUN_AS_NODE = $previousElectronMode }
                 if ($service.Name -eq 'HOTPROMPTER') { $env:COMFYUI_OUTPUT_DIR = $previousComfyOutput }
             }

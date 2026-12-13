@@ -9,7 +9,6 @@ import {
   LM_STUDIO_PROMPT_MODEL,
   lmStudioFetch
 } from "@/lib/lmstudio";
-import { listOllamaModels } from "@/lib/ollama";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -33,37 +32,9 @@ async function lmStudioStatus(): Promise<LocalServiceStatus> {
   }
 }
 
-async function ollamaStatus(): Promise<LocalServiceStatus> {
-  const model = process.env.OLLAMA_PROMPT_MODEL?.trim();
-  if (!model) {
-    return {
-      id: "ollama",
-      label: "Ollama",
-      state: "not-configured",
-      detail: "Future prompt provider"
-    };
-  }
-
-  try {
-    const models = await listOllamaModels();
-    const available = models.some((candidate) =>
-      candidate.name === model || candidate.model === model
-    );
-    return {
-      id: "ollama",
-      label: "Ollama",
-      state: available ? "online" : "degraded",
-      detail: available ? model : "Server online; selected model not listed"
-    };
-  } catch {
-    return { id: "ollama", label: "Ollama", state: "offline", detail: "Unavailable" };
-  }
-}
-
 export async function GET() {
-  const [lmStudio, ollama, comfyResult] = await Promise.all([
+  const [lmStudio, comfyResult] = await Promise.all([
     lmStudioStatus(),
-    ollamaStatus(),
     readComfyQueue()
       .then((queue) => ({
         queue,
@@ -91,7 +62,6 @@ export async function GET() {
     services: [
       { id: "hotprompter", label: "HOTPROMPTER", state: "online", detail: "Local dashboard" },
       lmStudio,
-      ollama,
       comfyResult.status
     ],
     queue: comfyResult.queue

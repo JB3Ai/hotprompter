@@ -19,7 +19,7 @@ This is a software catalogue, not a generated image prompt. Adult-only entries a
 | Negative groups | Quality floor; Anatomy; Text / watermark; Artifacts |
 | Negative prompt | Editable; lock, rebuild, copy. Editor accepts 1,200 characters; normalized submission permits 40 terms and 900 characters. Builder budget is an estimate of 70 tokens |
 | Positive prompt | Generated from controls or edited manually; optional enhancement |
-| Text providers | Ollama or LM Studio; model choices come from provider discovery |
+| Text providers | LM Studio; model choices come from provider discovery |
 | Sampler / scheduler / denoise / batch | Fixed: euler / simple / 1 / 1. Not UI dropdowns |
 
 ## Generation profiles

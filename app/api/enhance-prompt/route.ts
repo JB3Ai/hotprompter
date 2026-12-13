@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { sanitizeDraft } from "@/lib/options";
 import { buildPrompt, validatePrompt } from "@/lib/prompt";
 import { enhanceImagePrompt, LM_STUDIO_PROMPT_MODEL } from "@/lib/lmstudio";
-import { enhanceImagePromptWithOllama, OLLAMA_PROMPT_MODEL } from "@/lib/ollama";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -10,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function POST(req: Request) {
   const allowExplicit = process.env.ALLOW_EXPLICIT === "true";
   const body = await req.json() as Record<string, unknown>;
-  const provider = body.provider === "ollama" ? "ollama" : "lmstudio";
+  const provider = "lmstudio";
   const draft = sanitizeDraft(body.draft ?? body, allowExplicit);
   const suppliedPrompt = typeof body.prompt === "string" ? body.prompt.trim().slice(0, 6000) : "";
   const basePrompt = suppliedPrompt || buildPrompt(draft, { allowExplicit });
@@ -24,9 +23,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    const result = provider === "ollama"
-      ? await enhanceImagePromptWithOllama(basePrompt, typeof body.model === "string" ? body.model : undefined)
-      : await enhanceImagePrompt(basePrompt, typeof body.model === "string" ? body.model : undefined);
+    const result = await enhanceImagePrompt(basePrompt, typeof body.model === "string" ? body.model : undefined);
     const validation = validatePrompt(result.prompt);
     if (!validation.allowed) {
       return NextResponse.json(
@@ -44,7 +41,7 @@ export async function POST(req: Request) {
     return NextResponse.json(
       {
         error: error instanceof Error ? error.message : "LM Studio prompt enhancement failed.",
-        model: provider === "ollama" ? OLLAMA_PROMPT_MODEL : LM_STUDIO_PROMPT_MODEL,
+        model: LM_STUDIO_PROMPT_MODEL,
         provider
       },
       { status: 503 }
