@@ -1,0 +1,333 @@
+{
+  "prompt": {
+    "1": {
+      "class_type": "UnetLoaderGGUF",
+      "inputs": {
+        "unet_name": "qwen-image-2.1-UC-Q4_K_M.gguf"
+      },
+      "_meta": {
+        "title": "Load Qwen Image 2.1 GGUF"
+      }
+    },
+    "2": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+        "type": "qwen_image",
+        "device": "cpu"
+      },
+      "_meta": {
+        "title": "Load Qwen 3 VL text encoder"
+      }
+    },
+    "3": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+      },
+      "_meta": {
+        "title": "Load Qwen Image 2.1 VAE"
+      }
+    },
+    "4": {
+      "class_type": "TextEncodeQwenImage21",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "prompt": "an adult 35-year-old gardener outside a stone cottage at dusk, overcast light, 35mm",
+        "negative_prompt": "blurry, low contrast, watermark",
+        "resolution": 512
+      },
+      "_meta": {
+        "title": "HOTPROMPTER text"
+      }
+    },
+    "5": {
+      "class_type": "EmptyLatentImage",
+      "inputs": {
+        "width": 640,
+        "height": 640,
+        "batch_size": 1
+      },
+      "_meta": {
+        "title": "Empty latent"
+      }
+    },
+    "6": {
+      "class_type": "QwenImage21Cache",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "device": "off",
+        "dtype": "int8"
+      },
+      "_meta": {
+        "title": "Minimize Qwen cache RAM"
+      }
+    },
+    "7": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "6",
+          0
+        ],
+        "positive": [
+          "4",
+          0
+        ],
+        "negative": [
+          "4",
+          1
+        ],
+        "latent_image": [
+          "5",
+          0
+        ],
+        "seed": 12345,
+        "steps": 12,
+        "cfg": 2.5,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0
+      },
+      "_meta": {
+        "title": "Sample image"
+      }
+    },
+    "8": {
+      "class_type": "VAEDecodeTiled",
+      "inputs": {
+        "samples": [
+          "11",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ],
+        "tile_size": 512,
+        "overlap": 64,
+        "temporal_size": 64,
+        "temporal_overlap": 8
+      }
+    },
+    "9": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "22",
+          0
+        ],
+        "filename_prefix": "HOTPROMPTER_runH8"
+      },
+      "_meta": {
+        "title": "Return image to HOTPROMPTER"
+      }
+    },
+    "10": {
+      "class_type": "ImageScale",
+      "inputs": {
+        "image": [
+          "12",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "width": 768,
+        "height": 768,
+        "crop": "disabled"
+      }
+    },
+    "11": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "6",
+          0
+        ],
+        "positive": [
+          "4",
+          0
+        ],
+        "negative": [
+          "4",
+          1
+        ],
+        "latent_image": [
+          "13",
+          0
+        ],
+        "seed": 12345,
+        "steps": 10,
+        "cfg": 2.5,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 0.32
+      }
+    },
+    "12": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "7",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      }
+    },
+    "13": {
+      "class_type": "VAEEncode",
+      "inputs": {
+        "pixels": [
+          "10",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      }
+    },
+    "14": {
+      "class_type": "ImageCrop",
+      "inputs": {
+        "image": [
+          "8",
+          0
+        ],
+        "width": 256,
+        "height": 256,
+        "x": 160,
+        "y": 248
+      }
+    },
+    "15": {
+      "class_type": "ImageScale",
+      "inputs": {
+        "image": [
+          "14",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "width": 512,
+        "height": 512,
+        "crop": "disabled"
+      }
+    },
+    "16": {
+      "class_type": "VAEEncode",
+      "inputs": {
+        "pixels": [
+          "15",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      }
+    },
+    "17": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "6",
+          0
+        ],
+        "positive": [
+          "4",
+          0
+        ],
+        "negative": [
+          "4",
+          1
+        ],
+        "latent_image": [
+          "16",
+          0
+        ],
+        "seed": 12345,
+        "steps": 10,
+        "cfg": 2.5,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 0.38
+      }
+    },
+    "18": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "17",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      }
+    },
+    "19": {
+      "class_type": "ImageScale",
+      "inputs": {
+        "image": [
+          "18",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "width": 256,
+        "height": 256,
+        "crop": "disabled"
+      }
+    },
+    "20": {
+      "class_type": "SolidMask",
+      "inputs": {
+        "value": 1.0,
+        "width": 256,
+        "height": 256
+      }
+    },
+    "21": {
+      "class_type": "FeatherMask",
+      "inputs": {
+        "mask": [
+          "20",
+          0
+        ],
+        "left": 16,
+        "top": 16,
+        "right": 16,
+        "bottom": 16
+      }
+    },
+    "22": {
+      "class_type": "ImageCompositeMasked",
+      "inputs": {
+        "destination": [
+          "8",
+          0
+        ],
+        "source": [
+          "19",
+          0
+        ],
+        "x": 160,
+        "y": 248,
+        "resize_source": false,
+        "mask": [
+          "21",
+          0
+        ]
+      }
+    }
+  },
+  "client_id": "73872a35-6c1d-45c1-bf70-2c39dfe0816d"
+}

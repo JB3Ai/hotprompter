@@ -1,0 +1,57 @@
+[
+  {
+    "path": "9.inputs.filename_prefix",
+    "before": "HOTPROMPTER_runH8",
+    "after": "HOTPROMPTER_runH9"
+  },
+  {
+    "path": "14.inputs.width",
+    "before": 256,
+    "after": 320
+  },
+  {
+    "path": "14.inputs.height",
+    "before": 256,
+    "after": 320
+  },
+  {
+    "path": "14.inputs.x",
+    "before": 160,
+    "after": 128
+  },
+  {
+    "path": "14.inputs.y",
+    "before": 248,
+    "after": 216
+  },
+  {
+    "path": "19.inputs.width",
+    "before": 256,
+    "after": 320
+  },
+  {
+    "path": "19.inputs.height",
+    "before": 256,
+    "after": 320
+  },
+  {
+    "path": "20.inputs.width",
+    "before": 256,
+    "after": 320
+  },
+  {
+    "path": "20.inputs.height",
+    "before": 256,
+    "after": 320
+  },
+  {
+    "path": "22.inputs.x",
+    "before": 160,
+    "after": 128
+  },
+  {
+    "path": "22.inputs.y",
+    "before": 248,
+    "after": 216
+  }
+]

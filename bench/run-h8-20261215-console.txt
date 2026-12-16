@@ -1,0 +1,36 @@
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model storage policy: fast_disk=True paths=['D:\\ComfyUI-GGUF\\models\\comfyui\\vae\\qwen_image_2.1_vae_bf16.safetensors']
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+[32m[INFO][0m Found quantization metadata version 1
+[32m[INFO][0m Using MixedPrecisionOps for text encoder
+[32m[INFO][0m Model storage policy: fast_disk=True paths=['D:\\ComfyUI-GGUF\\models\\comfyui\\text_encoders\\qwen3vl_8b_int8_convrot.safetensors']
+[32m[INFO][0m Requested to load QwenImage21TEModel_
+[32m[INFO][0m loaded completely;  8917.48 MB loaded, full load: True
+[32m[INFO][0m CLIP/text encoder model load device: cpu, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m gguf qtypes: BF16 (68), Q4_K (165), Q6_K (64)
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: torch.float32
+[32m[INFO][0m model_type FLUX
+[32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[32m[INFO][0m Requested to load QwenImage21
+[32m[INFO][0m loaded partially; 2257.42 MB usable, 2064.38 MB loaded, 2422.88 MB offloaded, 189.00 MB buffer reserved, lowvram patches: 0
+  0%|          | 0/12 [00:00<?, ?it/s]  0%|          | 0/12 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/12 [01:40<?, ?it/s,  Model Initialization complete!  ]  8%|8         | 1/12 [01:40<18:30, 100.98s/it,  Model Initialization complete!  ]  8%|8         | 1/12 [03:25<18:30, 100.98s/it]                                    17%|#6        | 2/12 [03:25<17:07, 102.77s/it] 25%|##5       | 3/12 [05:17<16:48, 112.04s/it] 33%|###3      | 4/12 [07:06<14:32, 109.01s/it] 42%|####1     | 5/12 [08:49<12:01, 103.06s/it] 50%|#####     | 6/12 [10:32<10:15, 102.54s/it] 58%|#####8    | 7/12 [12:15<08:38, 103.72s/it] 67%|######6   | 8/12 [13:58<06:51, 102.96s/it] 75%|#######5  | 9/12 [15:42<05:10, 103.56s/it] 83%|########3 | 10/12 [17:25<03:26, 103.08s/it] 92%|#########1| 11/12 [19:07<01:42, 102.36s/it]100%|##########| 12/12 [20:50<00:00, 102.62s/it]100%|##########| 12/12 [20:50<00:00, 104.21s/it]
+[32m[INFO][0m Comfy model compiler graph breaks: 5, rogues: 0
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m Unloaded partially: 1102.12 MB freed, 962.25 MB remains loaded, 275.62 MB buffer reserved, lowvram patches: 0
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 1288MB Staged. 0 patches attached. Force pre-loaded 68 weights: 179 KB.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 1288MB Staged. 0 patches attached. Force pre-loaded 68 weights: 179 KB.
+[32m[INFO][0m loaded partially; 2353.42 MB usable, 2159.25 MB loaded, 2328.00 MB offloaded, 189.00 MB buffer reserved, lowvram patches: 0
+  0%|          | 0/10 [00:00<?, ?it/s]  0%|          | 0/10 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/10 [02:30<?, ?it/s,  Model Initialization complete!  ] 10%|#         | 1/10 [02:30<22:31, 150.20s/it,  Model Initialization complete!  ] 10%|#         | 1/10 [05:00<22:31, 150.20s/it]                                    20%|##        | 2/10 [05:00<20:01, 150.22s/it] 30%|###       | 3/10 [07:29<17:23, 149.13s/it] 40%|####      | 4/10 [09:57<14:46, 147.79s/it] 50%|#####     | 5/10 [12:25<12:18, 147.72s/it] 60%|######    | 6/10 [14:52<09:50, 147.54s/it] 70%|#######   | 7/10 [17:20<07:22, 147.64s/it] 80%|########  | 8/10 [19:48<04:55, 147.82s/it] 90%|######### | 9/10 [22:15<02:27, 147.20s/it]100%|##########| 10/10 [24:43<00:00, 148.33s/it]100%|##########| 10/10 [24:43<00:00, 148.36s/it]
+[32m[INFO][0m Comfy model compiler graph breaks: 3, rogues: 0
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m Unloaded partially: 595.25 MB freed, 1564.00 MB remains loaded, 189.00 MB buffer reserved, lowvram patches: 0
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 1288MB Staged. 0 patches attached. Force pre-loaded 68 weights: 179 KB.
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 1288MB Staged. 0 patches attached. Force pre-loaded 68 weights: 179 KB.
+[32m[INFO][0m loaded partially; 2353.42 MB usable, 2159.25 MB loaded, 2328.00 MB offloaded, 189.00 MB buffer reserved, lowvram patches: 0
+  0%|          | 0/10 [00:00<?, ?it/s]  0%|          | 0/10 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/10 [01:09<?, ?it/s,  Model Initialization complete!  ] 10%|#         | 1/10 [01:09<10:26, 69.59s/it,  Model Initialization complete!  ] 10%|#         | 1/10 [02:19<10:26, 69.59s/it]                                    20%|##        | 2/10 [02:19<09:17, 69.69s/it] 30%|###       | 3/10 [03:28<08:06, 69.56s/it] 40%|####      | 4/10 [04:38<06:57, 69.55s/it] 50%|#####     | 5/10 [05:48<05:48, 69.61s/it] 60%|######    | 6/10 [06:57<04:39, 69.87s/it] 70%|#######   | 7/10 [08:07<03:29, 69.81s/it] 80%|########  | 8/10 [09:17<02:19, 69.93s/it] 90%|######### | 9/10 [10:26<01:09, 69.27s/it]100%|##########| 10/10 [11:37<00:00, 70.08s/it]100%|##########| 10/10 [11:37<00:00, 69.71s/it]
+[32m[INFO][0m Comfy model compiler graph breaks: 3, rogues: 0
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 1288MB Staged. 0 patches attached. Force pre-loaded 68 weights: 179 KB.
+[32m[INFO][0m [32mPrompt executed in 00:59:34[0m

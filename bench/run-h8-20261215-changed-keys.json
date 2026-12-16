@@ -1,0 +1,12 @@
+[
+  {
+    "path": "17.inputs.denoise",
+    "before": 0.45,
+    "after": 0.38
+  },
+  {
+    "path": "9.inputs.filename_prefix",
+    "before": "HOTPROMPTER_runH7",
+    "after": "HOTPROMPTER_runH8"
+  }
+]

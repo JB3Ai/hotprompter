@@ -1,0 +1,4 @@
+--lowvram present: True; expected True
+--cpu present: False; expected False
+--fp32-vae present: True; expected True
+H7 assertions ALL PASS; crop x=160 y=248; 16px feathered MASK; node 9 -> 22, destination 8; sampler conditioning unchanged

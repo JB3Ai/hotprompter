@@ -1,0 +1,182 @@
+{
+    "label":  "gpu-image-space-refine-768-H8-20261215",
+    "measurement":  "direct submission; app builder bypassed",
+    "graphSource":  "bench/graph-runH7.json; only crop denoise 0.45 to 0.38 and prefix changed; SolidMask -\u003e FeatherMask16 canonical; no restart",
+    "graphPath":  "D:\\HOTPROMPTER\\bench\\graph-runH8.json",
+    "profileArgv":  [
+                        "ComfyUI\\main.py",
+                        "--listen",
+                        "127.0.0.1",
+                        "--port",
+                        "8188",
+                        "--enable-cors-header",
+                        "http://tauri.localhost",
+                        "--use-pytorch-cross-attention",
+                        "--preview-method",
+                        "none",
+                        "--lowvram",
+                        "--reserve-vram",
+                        "0.2",
+                        "--fp32-vae",
+                        "--output-directory",
+                        "C:\\Users\\OB1JB\\Desktop\\SERVER_DUMPBOX\\COMFIUI OUTPUT"
+                    ],
+    "restart":  {
+                    "startedAt":  "2026-12-13T12:23:32.0716181Z",
+                    "pid":  14344,
+                    "arguments":  [
+                                      "-s",
+                                      "ComfyUI\\main.py",
+                                      "--listen",
+                                      "127.0.0.1",
+                                      "--port",
+                                      "8188",
+                                      "--enable-cors-header",
+                                      "http://tauri.localhost",
+                                      "--use-pytorch-cross-attention",
+                                      "--preview-method",
+                                      "none",
+                                      "--lowvram",
+                                      "--reserve-vram",
+                                      "0.2",
+                                      "--fp32-vae",
+                                      "--output-directory",
+                                      "C:\\Users\\OB1JB\\Desktop\\SERVER_DUMPBOX\\COMFIUI OUTPUT"
+                                  ],
+                    "stderrLog":  "D:\\HOTPROMPTER\\bench\\run-h4-engine.err.log",
+                    "stdoutLog":  "D:\\HOTPROMPTER\\bench\\run-h4-engine.out.log"
+                },
+    "consoleSource":  "D:\\HOTPROMPTER\\bench\\run-h4-engine.err.log",
+    "idleVramMiB":  1536,
+    "idleScope":  "whole GPU immediately before submission",
+    "startedAt":  "2026-12-15T15:58:56.511971+00:00",
+    "status":  "complete",
+    "promptId":  "d95e6688-94cc-44b5-97d0-093726d9f6d5",
+    "deadlineSeconds":  10800,
+    "pollIntervalSeconds":  5,
+    "vramIntervalSeconds":  5,
+    "staleHotprompterMetadata":  false,
+    "abortSignals":  [
+
+                     ],
+    "cropBox":  [
+                    160,
+                    248,
+                    416,
+                    504
+                ],
+    "maskCorrection":  "SolidMask -\u003e FeatherMask, 16px all edges; EmptyImage/ImageBlur outputs IMAGE, not MASK; constant white blur cannot feather",
+    "scaleCropMode":  "disabled explicitly supplied to required ImageScale inputs",
+    "submissionHttpStatus":  200,
+    "submissionResponse":  {
+                               "prompt_id":  "d95e6688-94cc-44b5-97d0-093726d9f6d5",
+                               "number":  4,
+                               "node_errors":  {
+
+                                               }
+                           },
+    "timeObservedSeconds":  3548.844000000012,
+    "elapsed":  3578.9530000000086,
+    "elapsedLabel":  "end-to-end wall time",
+    "peakVramMiB":  3901,
+    "idleToPeakDeltaMiB":  2365,
+    "partialLoadingLines":  [
+                                "\u001b[32m[INFO]\u001b[0m loaded partially; 2257.42 MB usable, 2064.38 MB loaded, 2422.88 MB offloaded, 189.00 MB buffer reserved, lowvram patches: 0",
+                                "\u001b[32m[INFO]\u001b[0m Unloaded partially: 1102.12 MB freed, 962.25 MB remains loaded, 275.62 MB buffer reserved, lowvram patches: 0",
+                                "\u001b[32m[INFO]\u001b[0m loaded partially; 2353.42 MB usable, 2159.25 MB loaded, 2328.00 MB offloaded, 189.00 MB buffer reserved, lowvram patches: 0",
+                                "\u001b[32m[INFO]\u001b[0m Unloaded partially: 595.25 MB freed, 1564.00 MB remains loaded, 189.00 MB buffer reserved, lowvram patches: 0",
+                                "\u001b[32m[INFO]\u001b[0m loaded partially; 2353.42 MB usable, 2159.25 MB loaded, 2328.00 MB offloaded, 189.00 MB buffer reserved, lowvram patches: 0"
+                            ],
+    "castWarningPresent":  false,
+    "samplingProgressLines":  [
+                                  "100%|##########| 12/12 [20:50\u003c00:00, 102.62s/it]",
+                                  "100%|##########| 12/12 [20:50\u003c00:00, 104.21s/it]",
+                                  "100%|##########| 10/10 [24:43\u003c00:00, 148.33s/it]",
+                                  "100%|##########| 10/10 [24:43\u003c00:00, 148.36s/it]",
+                                  "100%|##########| 10/10 [11:37\u003c00:00, 70.08s/it]",
+                                  "100%|##########| 10/10 [11:37\u003c00:00, 69.71s/it]"
+                              ],
+    "samplingSecondsPerIteration":  [
+                                        "102.62",
+                                        "104.21",
+                                        "148.33",
+                                        "148.36",
+                                        "70.08",
+                                        "69.71"
+                                    ],
+    "messages":  [
+                     [
+                         "execution_start",
+                         {
+                             "prompt_id":  "d95e6688-94cc-44b5-97d0-093726d9f6d5",
+                             "timestamp":  1797350336542
+                         }
+                     ],
+                     [
+                         "execution_cached",
+                         {
+                             "nodes":  [
+
+                                       ],
+                             "prompt_id":  "d95e6688-94cc-44b5-97d0-093726d9f6d5",
+                             "timestamp":  1797350336556
+                         }
+                     ],
+                     [
+                         "execution_success",
+                         {
+                             "prompt_id":  "d95e6688-94cc-44b5-97d0-093726d9f6d5",
+                             "timestamp":  1797353911463
+                         }
+                     ]
+                 ],
+    "savedFilename":  "HOTPROMPTER_runH8_00001_.png",
+    "savedPath":  "C:\\Users\\OB1JB\\Desktop\\SERVER_DUMPBOX\\COMFIUI OUTPUT\\HOTPROMPTER_runH8_00001_.png",
+    "outputDimensions":  [
+                             768,
+                             768
+                         ],
+    "mechanismClosed":  true,
+    "pixelStatistics":  {
+                            "min":  [
+                                        0,
+                                        0,
+                                        0
+                                    ],
+                            "max":  [
+                                        255,
+                                        253,
+                                        255
+                                    ],
+                            "mean":  [
+                                         84.91104804144965,
+                                         86.55473497178819,
+                                         93.16952684190538
+                                     ],
+                            "nonzeroPixels":  584693
+                        },
+    "runFOriginalMissing":  "C:\\Users\\OB1JB\\Desktop\\SERVER_DUMPBOX\\COMFIUI OUTPUT\\HOTPROMPTER_7e99c89e_00007_.png",
+    "runFComparisonSource":  "bench/run-f-vs-c-crops.png preserved Run F crop",
+    "faceComparisonPendingVisualCrop":  false,
+    "cachedNodes":  [
+
+                    ],
+    "basePassCached":  false,
+    "outsideCropChangedPixelsVsH6":  0,
+    "executedGraphMatchesSavedAndPng":  true,
+    "comparisonPaths":  [
+                            "D:\\HOTPROMPTER\\bench\\run-h8-vs-h7-h6-face-crops.png",
+                            "D:\\HOTPROMPTER\\bench\\run-h8-vs-h7-h6-full-frames.png",
+                            "D:\\HOTPROMPTER\\bench\\run-h8-vs-h7-h6-seam-region.png"
+                        ],
+    "visualAssessment":  {
+                             "face":  "Retains much of H7 definition; still soft at enlarged native-pixel crop",
+                             "drift":  "Jaw/mouth and head angle remain different from H6; reducing 0.45 to 0.38 does not clearly restore H6 geometry",
+                             "seam":  "No obvious hard rectangular seam at full-frame size; textures inside the crop still change",
+                             "outsideCrop":  "All 524288 pixels outside crop exactly match H6",
+                             "verdict":  "Drift persists at 0.38, while detail has not clearly collapsed",
+                             "nextStep":  "Separate proposed run at crop denoise0.34, otherwise same crop and canonical SolidMask -\u003e FeatherMask16; not started",
+                             "cache":  "No cached nodes; all three samplers reran",
+                             "scope":  "No source/default/package changes or commit/push"
+                         }
+}

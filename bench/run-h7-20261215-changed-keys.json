@@ -1,0 +1,187 @@
+[
+  {
+    "path": "9.inputs.images",
+    "before": [
+      "8",
+      0
+    ],
+    "after": [
+      "22",
+      0
+    ]
+  },
+  {
+    "path": "9.inputs.filename_prefix",
+    "before": "HOTPROMPTER_runH6",
+    "after": "HOTPROMPTER_runH7"
+  },
+  {
+    "path": "14",
+    "before": null,
+    "after": {
+      "class_type": "ImageCrop",
+      "inputs": {
+        "image": [
+          "8",
+          0
+        ],
+        "width": 256,
+        "height": 256,
+        "x": 160,
+        "y": 248
+      }
+    }
+  },
+  {
+    "path": "15",
+    "before": null,
+    "after": {
+      "class_type": "ImageScale",
+      "inputs": {
+        "image": [
+          "14",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "width": 512,
+        "height": 512,
+        "crop": "disabled"
+      }
+    }
+  },
+  {
+    "path": "16",
+    "before": null,
+    "after": {
+      "class_type": "VAEEncode",
+      "inputs": {
+        "pixels": [
+          "15",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      }
+    }
+  },
+  {
+    "path": "17",
+    "before": null,
+    "after": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "6",
+          0
+        ],
+        "positive": [
+          "4",
+          0
+        ],
+        "negative": [
+          "4",
+          1
+        ],
+        "latent_image": [
+          "16",
+          0
+        ],
+        "seed": 12345,
+        "steps": 10,
+        "cfg": 2.5,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 0.45
+      }
+    }
+  },
+  {
+    "path": "18",
+    "before": null,
+    "after": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "17",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      }
+    }
+  },
+  {
+    "path": "19",
+    "before": null,
+    "after": {
+      "class_type": "ImageScale",
+      "inputs": {
+        "image": [
+          "18",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "width": 256,
+        "height": 256,
+        "crop": "disabled"
+      }
+    }
+  },
+  {
+    "path": "20",
+    "before": null,
+    "after": {
+      "class_type": "SolidMask",
+      "inputs": {
+        "value": 1.0,
+        "width": 256,
+        "height": 256
+      }
+    }
+  },
+  {
+    "path": "21",
+    "before": null,
+    "after": {
+      "class_type": "FeatherMask",
+      "inputs": {
+        "mask": [
+          "20",
+          0
+        ],
+        "left": 16,
+        "top": 16,
+        "right": 16,
+        "bottom": 16
+      }
+    }
+  },
+  {
+    "path": "22",
+    "before": null,
+    "after": {
+      "class_type": "ImageCompositeMasked",
+      "inputs": {
+        "destination": [
+          "8",
+          0
+        ],
+        "source": [
+          "19",
+          0
+        ],
+        "x": 160,
+        "y": 248,
+        "resize_source": false,
+        "mask": [
+          "21",
+          0
+        ]
+      }
+    }
+  }
+]

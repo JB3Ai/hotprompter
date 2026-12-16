@@ -1,0 +1,17 @@
+[
+  {
+    "path": "5.inputs.width",
+    "before": 512,
+    "after": 640
+  },
+  {
+    "path": "5.inputs.height",
+    "before": 512,
+    "after": 640
+  },
+  {
+    "path": "9.inputs.filename_prefix",
+    "before": "HOTPROMPTER_runH5",
+    "after": "HOTPROMPTER_runH6"
+  }
+]

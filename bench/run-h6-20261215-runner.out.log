@@ -1,0 +1,361 @@
+--lowvram present: True; expected True
+--cpu present: False; expected False
+--fp32-vae present: True; expected True
+H6 graph assertions: ALL PASS
+{
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 640,
+      "height": 640,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "Empty latent"
+    }
+  },
+  "8": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "HOTPROMPTER_runH6"
+    },
+    "_meta": {
+      "title": "Return image to HOTPROMPTER"
+    }
+  },
+  "10": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "12",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 768,
+      "height": 768,
+      "crop": "disabled"
+    }
+  },
+  "11": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "4",
+        1
+      ],
+      "latent_image": [
+        "13",
+        0
+      ],
+      "seed": 12345,
+      "steps": 10,
+      "cfg": 2.5,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 0.32
+    }
+  },
+  "12": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "10",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  }
+}
+Idle VRAM immediately before submit: 2383 MiB
+Run H6 accepted: 5804335b-2728-4e23-9892-be5a297429ed
+Run H6: 30.1s; 0%|          | 0/12 [00:00<?, ?it/s,   Model Initializing ...  ]
+Run H6: 60.2s; 0%|          | 0/12 [00:00<?, ?it/s,   Model Initializing ...  ]
+Run H6: 90.2s; 0%|          | 0/12 [00:00<?, ?it/s,   Model Initializing ...  ]
+Run H6: 120.3s; 8%|8         | 1/12 [01:50<20:12, 110.20s/it,  Model Initialization complete!  ]
+Run H6: 150.4s; 8%|8         | 1/12 [01:50<20:12, 110.20s/it,  Model Initialization complete!  ]
+Run H6: 180.5s; 8%|8         | 1/12 [01:50<20:12, 110.20s/it,  Model Initialization complete!  ]
+Run H6: 210.5s; 8%|8         | 1/12 [01:50<20:12, 110.20s/it,  Model Initialization complete!  ]
+Run H6: 240.6s; 17%|#6        | 2/12 [03:23<16:55, 101.59s/it]
+Run H6: 270.7s; 17%|#6        | 2/12 [03:23<16:55, 101.59s/it]
+Run H6: 300.7s; 17%|#6        | 2/12 [03:23<16:55, 101.59s/it]
+Run H6: 330.8s; 25%|##5       | 3/12 [05:03<15:07, 100.79s/it]
+Run H6: 360.9s; 25%|##5       | 3/12 [05:03<15:07, 100.79s/it]
+Run H6: 391.0s; 25%|##5       | 3/12 [05:03<15:07, 100.79s/it]
+Run H6: 421.1s; 25%|##5       | 3/12 [05:03<15:07, 100.79s/it]
+Run H6: 451.2s; 33%|###3      | 4/12 [06:49<14:04, 105.54s/it]
+Run H6: 481.2s; 33%|###3      | 4/12 [06:49<14:04, 105.54s/it]
+Run H6: 511.3s; 33%|###3      | 4/12 [06:49<14:04, 105.54s/it]
+Run H6: 541.4s; 42%|####1     | 5/12 [08:33<12:05, 103.71s/it]
+Run H6: 571.4s; 42%|####1     | 5/12 [08:33<12:05, 103.71s/it]
+Run H6: 601.5s; 42%|####1     | 5/12 [08:33<12:05, 103.71s/it]
+Run H6: 631.6s; 50%|#####     | 6/12 [10:17<10:26, 104.41s/it]
+Run H6: 661.6s; 50%|#####     | 6/12 [10:17<10:26, 104.41s/it]
+Run H6: 691.7s; 50%|#####     | 6/12 [10:17<10:26, 104.41s/it]
+Run H6: 721.8s; 50%|#####     | 6/12 [10:17<10:26, 104.41s/it]
+Run H6: 751.9s; 58%|#####8    | 7/12 [12:00<08:32, 102.52s/it]
+Run H6: 782.0s; 58%|#####8    | 7/12 [12:00<08:32, 102.52s/it]
+Run H6: 812.0s; 58%|#####8    | 7/12 [12:00<08:32, 102.52s/it]
+Run H6: 842.1s; 67%|######6   | 8/12 [13:43<06:54, 103.62s/it]
+Run H6: 872.2s; 67%|######6   | 8/12 [13:43<06:54, 103.62s/it]
+Run H6: 902.3s; 67%|######6   | 8/12 [13:43<06:54, 103.62s/it]
+Run H6: 932.3s; 67%|######6   | 8/12 [13:43<06:54, 103.62s/it]
+Run H6: 962.4s; 75%|#######5  | 9/12 [15:27<05:10, 103.66s/it]
+Run H6: 992.5s; 75%|#######5  | 9/12 [15:27<05:10, 103.66s/it]
+Run H6: 1022.5s; 75%|#######5  | 9/12 [15:27<05:10, 103.66s/it]
+Run H6: 1052.6s; 83%|########3 | 10/12 [17:09<03:23, 101.65s/it]
+Run H6: 1082.7s; 83%|########3 | 10/12 [17:09<03:23, 101.65s/it]
+Run H6: 1112.8s; 83%|########3 | 10/12 [17:09<03:23, 101.65s/it]
+Run H6: 1143.5s; 83%|########3 | 10/12 [17:09<03:23, 101.65s/it]
+Run H6: 1173.6s; 92%|#########1| 11/12 [18:53<01:44, 104.88s/it]
+Run H6: 1203.7s; 92%|#########1| 11/12 [18:53<01:44, 104.88s/it]
+Run H6: 1233.8s; 92%|#########1| 11/12 [18:53<01:44, 104.88s/it]
+Run H6: 1263.8s; 100%|##########| 12/12 [20:41<00:00, 103.47s/it]
+Run H6: 1293.9s; 0%|          | 0/10 [00:00<?, ?it/s,   Model Initializing ...  ]
+Run H6: 1324.0s; 0%|          | 0/10 [00:00<?, ?it/s,   Model Initializing ...  ]
+Run H6: 1354.0s; 0%|          | 0/10 [00:00<?, ?it/s,   Model Initializing ...  ]
+Run H6: 1384.1s; 0%|          | 0/10 [00:00<?, ?it/s,   Model Initializing ...  ]
+Run H6: 1414.2s; 10%|#         | 1/10 [02:27<22:11, 147.93s/it,  Model Initialization complete!  ]
+Run H6: 1444.2s; 10%|#         | 1/10 [02:27<22:11, 147.93s/it,  Model Initialization complete!  ]
+Run H6: 1474.3s; 10%|#         | 1/10 [02:27<22:11, 147.93s/it,  Model Initialization complete!  ]
+Run H6: 1504.4s; 10%|#         | 1/10 [02:27<22:11, 147.93s/it,  Model Initialization complete!  ]
+Run H6: 1534.4s; 10%|#         | 1/10 [02:27<22:11, 147.93s/it,  Model Initialization complete!  ]
+Run H6: 1564.6s; 20%|##        | 2/10 [04:51<19:26, 145.80s/it]
+Run H6: 1594.6s; 20%|##        | 2/10 [04:51<19:26, 145.80s/it]
+Run H6: 1624.7s; 20%|##        | 2/10 [04:51<19:26, 145.80s/it]
+Run H6: 1654.8s; 20%|##        | 2/10 [04:51<19:26, 145.80s/it]
+Run H6: 1684.8s; 20%|##        | 2/10 [04:51<19:26, 145.80s/it]
+Run H6: 1714.9s; 30%|###       | 3/10 [07:16<16:57, 145.39s/it]
+Run H6: 1745.0s; 30%|###       | 3/10 [07:16<16:57, 145.39s/it]
+Run H6: 1775.0s; 30%|###       | 3/10 [07:16<16:57, 145.39s/it]
+Run H6: 1805.1s; 30%|###       | 3/10 [07:16<16:57, 145.39s/it]
+Run H6: 1835.2s; 30%|###       | 3/10 [07:16<16:57, 145.39s/it]
+Run H6: 1865.2s; 40%|####      | 4/10 [09:45<14:48, 148.06s/it]
+Run H6: 1895.3s; 40%|####      | 4/10 [09:45<14:48, 148.06s/it]
+Run H6: 1925.4s; 40%|####      | 4/10 [09:45<14:48, 148.06s/it]
+Run H6: 1955.5s; 40%|####      | 4/10 [09:45<14:48, 148.06s/it]
+Run H6: 1985.5s; 40%|####      | 4/10 [09:45<14:48, 148.06s/it]
+Run H6: 2015.6s; 50%|#####     | 5/10 [12:14<12:26, 149.33s/it]
+Run H6: 2045.6s; 50%|#####     | 5/10 [12:14<12:26, 149.33s/it]
+Run H6: 2075.7s; 50%|#####     | 5/10 [12:14<12:26, 149.33s/it]
+Run H6: 2105.8s; 50%|#####     | 5/10 [12:14<12:26, 149.33s/it]
+Run H6: 2135.9s; 50%|#####     | 5/10 [12:14<12:26, 149.33s/it]
+Run H6: 2165.9s; 60%|######    | 6/10 [14:40<09:45, 146.36s/it]
+Run H6: 2195.9s; 60%|######    | 6/10 [14:40<09:45, 146.36s/it]
+Run H6: 2226.0s; 60%|######    | 6/10 [14:40<09:45, 146.36s/it]
+Run H6: 2256.0s; 60%|######    | 6/10 [14:40<09:45, 146.36s/it]
+Run H6: 2286.1s; 60%|######    | 6/10 [14:40<09:45, 146.36s/it]
+Run H6: 2316.2s; 70%|#######   | 7/10 [17:06<07:16, 145.58s/it]
+Run H6: 2346.2s; 70%|#######   | 7/10 [17:06<07:16, 145.58s/it]
+Run H6: 2376.9s; 70%|#######   | 7/10 [17:06<07:16, 145.58s/it]
+Run H6: 2406.9s; 70%|#######   | 7/10 [17:06<07:16, 145.58s/it]
+Run H6: 2437.0s; 70%|#######   | 7/10 [17:06<07:16, 145.58s/it]
+Run H6: 2467.1s; 80%|########  | 8/10 [19:45<05:18, 159.07s/it]
+Run H6: 2497.2s; 80%|########  | 8/10 [19:45<05:18, 159.07s/it]
+Run H6: 2527.2s; 80%|########  | 8/10 [19:45<05:18, 159.07s/it]
+Run H6: 2557.3s; 80%|########  | 8/10 [19:45<05:18, 159.07s/it]
+Run H6: 2587.4s; 80%|########  | 8/10 [19:45<05:18, 159.07s/it]
+Run H6: 2617.5s; 80%|########  | 8/10 [19:45<05:18, 159.07s/it]
+Run H6: 2647.5s; 90%|######### | 9/10 [22:40<02:54, 174.64s/it]
+Run H6: 2677.6s; 90%|######### | 9/10 [22:40<02:54, 174.64s/it]
+Run H6: 2707.7s; 90%|######### | 9/10 [22:40<02:54, 174.64s/it]
+Run H6: 2737.7s; 90%|######### | 9/10 [22:40<02:54, 174.64s/it]
+Run H6: 2767.8s; 90%|######### | 9/10 [22:40<02:54, 174.64s/it]
+Run H6: 2797.8s; 100%|##########| 10/10 [25:13<00:00, 151.34s/it]
+Run H6: 2827.9s; 100%|##########| 10/10 [25:13<00:00, 151.34s/it]
+{
+  "label": "gpu-image-space-refine-768-H6-20261215",
+  "measurement": "direct submission; app builder bypassed",
+  "graphSource": "bench/graph-runH5.json; only node 5 base 512 to 640 and prefix changed; denoise 0.32, target 768 unchanged; no restart",
+  "graphPath": "D:\\HOTPROMPTER\\bench\\graph-runH6.json",
+  "profileArgv": [
+    "ComfyUI\\main.py",
+    "--listen",
+    "127.0.0.1",
+    "--port",
+    "8188",
+    "--enable-cors-header",
+    "http://tauri.localhost",
+    "--use-pytorch-cross-attention",
+    "--preview-method",
+    "none",
+    "--lowvram",
+    "--reserve-vram",
+    "0.2",
+    "--fp32-vae",
+    "--output-directory",
+    "C:\\Users\\OB1JB\\Desktop\\SERVER_DUMPBOX\\COMFIUI OUTPUT"
+  ],
+  "restart": {
+    "startedAt": "2026-12-13T12:23:32.0716181Z",
+    "pid": 14344,
+    "arguments": [
+      "-s",
+      "ComfyUI\\main.py",
+      "--listen",
+      "127.0.0.1",
+      "--port",
+      "8188",
+      "--enable-cors-header",
+      "http://tauri.localhost",
+      "--use-pytorch-cross-attention",
+      "--preview-method",
+      "none",
+      "--lowvram",
+      "--reserve-vram",
+      "0.2",
+      "--fp32-vae",
+      "--output-directory",
+      "C:\\Users\\OB1JB\\Desktop\\SERVER_DUMPBOX\\COMFIUI OUTPUT"
+    ],
+    "stderrLog": "D:\\HOTPROMPTER\\bench\\run-h4-engine.err.log",
+    "stdoutLog": "D:\\HOTPROMPTER\\bench\\run-h4-engine.out.log"
+  },
+  "consoleSource": "D:\\HOTPROMPTER\\bench\\run-h4-engine.err.log",
+  "idleVramMiB": 2383,
+  "idleScope": "whole GPU immediately before submission",
+  "startedAt": "2026-12-15T00:23:11.481317+00:00",
+  "status": "complete",
+  "promptId": "5804335b-2728-4e23-9892-be5a297429ed",
+  "deadlineSeconds": 10800,
+  "pollIntervalSeconds": 5,
+  "vramIntervalSeconds": 5,
+  "staleHotprompterMetadata": false,
+  "abortSignals": [],
+  "submissionHttpStatus": 200,
+  "submissionResponse": {
+    "prompt_id": "5804335b-2728-4e23-9892-be5a297429ed",
+    "number": 2,
+    "node_errors": {}
+  },
+  "timeObservedSeconds": 2827.890000000014,
+  "elapsed": 2832.921000000002,
+  "elapsedLabel": "end-to-end wall time",
+  "peakVramMiB": 3890,
+  "idleToPeakDeltaMiB": 1507,
+  "partialLoadingLines": [
+    "\u001b[32m[INFO]\u001b[0m loaded partially; 2353.42 MB usable, 2159.25 MB loaded, 2328.00 MB offloaded, 189.00 MB buffer reserved, lowvram patches: 0",
+    "\u001b[32m[INFO]\u001b[0m Unloaded partially: 1197.00 MB freed, 962.25 MB remains loaded, 275.62 MB buffer reserved, lowvram patches: 0",
+    "\u001b[32m[INFO]\u001b[0m loaded partially; 2353.42 MB usable, 2159.25 MB loaded, 2328.00 MB offloaded, 189.00 MB buffer reserved, lowvram patches: 0",
+    "\u001b[32m[INFO]\u001b[0m Unloaded partially: 595.25 MB freed, 1564.00 MB remains loaded, 189.00 MB buffer reserved, lowvram patches: 0"
+  ],
+  "castWarningPresent": false,
+  "samplingProgressLines": [
+    "100%|##########| 12/12 [20:41<00:00, 107.69s/it]",
+    "100%|##########| 12/12 [20:41<00:00, 103.47s/it]",
+    "100%|##########| 10/10 [25:13<00:00, 153.40s/it]",
+    "100%|##########| 10/10 [25:13<00:00, 151.34s/it]"
+  ],
+  "samplingSecondsPerIteration": [
+    "107.69",
+    "103.47",
+    "153.40",
+    "151.34"
+  ],
+  "messages": [
+    [
+      "execution_start",
+      {
+        "prompt_id": "5804335b-2728-4e23-9892-be5a297429ed",
+        "timestamp": 1797294191508
+      }
+    ],
+    [
+      "execution_cached",
+      {
+        "nodes": [
+          "3",
+          "4",
+          "6"
+        ],
+        "prompt_id": "5804335b-2728-4e23-9892-be5a297429ed",
+        "timestamp": 1797294191517
+      }
+    ],
+    [
+      "execution_success",
+      {
+        "prompt_id": "5804335b-2728-4e23-9892-be5a297429ed",
+        "timestamp": 1797297020399
+      }
+    ]
+  ],
+  "savedFilename": "HOTPROMPTER_runH6_00001_.png",
+  "savedPath": "C:\\Users\\OB1JB\\Desktop\\SERVER_DUMPBOX\\COMFIUI OUTPUT\\HOTPROMPTER_runH6_00001_.png",
+  "outputDimensions": [
+    768,
+    768
+  ],
+  "mechanismClosed": true,
+  "pixelStatistics": {
+    "min": [
+      0,
+      0,
+      0
+    ],
+    "max": [
+      248,
+      253,
+      255
+    ],
+    "mean": [
+      84.86552090115018,
+      86.56363254123264,
+      93.28897433810764
+    ],
+    "nonzeroPixels": 584622
+  },
+  "runFOriginalMissing": "C:\\Users\\OB1JB\\Desktop\\SERVER_DUMPBOX\\COMFIUI OUTPUT\\HOTPROMPTER_7e99c89e_00007_.png",
+  "runFComparisonSource": "bench/run-f-vs-c-crops.png preserved Run F crop",
+  "faceComparisonPendingVisualCrop": true,
+  "cachedNodes": [
+    "3",
+    "4",
+    "6"
+  ],
+  "basePassCached": false
+}

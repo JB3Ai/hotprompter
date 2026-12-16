@@ -1,0 +1,199 @@
+{
+    "label":  "gpu-image-space-refine-768-H6-20261215",
+    "measurement":  "direct submission; app builder bypassed",
+    "graphSource":  "bench/graph-runH5.json; only node 5 base 512 to 640 and prefix changed; denoise 0.32, target 768 unchanged; no restart",
+    "graphPath":  "D:\\HOTPROMPTER\\bench\\graph-runH6.json",
+    "profileArgv":  [
+                        "ComfyUI\\main.py",
+                        "--listen",
+                        "127.0.0.1",
+                        "--port",
+                        "8188",
+                        "--enable-cors-header",
+                        "http://tauri.localhost",
+                        "--use-pytorch-cross-attention",
+                        "--preview-method",
+                        "none",
+                        "--lowvram",
+                        "--reserve-vram",
+                        "0.2",
+                        "--fp32-vae",
+                        "--output-directory",
+                        "C:\\Users\\OB1JB\\Desktop\\SERVER_DUMPBOX\\COMFIUI OUTPUT"
+                    ],
+    "restart":  {
+                    "startedAt":  "2026-12-13T12:23:32.0716181Z",
+                    "pid":  14344,
+                    "arguments":  [
+                                      "-s",
+                                      "ComfyUI\\main.py",
+                                      "--listen",
+                                      "127.0.0.1",
+                                      "--port",
+                                      "8188",
+                                      "--enable-cors-header",
+                                      "http://tauri.localhost",
+                                      "--use-pytorch-cross-attention",
+                                      "--preview-method",
+                                      "none",
+                                      "--lowvram",
+                                      "--reserve-vram",
+                                      "0.2",
+                                      "--fp32-vae",
+                                      "--output-directory",
+                                      "C:\\Users\\OB1JB\\Desktop\\SERVER_DUMPBOX\\COMFIUI OUTPUT"
+                                  ],
+                    "stderrLog":  "D:\\HOTPROMPTER\\bench\\run-h4-engine.err.log",
+                    "stdoutLog":  "D:\\HOTPROMPTER\\bench\\run-h4-engine.out.log"
+                },
+    "consoleSource":  "D:\\HOTPROMPTER\\bench\\run-h4-engine.err.log",
+    "idleVramMiB":  2383,
+    "idleScope":  "whole GPU immediately before submission",
+    "startedAt":  "2026-12-15T00:23:11.481317+00:00",
+    "status":  "complete",
+    "promptId":  "5804335b-2728-4e23-9892-be5a297429ed",
+    "deadlineSeconds":  10800,
+    "pollIntervalSeconds":  5,
+    "vramIntervalSeconds":  5,
+    "staleHotprompterMetadata":  false,
+    "abortSignals":  [
+
+                     ],
+    "submissionHttpStatus":  200,
+    "submissionResponse":  {
+                               "prompt_id":  "5804335b-2728-4e23-9892-be5a297429ed",
+                               "number":  2,
+                               "node_errors":  {
+
+                                               }
+                           },
+    "timeObservedSeconds":  2827.890000000014,
+    "elapsed":  2832.921000000002,
+    "elapsedLabel":  "end-to-end wall time",
+    "peakVramMiB":  3890,
+    "idleToPeakDeltaMiB":  1507,
+    "partialLoadingLines":  [
+                                "\u001b[32m[INFO]\u001b[0m loaded partially; 2353.42 MB usable, 2159.25 MB loaded, 2328.00 MB offloaded, 189.00 MB buffer reserved, lowvram patches: 0",
+                                "\u001b[32m[INFO]\u001b[0m Unloaded partially: 1197.00 MB freed, 962.25 MB remains loaded, 275.62 MB buffer reserved, lowvram patches: 0",
+                                "\u001b[32m[INFO]\u001b[0m loaded partially; 2353.42 MB usable, 2159.25 MB loaded, 2328.00 MB offloaded, 189.00 MB buffer reserved, lowvram patches: 0",
+                                "\u001b[32m[INFO]\u001b[0m Unloaded partially: 595.25 MB freed, 1564.00 MB remains loaded, 189.00 MB buffer reserved, lowvram patches: 0"
+                            ],
+    "castWarningPresent":  false,
+    "samplingProgressLines":  [
+                                  "100%|##########| 12/12 [20:41\u003c00:00, 107.69s/it]",
+                                  "100%|##########| 12/12 [20:41\u003c00:00, 103.47s/it]",
+                                  "100%|##########| 10/10 [25:13\u003c00:00, 153.40s/it]",
+                                  "100%|##########| 10/10 [25:13\u003c00:00, 151.34s/it]"
+                              ],
+    "samplingSecondsPerIteration":  [
+                                        "107.69",
+                                        "103.47",
+                                        "153.40",
+                                        "151.34"
+                                    ],
+    "messages":  [
+                     [
+                         "execution_start",
+                         {
+                             "prompt_id":  "5804335b-2728-4e23-9892-be5a297429ed",
+                             "timestamp":  1797294191508
+                         }
+                     ],
+                     [
+                         "execution_cached",
+                         {
+                             "nodes":  [
+                                           "3",
+                                           "4",
+                                           "6"
+                                       ],
+                             "prompt_id":  "5804335b-2728-4e23-9892-be5a297429ed",
+                             "timestamp":  1797294191517
+                         }
+                     ],
+                     [
+                         "execution_success",
+                         {
+                             "prompt_id":  "5804335b-2728-4e23-9892-be5a297429ed",
+                             "timestamp":  1797297020399
+                         }
+                     ]
+                 ],
+    "savedFilename":  "HOTPROMPTER_runH6_00001_.png",
+    "savedPath":  "C:\\Users\\OB1JB\\Desktop\\SERVER_DUMPBOX\\COMFIUI OUTPUT\\HOTPROMPTER_runH6_00001_.png",
+    "outputDimensions":  [
+                             768,
+                             768
+                         ],
+    "mechanismClosed":  true,
+    "pixelStatistics":  {
+                            "min":  [
+                                        0,
+                                        0,
+                                        0
+                                    ],
+                            "max":  [
+                                        248,
+                                        253,
+                                        255
+                                    ],
+                            "mean":  [
+                                         84.86552090115018,
+                                         86.56363254123264,
+                                         93.28897433810764
+                                     ],
+                            "nonzeroPixels":  584622
+                        },
+    "runFOriginalMissing":  "C:\\Users\\OB1JB\\Desktop\\SERVER_DUMPBOX\\COMFIUI OUTPUT\\HOTPROMPTER_7e99c89e_00007_.png",
+    "runFComparisonSource":  "bench/run-f-vs-c-crops.png preserved Run F crop",
+    "faceComparisonPendingVisualCrop":  true,
+    "cachedNodes":  [
+                        "3",
+                        "4",
+                        "6"
+                    ],
+    "basePassCached":  false,
+    "executedGraphMatchesSavedAndPng":  true,
+    "comparisonPaths":  [
+                            "D:\\HOTPROMPTER\\bench\\run-h6-vs-h5-face-crops.png",
+                            "D:\\HOTPROMPTER\\bench\\run-h6-vs-h5-full-frames.png",
+                            "D:\\HOTPROMPTER\\bench\\run-h6-vs-h5-leg-crops.png"
+                        ],
+    "faceCropBoxes":  {
+                          "H5":  [
+                                     325,
+                                     350,
+                                     393,
+                                     422
+                                 ],
+                          "H6":  [
+                                     252,
+                                     342,
+                                     320,
+                                     414
+                                 ]
+                      },
+    "legCropBoxes":  {
+                         "H5":  [
+                                    300,
+                                    440,
+                                    470,
+                                    705
+                                ],
+                         "H6":  [
+                                    205,
+                                    465,
+                                    375,
+                                    730
+                                ]
+                     },
+    "visualAssessment":  {
+                             "contours":  "No duplicated or ghosted leg/boot contours visible in inspected full frame and leg crop",
+                             "face":  "Coherent and more legible, but still visibly soft in enlarged crop; no crisp fine facial detail",
+                             "composition":  "Changed substantially: H5 subject turned away, H6 subject facing camera. Separate subject crop boxes recorded; orientation and lighting limit a direct sharpness comparison.",
+                             "verdict":  "640 base completed successfully with clean contours. This single changed-composition sample does not establish a clear face-sharpness pass or justify changing app defaults.",
+                             "nextStep":  "Stop denoise tuning. Crop-and-refine / FaceDetailer compatibility review is the next proposed face-detail work; no installation or additional render started.",
+                             "basePass":  "Node 7 reran; history cached only nodes 3, 4, 6",
+                             "scope":  "No app source, config or default changes; no commit or push"
+                         }
+}

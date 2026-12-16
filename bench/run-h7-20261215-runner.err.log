@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "D:\HOTPROMPTER\bench\run-h7-20261215.py", line 73, in <module>
+    assert not set(required) - set(node['inputs']), f'Missing inputs at node {node_id}: {set(required) - set(node["inputs"])}'
+AssertionError: Missing inputs at node 4: {'images'}
