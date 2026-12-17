@@ -1,0 +1,13 @@
+{
+  "source": "https://huggingface.co/nynxz/Qwen-Image-2.1",
+  "revision": "011b97bb8f69f5e1a1651239977dcdf33b371abf",
+  "url": "https://huggingface.co/nynxz/Qwen-Image-2.1/resolve/011b97bb8f69f5e1a1651239977dcdf33b371abf/loras/qwen_image_2.1_turbo_lora_fro_153mb_bf16.safetensors?download=true",
+  "path": "D:\\ComfyUI-GGUF\\models\\comfy-default\\loras\\qwen_image_2.1_turbo_lora_fro_153mb_bf16.safetensors",
+  "expectedBytes": 153229634,
+  "expectedSha256": "fd1506a90d98078d031a2afb079648ec8f74b4fa86ddaa41077f9c2f7392af0b",
+  "license": "qwen-research",
+  "status": "downloaded-verified",
+  "sha256": "fd1506a90d98078d031a2afb079648ec8f74b4fa86ddaa41077f9c2f7392af0b",
+  "bytes": 153229634,
+  "elapsed": 9.812999999994645
+}

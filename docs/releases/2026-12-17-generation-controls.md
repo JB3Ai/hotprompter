@@ -11,8 +11,19 @@ Prompt drafts remain string-only. Canvas dimensions, sampling, seeds, LoRA selec
 
 ## Validation
 
-TypeScript, dimension checks, the three regression scripts and the production build pass. The five pre-existing ESLint warnings remain. Browser evidence is in `bench/release-ui.json` and `bench/release-controls.png`; prior finishing evidence is in `bench/p3-crop-corrected.json`.
+TypeScript, dimension checks, the three regression scripts, the production build and the OpenNext adapter build pass. The five pre-existing ESLint warnings remain. Wrangler also emitted a direct-eval warning from the generated Prisma bundle; deployment succeeded. Browser evidence is in `bench/release-ui.json` and `bench/release-controls.png`; prior finishing evidence is in `bench/p3-crop-corrected.json`.
 
 ## LoRA status
 
-**Runtime execution UNVERIFIED at release.** The chain, inventory validation and weights are graph-tested only. No model binary is included in this repository. A single real render at weight 0.8 is required before changing this status; it must show that the compatible Qwen-Image 2.1 adapter actually applies rather than being silently ignored. SDXL and older Qwen adapters do not establish compatibility with this graph.
+**Runtime exercised; full adapter compatibility remains UNVERIFIED.** After deployment, one real UI render used the [153MB Qwen-Image 2.1 Turbo adapter](https://huggingface.co/nynxz/Qwen-Image-2.1) at strength 0.8: 512x512, 8 steps, CFG 1, euler/simple, finishing off. It completed in 423.585s with peak VRAM 3873 MiB and saved a coherent PNG, with no OOM, fallback or invalid-value warning.
+
+This is **not a clean LoRA pass**: ComfyUI reported 96 unmatched `img_mlp.gate_up` entries across all 32 transformer blocks. The adapter has 596 header entries; the ignored entries are 32 alpha/down/up triples. Active low-VRAM patches confirm it was not wholly ignored. The installed loader maps fused `gate_up` weights through split `gate_layer`/`proj` names, but this adapter addresses the fused name. A compatible export or a separately validated loader-mapping change is required before claiming full compatibility. No engine/dependency changes or second render were performed.
+
+- ComfyUI commit: `a592c0a65`.
+- Adapter revision: `011b97bb8f69f5e1a1651239977dcdf33b371abf`.
+- Adapter SHA-256: `fd1506a90d98078d031a2afb079648ec8f74b4fa86ddaa41077f9c2f7392af0b`.
+- Prompt ID: `7a9b3aed-4e40-4c91-8c6b-300648cee539`.
+- Output: `HOTPROMPTER_6f4b30ff_00001_.png` in the configured output folder.
+- Evidence: [run record](../../bench/lora-08.json), [console](../../bench/lora-08-console.txt), [PNG](../../bench/lora-08-output.png).
+
+The model binary is installed locally and is not included in this repository. SDXL and older Qwen adapters do not establish compatibility with this graph. The UI release was pushed as `b6b3f24` and deployed as Worker version `e828a4a2-ee0b-432a-8eda-f746e5e27b70`.

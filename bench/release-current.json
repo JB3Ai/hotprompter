@@ -1,0 +1,12 @@
+{
+  "sourceCommit": "b6b3f2473c93b5f63c2212f4b931773709c99bbe",
+  "githubPushed": true,
+  "cloudflareVersion": "e828a4a2-ee0b-432a-8eda-f746e5e27b70",
+  "cloudflareDeployment": "ba62dde0-2e02-4b0b-8415-43cc3bdd17f8",
+  "openNextBuild": "passed",
+  "loraStatus": "completed once at0.8; 96 unmatched gate_up entries; full adapter compatibility unverified",
+  "httpSmoke": "unauthenticated requests returned403; authenticated public UI not verified",
+  "loraPromptId": "7a9b3aed-4e40-4c91-8c6b-300648cee539",
+  "loraElapsed": 423.585,
+  "loraPeakVramMiB": 3873
+}

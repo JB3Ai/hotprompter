@@ -1,0 +1,124 @@
+[32m[INFO][0m got prompt
+[32m[INFO][0m Found quantization metadata version 1
+[32m[INFO][0m Using MixedPrecisionOps for text encoder
+[32m[INFO][0m Model storage policy: fast_disk=True paths=['D:\\ComfyUI-GGUF\\models\\comfyui\\text_encoders\\qwen3vl_8b_int8_convrot.safetensors']
+[32m[INFO][0m Requested to load QwenImage21TEModel_
+[32m[INFO][0m loaded completely;  8917.48 MB loaded, full load: True
+[32m[INFO][0m CLIP/text encoder model load device: cpu, offload device: cpu, current: cpu, dtype: torch.float16
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.0.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.0.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.0.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.1.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.1.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.1.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.10.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.10.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.10.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.11.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.11.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.11.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.12.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.12.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.12.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.13.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.13.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.13.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.14.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.14.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.14.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.15.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.15.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.15.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.16.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.16.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.16.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.17.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.17.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.17.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.18.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.18.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.18.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.19.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.19.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.19.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.2.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.2.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.2.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.20.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.20.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.20.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.21.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.21.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.21.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.22.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.22.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.22.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.23.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.23.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.23.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.24.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.24.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.24.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.25.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.25.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.25.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.26.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.26.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.26.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.27.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.27.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.27.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.28.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.28.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.28.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.29.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.29.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.29.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.3.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.3.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.3.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.30.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.30.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.30.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.31.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.31.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.31.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.4.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.4.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.4.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.5.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.5.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.5.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.6.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.6.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.6.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.7.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.7.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.7.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.8.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.8.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.8.img_mlp.gate_up.lora_up.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.9.img_mlp.gate_up.alpha
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.9.img_mlp.gate_up.lora_down.weight
+[1m[33m[WARNING][0m lora key not loaded: diffusion_model.transformer_blocks.9.img_mlp.gate_up.lora_up.weight
+[32m[INFO][0m Requested to load QwenImage21
+[32m[INFO][0m loaded partially; 2353.42 MB usable, 2159.25 MB loaded, 2328.00 MB offloaded, 189.00 MB buffer reserved, lowvram patches: 0
+
+  0%|          | 0/8 [00:00<?, ?it/s]
+  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]
+  0%|          | 0/8 [00:47<?, ?it/s,  Model Initialization complete!  ]
+ 12%|#2        | 1/8 [00:47<05:33, 47.66s/it,  Model Initialization complete!  ]
+ 12%|#2        | 1/8 [01:22<05:33, 47.66s/it]
+ 25%|##5       | 2/8 [01:22<04:06, 41.05s/it]
+ 38%|###7      | 3/8 [02:03<03:28, 41.63s/it]
+ 50%|#####     | 4/8 [02:45<02:45, 41.31s/it]
+ 62%|######2   | 5/8 [03:27<02:06, 42.25s/it]
+ 75%|#######5  | 6/8 [04:09<01:23, 41.81s/it]
+ 88%|########7 | 7/8 [04:50<00:41, 41.77s/it]
+100%|##########| 8/8 [05:32<00:00, 41.57s/it]
+100%|##########| 8/8 [05:32<00:00, 41.56s/it]
+[32m[INFO][0m Comfy model compiler graph breaks: 31, rogues: 0
+[32m[INFO][0m Requested to load WanVAE
+[32m[INFO][0m Unloaded partially: 595.23 MB freed, 1564.02 MB remains loaded, 189.00 MB buffer reserved, lowvram patches: 4
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 1288MB Staged. 0 patches attached. Force pre-loaded 68 weights: 179 KB.
+[32m[INFO][0m [32mPrompt executed in 420.54 seconds[0m
