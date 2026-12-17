@@ -244,6 +244,7 @@ function pick<T>(list: readonly T[]): T {
 export function randomizeDraft(): Draft {
   const d: Draft = {};
   for (const key of CORE_KEYS) {
+    if (key === "heritage" && d.fantasyRace !== "human") continue;
     const field = FIELD_DEFS.find((f) => f.key === key);
     if (field) d[key] = pick(field.options);
   }

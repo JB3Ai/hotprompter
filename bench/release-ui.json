@@ -1,0 +1,31 @@
+{
+  "errors": [],
+  "fluidsLabel": "Fluids / Mess",
+  "subjectHumanCount": "9/9",
+  "subjectHumanValues": {
+    "prompt-persona": "woman",
+    "prompt-fantasyRace": "human",
+    "prompt-age": "21",
+    "prompt-heritage": "American",
+    "prompt-body": "slim",
+    "prompt-hairColor": "jet black",
+    "prompt-hairLength": "shoulder-length",
+    "prompt-hairStyle": "worn loose",
+    "prompt-eyeColor": "dark brown"
+  },
+  "explicitCount": "6/6",
+  "nonHumanHeritage": "omitted",
+  "subjectNonHumanCount": "8/9",
+  "pinUnset": {
+    "opacity": "0.45",
+    "border": "1px",
+    "borderStyle": "solid"
+  },
+  "pinSet": {
+    "opacity": "1",
+    "background": "rgb(0, 204, 255)"
+  },
+  "stackBottomGap": 46,
+  "stickyTop": 140,
+  "status": "passed"
+}

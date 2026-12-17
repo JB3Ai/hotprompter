@@ -268,7 +268,8 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
   const eligibleForGroup=(group:string)=>fieldsForGroup(group).filter(f=>!lockedKeys.includes(f.key)&&(!f.explicit||explicitMode)&&f.options.some(v=>!NULL_VALUES.has(v)));
   function randomizeGroup(group:string){
     const fields=eligibleForGroup(group);if(!fields.length)return;
-    const next={...draft};for(const field of fields){const options=field.options.filter(v=>!NULL_VALUES.has(v));next[field.key]=options[Math.floor(Math.random()*options.length)]}
+    const next={...draft};for(const field of fields){const options=field.options.filter(v=>!NULL_VALUES.has(v)||(field.key==="fantasyRace"&&v==="human"));next[field.key]=options[Math.floor(Math.random()*options.length)]}
+    if(group===SUBJECT_GROUP&&next.fantasyRace!=="human"&&!lockedKeys.includes("heritage"))next.heritage="";
     const resolved=resolveDraft(next);const projected={...draft};for(const field of fieldsForGroup(group).filter(f=>!lockedKeys.includes(f.key))){projected[field.key]=resolved[field.key]??"";manualDraftRef.current[field.key]=projected[field.key]}
     manualPromptRef.current=null;setDraft(projected);setPromptSource("controls");setServerChecked(false);
   }

@@ -256,8 +256,11 @@ h2 { text-transform:uppercase; letter-spacing:.04em; }
 .prompt-field:disabled { opacity:.45; }
 .field-label-row { display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0; }
 .field-label-row label { color:var(--muted);font-size:12px; }
-.field-label-row .control-pin { display:grid;place-items:center;width:28px;height:28px;min-height:28px;min-width:28px;padding:0;border:1px solid transparent;border-radius:4px; }
-.field-label-row .control-pin:hover,.field-label-row .control-pin[aria-pressed=true] { border-color:var(--line);background:var(--panel2); }
+.field-label-row .control-pin { display:grid;place-items:center;width:28px;height:28px;min-height:28px;min-width:28px;padding:0;border:1px solid currentColor;border-radius:4px;color:var(--text);opacity:.45; }
+.field-label-row .control-pin:hover { opacity:.8; }
+.field-label-row .control-pin[aria-pressed=true] { opacity:1;color:var(--bg);border-color:var(--accent);background:var(--accent); }
+.field-group[data-group="Subject"] .rotary-field { margin-top:0;gap:4px; }
+.field-group[data-group="Subject"] .rotary-grid { row-gap:2px; }
 .explicit-toggle { align-self:start; }
 .ratio-options { display:flex;flex-wrap:wrap;gap:6px;border:0; }
 .ratio-options button { display:flex;gap:5px;align-items:center;padding:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:5px;min-height:44px; }

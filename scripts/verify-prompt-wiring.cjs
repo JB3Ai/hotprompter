@@ -5,6 +5,18 @@ require.extensions['.ts'] = (module, filename) => module._compile(ts.transpileMo
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true }
 }).outputText, filename);
 const options = require('../lib/options.ts');
+assert.equal(options.FIELD_DEFS.find(field => field.key === 'fluids').label, 'Fluids / Mess');
+const originalRandom = Math.random;
+let randomSeed = 42, sawHuman = false, sawNonHuman = false;
+try {
+  Math.random = () => ((randomSeed = (Math.imul(randomSeed, 1664525) + 1013904223) >>> 0) / 0x100000000);
+  for (let i = 0; i < 256; i++) {
+    const randomized = options.randomizeDraft();
+    if (randomized.fantasyRace === 'human') { sawHuman = true; assert(randomized.heritage); }
+    else { sawNonHuman = true; assert(!randomized.heritage); }
+  }
+  assert(sawHuman && sawNonHuman);
+} finally { Math.random = originalRandom; }
 const { RULES, FRAMING_TIER, TIER_BUDGET, FULL_BODY_HIDDEN } = require('../lib/prompt-rules.ts');
 const { buildPrompt, resolveDraft } = require('../lib/prompt.ts');
 const presets = require('../lib/preset-library.ts');
