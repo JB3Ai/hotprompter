@@ -10,4 +10,6 @@ export const Q4_ENCODER_FILE = process.env.COMFYUI_CLIP_Q4_MODEL?.trim() ?? "";
 export const FALLBACK_ENCODER_FILE = process.env.COMFYUI_CLIP_FALLBACK_MODEL?.trim()
   || (COMFY_MODELS.clip.toLowerCase().endsWith(".gguf")
     ? "qwen3vl_8b_int8_convrot.safetensors" : COMFY_MODELS.clip);
-export const MAX_IMAGE_DIMENSION = 512;
+export const MAX_IMAGE_DIMENSION = 1024;
+export const SIZE_LONG_EDGE = [512, 640, 768, 1024] as const;
+export const MAX_PIXELS = 600_000;

@@ -1,0 +1,66 @@
+{
+  "screenshots": [
+    "p3-review-ratios-1024.png",
+    "p3-review-footer-clearance.png"
+  ],
+  "errors": [],
+  "ratios": [
+    {
+      "label": "Aspect ratio 1:1",
+      "disabled": true,
+      "title": "1 048 576 pixels exceeds cap"
+    },
+    {
+      "label": "Aspect ratio 4:3",
+      "disabled": true,
+      "title": "786 432 pixels exceeds cap"
+    },
+    {
+      "label": "Aspect ratio 3:2",
+      "disabled": true,
+      "title": "704 512 pixels exceeds cap"
+    },
+    {
+      "label": "Aspect ratio 16:9",
+      "disabled": false,
+      "title": "589 824 pixels"
+    },
+    {
+      "label": "Aspect ratio 3:4",
+      "disabled": true,
+      "title": "786 432 pixels exceeds cap"
+    },
+    {
+      "label": "Aspect ratio 2:3",
+      "disabled": true,
+      "title": "704 512 pixels exceeds cap"
+    },
+    {
+      "label": "Aspect ratio 9:16",
+      "disabled": false,
+      "title": "589 824 pixels"
+    }
+  ],
+  "clearance": {
+    "footer": {
+      "top": 1023,
+      "bottom": 1100,
+      "left": 0,
+      "right": 1500
+    },
+    "bodyDetail": {
+      "top": 693.3125,
+      "bottom": 828.703125,
+      "left": 58,
+      "right": 370
+    },
+    "expression": {
+      "top": 842.703125,
+      "bottom": 978.09375,
+      "left": 58,
+      "right": 370
+    },
+    "viewport": 1100,
+    "appPadding": "90px"
+  }
+}

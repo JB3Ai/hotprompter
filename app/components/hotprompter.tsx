@@ -3,31 +3,23 @@
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import type { DashboardStatusResponse } from "@/lib/dashboard-contract";
-import { EXPLICIT_KEYS, FIELD_DEFS, emptyDraft, randomizeDraft, hasExplicitSelections, type Draft } from "@/lib/options";
+import { EXPLICIT_KEYS, FIELD_DEFS, emptyDraft, hasExplicitSelections, type Draft } from "@/lib/options";
 import { GROUPS, SUBJECT_GROUP, EXPLICIT_GROUP, LOOK_GROUP, SCENE_GROUP } from "@/lib/constants";
-import { buildPrompt, validatePrompt, type ValidationResult } from "@/lib/prompt";
-import { buildNegativePrompt, GENERATION_PRESETS, validateNegativePrompt, type GenerationPresetId, type NegativeGroups } from "@/lib/negative";
+import { buildPrompt, resolveDraft, validatePrompt, type ValidationResult } from "@/lib/prompt";
+import { buildNegativePrompt, GENERATION_PRESETS, validateNegativePrompt, type NegativeGroups } from "@/lib/negative";
 import PresetsPanel from "../presets-panel";
 import { ImageJobDrawer, type ImageJob } from "./image-job";
 import { Notepad } from "./notepad";
 import { RotaryField } from "./rotary-field";
 import { mergePresetStack, type LibraryPreset } from "@/lib/preset-library";
 import type { PanelRequest } from "./job-detail";
+import { IMAGE_SIZES, IMAGE_SAMPLERS, IMAGE_SCHEDULERS } from "@/lib/image-settings";
+import { DEFAULT_SETTINGS, type GenerationSettings } from "@/lib/generation-settings";
+import { ASPECT_RATIOS, resolveDimensions, PixelLimitError } from "@/lib/dimensions";
+import { NULL_VALUES } from "@/lib/constants";
 
 type ComfyStatus = { connected: boolean; ready: boolean; missing: string[]; workflow: string; encoder?: { filename: string; loader: string; warning: string | null } };
 type PromptSource = "controls" | "manual" | "lmstudio" | "notepad";
-type GenerationMode = GenerationPresetId | "custom";
-
-function ReservedControlGroup({ label }: { label: string }) {
-  return (
-    <section className="field-group reserved-control-group" aria-label={`${label}, awaiting configuration`}>
-      <div className="reserved-group-title"><span>{label}</span><small>Awaiting parameters</small></div>
-      <div className="reserved-control-grid" aria-hidden="true">
-        {Array.from({ length: 4 }, (_, index) => <div className="reserved-control" key={index}><span className="reserved-knob" /><span className="reserved-readout">—</span></div>)}
-      </div>
-    </section>
-  );
-}
 
 function waitForPoll(delayMs: number, signal: AbortSignal) {
   return new Promise<void>((resolve, reject) => {
@@ -51,15 +43,23 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
   const [jobOpen, setJobOpen] = useState(false);
   const [comfyStatus, setComfyStatus] = useState<ComfyStatus | null>(null);
   const [checkingComfy, setCheckingComfy] = useState(true);
-  const [resolution, setResolution] = useState(512);
-  const [generationMode, setGenerationMode] = useState<GenerationMode>("draft");
-  const [steps, setSteps] = useState(GENERATION_PRESETS.draft.steps);
-  const [requestedCfg, setRequestedCfg] = useState(GENERATION_PRESETS.draft.cfg);
+  const [settings,setSettings] = useState<GenerationSettings>(()=>({...DEFAULT_SETTINGS,loras:[],loraWeights:{}}));
+  const [seedLocked,setSeedLocked]=useState(false);
+  const seedEdited=useRef(false);
+  const [collapsed,setCollapsed]=useState<string[]>([]);
+  const [engineError,setEngineError]=useState("");
+  const [loraNames,setLoraNames]=useState<string[]>([]);
+  const steps=settings.steps, requestedCfg=settings.cfg;
+  const seed=settings.seed===null?"":String(settings.seed);
+  const setSteps=(steps:number)=>setSettings(current=>({...current,steps}));
+  const setRequestedCfg=(cfg:number)=>setSettings(current=>({...current,cfg}));
+  const setSeed=(value:string)=>setSettings(current=>({...current,seed:value===""?null:Number(value)}));
+  let dimensions: {width:number;height:number}|null=null;
+  try{dimensions=resolveDimensions(settings.aspectRatio,settings.longEdge)}catch{}
   const [negativeGroups, setNegativeGroups] = useState<NegativeGroups>({ ...GENERATION_PRESETS.draft.groups });
   const [negativePrompt, setNegativePrompt] = useState("");
   const [negativeLocked, setNegativeLocked] = useState(false);
   const [negativeCustomized, setNegativeCustomized] = useState(false);
-  const [seed, setSeed] = useState("");
   const [enhancing, setEnhancing] = useState(false);
   const [enhanceError, setEnhanceError] = useState("");
   const [enhanceModel, setEnhanceModel] = useState("");
@@ -78,14 +78,13 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
   const manualPromptRef=useRef<string|null>(null);
   const appliedRequest=useRef<number|null>(null);
   const negativeValidation = validateNegativePrompt(negativePrompt);
-  const resolvedCfgPreview = negativeValidation.value && requestedCfg < 2.5 ? 3 : negativeValidation.value ? requestedCfg : 1;
+  const resolvedCfgPreview = requestedCfg;
   const serviceStateMap = Object.fromEntries((dashboardStatus?.services ?? []).map((service) => [service.id, service]));
   const lmStudioService = serviceStateMap.lmstudio;
   const lmStudioReady = lmStudioService?.state === "online" && Boolean(lmStudioModel);
   const providerReady = lmStudioReady;
   const providerLabel = "LM Studio";
   const latestJobActive = Boolean(job && !job.image && !job.error);
-  const queueHasJobs = (dashboardStatus?.queue.total ?? 0) > 0;
 
   useEffect(() => { setMounted(true); }, []);
   useEffect(()=>{onDraftChange(draft)},[draft,onDraftChange]);
@@ -160,10 +159,10 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
   }
 
   async function checkComfyUI() {
-    setCheckingComfy(true);
-    try { const response = await fetch("/api/generate-image", { cache: "no-store" }); setComfyStatus(await response.json()); }
-    catch { setComfyStatus({ connected: false, ready: false, missing: [], workflow: "Qwen Image 2.1 GGUF · CPU/RAM" }); }
-    finally { setCheckingComfy(false); }
+    setCheckingComfy(true);setEngineError("");
+    try { const response=await fetch("/api/generate-image",{cache:"no-store",signal:AbortSignal.timeout(3000)});if(!response.ok)throw new Error("Engine unavailable");const data=await response.json();setComfyStatus(data);setLoraNames(data.generationSettingsSchema?.loras?.options??[]);if(!data.ready)setEngineError("Engine is not ready"); }
+    catch {setComfyStatus(null);setEngineError("Engine check failed or timed out after 3s");}
+    finally{setCheckingComfy(false);}
   }
 
   async function checkPrompt() {
@@ -189,48 +188,31 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
     await navigator.clipboard.writeText(text); setCopied(key); window.setTimeout(() => setCopied(null), 1500);
   }
 
-  function applyGenerationPreset(id: GenerationPresetId) {
-    const preset = GENERATION_PRESETS[id];
-    setGenerationMode(id);
-    setSteps(preset.steps);
-    setRequestedCfg(preset.cfg);
-    setNegativeGroups({ ...preset.groups });
-    setNegativeCustomized(false);
-    setNegativeLocked(false);
-    setNegativePrompt(buildNegativePrompt(preset.groups, activePrompt));
-  }
-
   function updateNegativeGroup(key: keyof NegativeGroups, enabled: boolean) {
     const next = { ...negativeGroups, [key]: enabled };
     setNegativeGroups(next);
-    setGenerationMode("custom");
+
     setNegativeCustomized(false);
     setNegativePrompt(buildNegativePrompt(next, activePrompt));
   }
 
-  function randomizeSeed() {
-    const value = new Uint32Array(1);
-    window.crypto.getRandomValues(value);
-    setSeed(String(value[0]));
-  }
-
   async function generateImage(seedOverride?:number) {
-    if (!comfyStatus?.ready || submitting) return;
+    if (!comfyStatus?.ready || submitting || !dimensions) return;
     if(!validatePrompt(activePrompt).allowed || !negativeValidation.ok){setEnhanceError('Check the active and negative prompts before queueing.');return;}
     const submittedPrompt = activePrompt;
-    const submittedNegative = negativeValidation.value;
-    const submittedResolution = resolution;
+    const submittedNegative = requestedCfg<2.5?"":negativeValidation.value;
+    const submittedDimensions = dimensions;
     const submissionSequence = ++submissionSequenceRef.current;
     generationAbortRef.current?.abort();
     const controller = new AbortController();
     generationAbortRef.current = controller;
     setSubmitting(true); setJobOpen(true);
-    setJob({ promptId: "", prompt: submittedPrompt, negativePrompt: submittedNegative, status: "Sending prompt to ComfyUI…", width: submittedResolution, height: submittedResolution, image: null, filename: "HOTPROMPTER.png", error: "", seed: seedOverride??(seed ? Number(seed) : null), steps, cfg: resolvedCfgPreview, hash: "" });
+    setJob({ promptId: "", prompt: submittedPrompt, negativePrompt: submittedNegative, status: "Sending prompt to ComfyUI…", width: submittedDimensions.width, height: submittedDimensions.height, image: null, filename: "HOTPROMPTER.png", error: "", seed: seedOverride??(seed ? Number(seed) : null), steps, cfg: resolvedCfgPreview, hash: "" });
     try {
-      const response = await fetch("/api/generate-image", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ draft, prompt: submittedPrompt, negativePrompt: submittedNegative, width: submittedResolution, height: submittedResolution, seed:seedOverride??seed, steps, cfg: requestedCfg, presetStack:presetStack.map(p=>p.id),manualDraft:{...manualDraftRef.current,...Object.fromEntries(lockedKeys.map(key=>[key,draft[key]]))} }), signal: controller.signal });
+      const response = await fetch("/api/generate-image", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ draft, prompt: submittedPrompt, negativePrompt: submittedNegative, width: submittedDimensions.width, height: submittedDimensions.height, ...settings, seed:seedOverride??((seedLocked||seedEdited.current)?settings.seed:null), steps, cfg: requestedCfg, presetStack:presetStack.map(p=>p.id),manualDraft:{...manualDraftRef.current,...Object.fromEntries(lockedKeys.map(key=>[key,draft[key]]))} }), signal: controller.signal });
       const data = await response.json();
       if (!response.ok || !data.promptId) { setJob((current) => current ? { ...current, error: data.error ?? "ComfyUI did not accept the workflow." } : current); return; }
-      setJob((current) => current ? { ...current, promptId: data.promptId, negativePrompt: data.negativePrompt ?? submittedNegative, seed: data.seed ?? current.seed, steps: data.steps ?? steps, cfg: data.cfg ?? resolvedCfgPreview, hash: data.hash ?? "", status: "Queued in ComfyUI…" } : current); onQueueRefresh();
+      setJob((current) => current ? { ...current, promptId: data.promptId, negativePrompt: data.negativePrompt ?? submittedNegative, seed: data.seed ?? current.seed, steps: data.steps ?? steps, cfg: data.cfg ?? resolvedCfgPreview, hash: data.hash ?? "", status: "Queued in ComfyUI…" } : current); onQueueRefresh();if(data.seed!==undefined){setSeed(String(data.seed));seedEdited.current=false;}
       if (submissionSequenceRef.current === submissionSequence) setSubmitting(false);
       while (true) {
         await waitForPoll(2000, controller.signal);
@@ -274,20 +256,29 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
     editActivePrompt(notepadText, "notepad");
   }
 
-  function renderFieldGroup(group: (typeof GROUPS)[number]) {
-    return (
-      <details key={group} className="field-group" open><summary>{group}</summary>
-        <div className="rotary-grid">{FIELD_DEFS.filter((field) => field.group === group && (explicitMode || !field.explicit)).map((field) => <div key={field.key}><RotaryField id={`prompt-${field.key}`} label={field.label} value={draft[field.key]} options={field.options} onChange={(value) => { manualDraftRef.current[field.key]=value;setDraft((previous) => ({ ...previous, [field.key]: value })); setPromptSource("controls"); }} /><button type="button" className="control-pin" aria-pressed={lockedKeys.includes(field.key)} aria-label={`${lockedKeys.includes(field.key)?'Unpin':'Pin'} ${field.label}`} onClick={()=>onToggleKey(field.key)}>{lockedKeys.includes(field.key)?'Pinned':'Pin'}</button></div>)}</div>
-      </details>
-    );
+  const fieldsForGroup=(group:string)=>FIELD_DEFS.filter(f=>(f.key==="finish"?SCENE_GROUP:f.group)===group);
+  const eligibleForGroup=(group:string)=>fieldsForGroup(group).filter(f=>!lockedKeys.includes(f.key)&&(!f.explicit||explicitMode)&&f.options.some(v=>!NULL_VALUES.has(v)));
+  function randomizeGroup(group:string){
+    const fields=eligibleForGroup(group);if(!fields.length)return;
+    const next={...draft};for(const field of fields){const options=field.options.filter(v=>!NULL_VALUES.has(v));next[field.key]=options[Math.floor(Math.random()*options.length)]}
+    const resolved=resolveDraft(next);const projected={...draft};for(const field of fieldsForGroup(group).filter(f=>!lockedKeys.includes(f.key))){projected[field.key]=resolved[field.key]??"";manualDraftRef.current[field.key]=projected[field.key]}
+    manualPromptRef.current=null;setDraft(projected);setPromptSource("controls");setServerChecked(false);
   }
-
-  const groupEnabled = {
-    [SUBJECT_GROUP]: true,
-    [EXPLICIT_GROUP]: explicitMode,
-    [LOOK_GROUP]: true,
-    [SCENE_GROUP]: true,
-  };
+  function renderFieldGroup(group:(typeof GROUPS)[number]){
+    const fields=fieldsForGroup(group),allPinned=fields.every(f=>lockedKeys.includes(f.key)),isCollapsed=collapsed.includes(group);
+    const id='group-'+GROUPS.indexOf(group);const eligible=eligibleForGroup(group);
+    return <section key={group} className="field-group" data-group={group}>
+      <div className="group-heading"><strong>{group}</strong><span>{fields.filter(f=>draft[f.key]).length}/{fields.length}</span>
+      <button type="button" aria-label={`Pin all ${group}`} aria-pressed={allPinned} onClick={()=>{for(const f of fields)if(lockedKeys.includes(f.key)!==!allPinned)onToggleKey(f.key)}}>Pin all</button>
+      <button type="button" className="group-dice" aria-label={`Randomise ${group}`} disabled={!eligible.length} title={eligible.length?`Randomise ${group}`:group===EXPLICIT_GROUP&&!explicitMode?"Explicit options disabled":"All fields pinned or no non-NULL options"} onClick={()=>randomizeGroup(group)}>&#x2684;</button>
+      <button type="button" aria-label={`Collapse ${group}`} aria-expanded={!isCollapsed} aria-controls={id} onClick={()=>setCollapsed(old=>old.includes(group)?old.filter(g=>g!==group):[...old,group])}>&#x2304;</button></div>
+      <div id={id} hidden={isCollapsed}>
+      {group===EXPLICIT_GROUP&&!explicitMode&&<p className="muted small">Enable explicit content options to edit these.</p>}
+      <div className="rotary-grid">{fields.map(field=><fieldset key={field.key} className="prompt-field" disabled={Boolean(field.explicit&&!explicitMode)} aria-disabled={Boolean(field.explicit&&!explicitMode)}>
+      <RotaryField id={`prompt-${field.key}`} label={field.label} value={draft[field.key]} options={field.options} onChange={value=>{manualDraftRef.current[field.key]=value;setDraft(old=>({...old,[field.key]:value}));setPromptSource("controls")}}/>
+      <button type="button" className="control-pin" aria-pressed={lockedKeys.includes(field.key)} aria-label={`Pin ${field.label}`} onClick={()=>onToggleKey(field.key)}>{lockedKeys.includes(field.key)?"Pinned":"Pin"}</button></fieldset>)}</div></div>
+    </section>;
+  }
 
   return (
     <div className="prompt-workspace">
@@ -317,14 +308,14 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
           <label htmlFor="negative-prompt">Negative prompt <span>{negativeValidation.value.length} / 900</span></label>
           <div className="row-gap">
             <button type="button" className="btn btn-small" onClick={() => setNegativeLocked((current) => !current)}>{negativeLocked ? "Unlock" : "Lock"}</button>
-            <button type="button" className="btn btn-small" disabled={!negativePrompt} onClick={() => copy(negativePrompt, "n")}>{copied === "n" ? "Copied!" : "Copy"}</button>
-            <button type="button" className="btn btn-small" disabled={negativeLocked} onClick={() => { setNegativeCustomized(false); setNegativePrompt(buildNegativePrompt(negativeGroups, activePrompt)); }}>Rebuild</button>
+            <button type="button" className="btn btn-small" disabled={!negativePrompt} onClick={() => copy(negativePrompt, "n")}>{copied === "n" ? "Copied!" : "Copy negative"}</button>
+            <button type="button" className="btn btn-small" disabled={negativeLocked} onClick={() => { setNegativeCustomized(false); setNegativePrompt(buildNegativePrompt(negativeGroups, activePrompt)); }}>Revert</button>
           </div>
         </div>
-        <textarea id="negative-prompt" className="negative-editor" value={negativePrompt} readOnly={negativeLocked} maxLength={1_200} onChange={(event) => { setNegativePrompt(event.target.value); setNegativeCustomized(true); setGenerationMode("custom"); }} placeholder="Draft mode leaves negative conditioning off for faster CPU generation." />
+        <textarea id="negative-prompt" className="negative-editor" value={negativePrompt} disabled={requestedCfg<2.5} readOnly={negativeLocked} maxLength={1_200} onChange={(event) => { setNegativePrompt(event.target.value); setNegativeCustomized(true);  }} placeholder="Negative conditioning is off below CFG 2.5." />
         {negativeValidation.notes.map((note) => <p key={note} className="muted small">{note}</p>)}
         {!negativeValidation.ok && <p className="error-text small" role="status">Shorten the negative prompt to 900 characters or fewer before queueing.</p>}
-        {negativeValidation.value && requestedCfg < 2.5 && <p className="warn-text small" role="status">CFG 1 ignores negatives — this job will run at CFG 3.0.</p>}
+
         <div className={`prompt-health ${validation.allowed ? "is-valid" : "is-invalid"}`} role="status">
           <strong>{validation.allowed ? "Prompt valid — ready to generate" : validation.reason ?? "Prompt incomplete"}</strong>
           <span>{serverChecked ? "Checked by HOTPROMPTER server" : "Local check — use Check prompt to verify"}</span>
@@ -332,7 +323,6 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
         <div className="console-actions">
           <button type="button" className="btn" onClick={checkPrompt}>Check prompt</button>
           <button type="button" className="btn" disabled={!validation.allowed || enhancing || !providerReady} onClick={enhancePrompt}>{enhancing ? "Enhancing…" : `Enhance with ${providerLabel}`}</button>
-          <button type="button" className="btn" onClick={() => { setPromptSource("controls"); setActivePrompt(basePrompt); setServerChecked(false); setEnhanceModel(""); }}>Rebuild from controls</button>
           <button type="button" className="btn" disabled={!activePrompt} onClick={() => copy(activePrompt, "p")}>{copied === "p" ? "Copied!" : "Copy"}</button>
           <button type="button" className="btn btn-secondary" onClick={() => { setNotepadText(activePrompt); setNotepadOpen(true); }}>Send to notepad</button>
         </div>
@@ -342,46 +332,28 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
 
       <div className="workbench-grid">
         <section className="panel-card stack controls-panel">
-          <div className="row-between"><div><p className="eyebrow">Prompt controls</p><h2>Build with controls</h2></div><button type="button" className="btn" onClick={() => { const next=randomizeDraft();for(const key of lockedKeys)next[key]=draft[key];manualDraftRef.current={...next};setDraft(next);setPromptSource("controls"); }}>Randomize</button></div>
+          <div><p className="eyebrow">Prompt controls</p><h2>Build with controls</h2></div>
           <label className="check-row warn"><input type="checkbox" checked={explicitMode} onChange={(event) => { const on = event.target.checked; setExplicitMode(on); setPromptSource("controls"); if (!on) { const clean = { ...draft }; for (const key of EXPLICIT_KEYS) clean[key] = ""; setDraft(clean); } }} /><span>Enable explicit content options (18+)</span></label>
           <div className="control-groups">
-            {GROUPS.map((group) => groupEnabled[group]
-              ? renderFieldGroup(group)
-              : <ReservedControlGroup key={group} label={group} />)}
+            {renderFieldGroup(SUBJECT_GROUP)}{renderFieldGroup(EXPLICIT_GROUP)}<div className="control-group-stack">{renderFieldGroup(LOOK_GROUP)}{renderFieldGroup(SCENE_GROUP)}</div>
           </div>
         </section>
 
         <aside className="stack config-column">
-          <section className="panel-card stack-sm">
-            <p className="eyebrow">Configuration</p><h2>Image engine</h2>
-            <p className={comfyStatus?.ready ? "ok-text" : "muted"}>{checkingComfy ? "Checking ComfyUI…" : comfyStatus?.ready ? "ComfyUI ready" : comfyStatus?.connected ? "Online, workflow incomplete" : "ComfyUI offline"}</p>
-            <small className="muted">{comfyStatus?.workflow ?? "Qwen Image 2.1 GGUF · CPU/RAM"}</small>
-            {comfyStatus?.encoder && <small className="muted">Encoder: {comfyStatus.encoder.filename}{comfyStatus.encoder.warning ? " (fallback)" : ""}</small>}
-            {comfyStatus?.connected && !comfyStatus.ready && comfyStatus.missing.length > 0 && <p className="error-text small">Missing: {comfyStatus.missing.join(", ")}</p>}
-            <label className="field-row"><span>Square image size</span><select value={resolution} onChange={(event) => setResolution(Number(event.target.value))}><option value={512}>512 × 512 (CPU memory limit)</option></select></label>
-            <label className="field-row"><span>Generation profile</span><select value={generationMode} onChange={(event) => { const value = event.target.value; if (value !== "custom") applyGenerationPreset(value as GenerationPresetId); }}>
-              <option value="draft">Draft · 12 steps · CFG 1</option>
-              <option value="balanced">Balanced · 20 steps · CFG 2.5</option>
-              <option value="final">Final · 30 steps · CFG 3.5</option>
-              {generationMode === "custom" && <option value="custom">Custom</option>}
-            </select></label>
-            <div className="generation-number-grid">
-              <label className="field-row"><span>Steps</span><input type="number" min={8} max={50} value={steps} onChange={(event) => { setSteps(Number(event.target.value)); setGenerationMode("custom"); }} /></label>
-              <label className="field-row"><span>CFG {resolvedCfgPreview !== requestedCfg ? <em>→ {resolvedCfgPreview.toFixed(1)}</em> : null}</span><input type="number" min={1} max={6} step={0.1} value={requestedCfg} onChange={(event) => { setRequestedCfg(Number(event.target.value)); setGenerationMode("custom"); }} /></label>
-            </div>
-            <fieldset className="negative-groups" disabled={negativeLocked}>
-              <legend>Negative groups</legend>
-              {([
-                ["qualityFloor", "Quality floor"],
-                ["anatomy", "Anatomy"],
-                ["text", "Text / watermark"],
-                ["artifacts", "Artifacts"]
-              ] as Array<[keyof NegativeGroups, string]>).map(([key, label]) => <label className="check-row" key={key}><input type="checkbox" checked={negativeGroups[key]} onChange={(event) => updateNegativeGroup(key, event.target.checked)} /><span>{label}</span></label>)}
-            </fieldset>
-            <label className="field-row"><span>Seed (blank = random)</span><input inputMode="numeric" pattern="[0-9]*" value={seed} onChange={(event) => setSeed(event.target.value.replace(/\D/g, "").slice(0, 10))} placeholder="Random" /></label>
-            <button type="button" className="btn" onClick={randomizeSeed}>New random seed</button>
-            <button type="button" className="btn btn-secondary" onClick={checkComfyUI} disabled={checkingComfy}>{checkingComfy ? "Checking…" : "Refresh engine"}</button>
-          </section>
+          <details className="config-sheet" open><summary>Image settings</summary><section className="panel-card stack-sm">
+            <fieldset className="ratio-options"><legend>Aspect ratio</legend>{ASPECT_RATIOS.map(ratio=>{let count=0,invalid=false;try{const d=resolveDimensions(ratio,settings.longEdge);count=d.width*d.height}catch(error){invalid=true;count=error instanceof PixelLimitError?error.pixelCount:0}const [w,h]=ratio.split(":").map(Number);return <button key={ratio} type="button" aria-label={`Aspect ratio ${ratio}`} aria-pressed={settings.aspectRatio===ratio} disabled={invalid} title={`${count.toLocaleString()} pixels${invalid?" exceeds cap":""}`} onClick={()=>setSettings(old=>({...old,aspectRatio:ratio}))}><span aria-hidden="true" style={{display:"inline-block",width:24*w/Math.max(w,h),height:24*h/Math.max(w,h),border:"1px solid currentColor"}}/>{ratio}</button>})}</fieldset>
+            <label className="field-row"><span>Long edge</span><select aria-label="Long edge" value={settings.longEdge} onChange={e=>setSettings(old=>({...old,longEdge:Number(e.target.value) as GenerationSettings['longEdge']}))}>{IMAGE_SIZES.map(size=><option key={size} value={size}>{size}</option>)}</select></label>
+            {!dimensions&&<p role="alert">This size and ratio exceed the pixel cap. Choose an enabled ratio.</p>}
+            <label className="field-row"><span>Steps</span><input aria-label="Steps" type="number" min={8} max={50} value={steps} onChange={e=>setSteps(Number(e.target.value))} onBlur={()=>setSteps(Math.min(50,Math.max(8,Math.round(steps||20))))}/></label>
+            <label className="field-row"><span>CFG</span><input aria-label="CFG" type="number" min={1} max={6} step={0.1} value={requestedCfg} onChange={e=>setRequestedCfg(Number(e.target.value))} onBlur={()=>setRequestedCfg(Math.min(6,Math.max(1,requestedCfg||1)))}/></label>
+            <label className="field-row"><span>Seed</span><input aria-label="Seed" type="number" min={0} max={4294967295} value={seed} placeholder="random" onChange={e=>{seedEdited.current=true;setSeed(e.target.value)}}/></label>
+            <label><input type="checkbox" checked={seedLocked} onChange={e=>setSeedLocked(e.target.checked)}/> Lock seed</label><span aria-live="polite">Resolved seed: {job?.seed??"random"}</span>
+            <fieldset><legend>LoRA</legend><select aria-label="Add LoRA" value="" disabled={!loraNames.length||settings.loras.length>=3} onChange={e=>{const name=e.target.value;if(name)setSettings(old=>({...old,loras:[...old.loras,name],loraWeights:{...old.loraWeights,[name]:0.8}}))}}><option value="">Select LoRA</option>{loraNames.filter(n=>!settings.loras.includes(n)).map(n=><option key={n}>{n}</option>)}</select>
+            {!loraNames.length&&<p className="muted small">No installed LoRAs available.</p>}{settings.loras.map(name=><div key={name}><span>{name}</span><input aria-label={`Weight ${name}`} type="range" min={0} max={1} step={0.05} value={settings.loraWeights[name]??0.8} onChange={e=>setSettings(old=>({...old,loraWeights:{...old.loraWeights,[name]:Number(e.target.value)}}))}/><button type="button" aria-label={`Remove ${name}`} onClick={()=>setSettings(old=>({...old,loras:old.loras.filter(n=>n!==name)}))}>Remove</button></div>)}</fieldset>
+            <details><summary>Model / encoder and sampling</summary><small>{comfyStatus?.workflow}</small><p>{comfyStatus?.encoder?.filename}</p><label>Sampler<select value={settings.sampler} onChange={e=>setSettings(old=>({...old,sampler:e.target.value as GenerationSettings['sampler']}))}>{IMAGE_SAMPLERS.map(v=><option key={v}>{v}</option>)}</select></label><label>Scheduler<select value={settings.scheduler} onChange={e=>setSettings(old=>({...old,scheduler:e.target.value as GenerationSettings['scheduler']}))}>{IMAGE_SCHEDULERS.map(v=><option key={v}>{v}</option>)}</select></label></details>
+            <details><summary>Negative groups</summary><fieldset disabled={negativeLocked||requestedCfg<2.5}>{(["qualityFloor","anatomy","text","artifacts"] as Array<keyof NegativeGroups>).map(key=><label key={key}><input type="checkbox" checked={negativeGroups[key]} onChange={e=>updateNegativeGroup(key,e.target.checked)}/>{key}</label>)}</fieldset></details>
+            <button type="button" onClick={checkComfyUI} disabled={checkingComfy}>{checkingComfy?"Checking?":"Refresh engine"}</button><span role="status">{checkingComfy?"checking":engineError?"error":"idle"}</span>{engineError&&<span className="error-chip" role="alert">{engineError}</span>}
+          </section></details>
           <section className="panel-card stack-sm">
             <p className="eyebrow">Image to prompt</p><h2>Describe image</h2>
             <p className="muted small">Use a local vision model to create a starting point.</p>
@@ -394,10 +366,10 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
       </div>
 
       <div className="sticky-bottom-action utility-dock">
-        <button type="button" className="btn btn-primary generate-button" disabled={!validation.allowed || !negativeValidation.ok || submitting || !comfyStatus?.ready} onClick={()=>void generateImage()}>{submitting ? "Adding to queue…" : queueHasJobs || latestJobActive ? "Queue another image" : "Generate image"}</button>
-        <button type="button" className="btn" onClick={() => setJobOpen(true)}><span className={`memory-led ${latestJobActive ? "is-live" : ""}`} aria-hidden="true" />Latest image job</button>
-        <button type="button" className="btn" onClick={() => setNotepadOpen(true)}>Notepad</button>
-        <p className="dock-note">Image jobs run independently. Keep editing while ComfyUI works.</p>
+        <button type="button" className="btn" onClick={()=>setJobOpen(true)}>Latest image job</button>
+        <button type="button" className="btn" onClick={()=>setNotepadOpen(true)}>Notepad</button>
+        <label className="finishing-toggle"><input type="checkbox" checked={settings.finishing} onChange={e=>setSettings(old=>({...old,finishing:e.target.checked}))}/> Finishing pass <small>adds ~12 min</small></label>
+        <button type="button" className="btn btn-primary generate-button" disabled={!validation.allowed||!negativeValidation.ok||submitting||!comfyStatus?.ready||!dimensions} onClick={()=>void generateImage()}>{submitting?"Adding to queue?":"Generate image"}</button>
       </div>
 
       {mounted && createPortal(<>

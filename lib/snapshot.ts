@@ -26,6 +26,7 @@ export type FrozenJob = {
   sampler: string;
   scheduler: string;
   denoise: number;
+  generationSettings?: import("./generation-settings").GenerationSettings;
   models?: { unet: string; clip: string; clipLoader: "CLIPLoader" | "CLIPLoaderGGUF"; vae: string };
   provenance?: Provenance;
   draft?: Record<string,string>;
@@ -53,6 +54,7 @@ export function freezeJob(input: Omit<FrozenJob, "hash" | "createdAt">): FrozenJ
     sampler: input.sampler,
     scheduler: input.scheduler,
     denoise: input.denoise,
+    ...(input.generationSettings ? { generationSettings: input.generationSettings } : {}),
     ...(input.models ? { models: input.models } : {}),
     attribution,
     ...(input.draft ? {draft: input.draft} : {})
@@ -60,6 +62,7 @@ export function freezeJob(input: Omit<FrozenJob, "hash" | "createdAt">): FrozenJ
   const hash = createHash("sha256").update(content).digest("hex");
   return Object.freeze({
     ...input,
+    ...(input.generationSettings ? {generationSettings:deepFreeze(JSON.parse(JSON.stringify(input.generationSettings)))} : {}),
     ...(input.draft ? {draft:Object.freeze({...input.draft})} : {}),
     ...(input.models ? { models: Object.freeze({ ...input.models }) } : {}),
     createdAt: Date.now(),

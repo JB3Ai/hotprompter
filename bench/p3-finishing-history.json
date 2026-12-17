@@ -1,0 +1,410 @@
+{
+  "prompt": [
+    2,
+    "b5473191-d128-48c8-9fd9-203144b928dd",
+    {
+      "1": {
+        "class_type": "UnetLoaderGGUF",
+        "inputs": {
+          "unet_name": "qwen-image-2.1-UC-Q4_K_M.gguf"
+        },
+        "_meta": {
+          "title": "Load Qwen Image 2.1 GGUF"
+        }
+      },
+      "2": {
+        "class_type": "CLIPLoader",
+        "inputs": {
+          "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+          "type": "qwen_image",
+          "device": "cpu"
+        },
+        "_meta": {
+          "title": "Load Qwen 3 VL text encoder"
+        }
+      },
+      "3": {
+        "class_type": "VAELoader",
+        "inputs": {
+          "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+        },
+        "_meta": {
+          "title": "Load Qwen Image 2.1 VAE"
+        }
+      },
+      "4": {
+        "class_type": "TextEncodeQwenImage21",
+        "inputs": {
+          "clip": [
+            "2",
+            0
+          ],
+          "prompt": "an adult 35-year-old gardener outside a stone cottage at dusk, overcast light, 35mm",
+          "negative_prompt": "",
+          "resolution": 640
+        },
+        "_meta": {
+          "title": "HOTPROMPTER text"
+        }
+      },
+      "5": {
+        "class_type": "EmptyLatentImage",
+        "inputs": {
+          "width": 480,
+          "height": 640,
+          "batch_size": 1
+        },
+        "_meta": {
+          "title": "Empty latent"
+        }
+      },
+      "6": {
+        "class_type": "QwenImage21Cache",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "device": "off",
+          "dtype": "int8"
+        },
+        "_meta": {
+          "title": "Minimize Qwen cache RAM"
+        }
+      },
+      "7": {
+        "class_type": "KSampler",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "positive": [
+            "4",
+            0
+          ],
+          "negative": [
+            "4",
+            1
+          ],
+          "latent_image": [
+            "5",
+            0
+          ],
+          "seed": 217773220,
+          "steps": 20,
+          "cfg": 1,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "denoise": 1
+        },
+        "_meta": {
+          "title": "Sample image"
+        }
+      },
+      "8": {
+        "class_type": "VAEDecodeTiled",
+        "inputs": {
+          "samples": [
+            "7",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "tile_size": 512,
+          "overlap": 64,
+          "temporal_size": 64,
+          "temporal_overlap": 8
+        },
+        "_meta": {
+          "title": "Decode image"
+        }
+      },
+      "9": {
+        "class_type": "SaveImage",
+        "inputs": {
+          "images": [
+            "48",
+            0
+          ],
+          "filename_prefix": "HOTPROMPTER_cc2ec7e4"
+        },
+        "_meta": {
+          "title": "Return image to HOTPROMPTER"
+        }
+      },
+      "40": {
+        "class_type": "ImageCrop",
+        "inputs": {
+          "image": [
+            "8",
+            0
+          ],
+          "width": 192,
+          "height": 192,
+          "x": 106,
+          "y": 160
+        }
+      },
+      "41": {
+        "class_type": "ImageScale",
+        "inputs": {
+          "image": [
+            "40",
+            0
+          ],
+          "upscale_method": "lanczos",
+          "width": 384,
+          "height": 384,
+          "crop": "disabled"
+        }
+      },
+      "42": {
+        "class_type": "VAEEncode",
+        "inputs": {
+          "pixels": [
+            "41",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ]
+        }
+      },
+      "43": {
+        "class_type": "KSampler",
+        "inputs": {
+          "model": [
+            "1",
+            0
+          ],
+          "positive": [
+            "4",
+            0
+          ],
+          "negative": [
+            "4",
+            1
+          ],
+          "latent_image": [
+            "42",
+            0
+          ],
+          "seed": 217773220,
+          "steps": 10,
+          "cfg": 1,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "denoise": 0.38
+        }
+      },
+      "44": {
+        "class_type": "VAEDecodeTiled",
+        "inputs": {
+          "samples": [
+            "43",
+            0
+          ],
+          "vae": [
+            "3",
+            0
+          ],
+          "tile_size": 512,
+          "overlap": 64,
+          "temporal_size": 64,
+          "temporal_overlap": 8
+        }
+      },
+      "45": {
+        "class_type": "ImageScale",
+        "inputs": {
+          "image": [
+            "44",
+            0
+          ],
+          "upscale_method": "lanczos",
+          "width": 192,
+          "height": 192,
+          "crop": "disabled"
+        }
+      },
+      "46": {
+        "class_type": "SolidMask",
+        "inputs": {
+          "value": 1,
+          "width": 192,
+          "height": 192
+        }
+      },
+      "47": {
+        "class_type": "FeatherMask",
+        "inputs": {
+          "mask": [
+            "46",
+            0
+          ],
+          "left": 16,
+          "top": 16,
+          "right": 16,
+          "bottom": 16
+        }
+      },
+      "48": {
+        "class_type": "ImageCompositeMasked",
+        "inputs": {
+          "destination": [
+            "8",
+            0
+          ],
+          "source": [
+            "45",
+            0
+          ],
+          "x": 106,
+          "y": 160,
+          "resize_source": false,
+          "mask": [
+            "47",
+            0
+          ]
+        }
+      }
+    },
+    {
+      "extra_pnginfo": {
+        "hotprompter": {
+          "id": "2e6d060b-e05d-4d92-9ede-57642f47cccc",
+          "prompt": "an adult 35-year-old gardener outside a stone cottage at dusk, overcast light, 35mm",
+          "negativePrompt": "",
+          "width": 480,
+          "height": 640,
+          "seed": 217773220,
+          "steps": 20,
+          "cfg": 1,
+          "sampler": "euler",
+          "scheduler": "simple",
+          "denoise": 1,
+          "generationSettings": {
+            "aspectRatio": "3:4",
+            "longEdge": 640,
+            "sampler": "euler",
+            "scheduler": "simple",
+            "steps": 20,
+            "cfg": 1,
+            "seed": 217773220,
+            "finishing": true,
+            "loras": [],
+            "loraWeights": {}
+          },
+          "models": {
+            "unet": "qwen-image-2.1-UC-Q4_K_M.gguf",
+            "clip": "qwen3vl_8b_int8_convrot.safetensors",
+            "clipLoader": "CLIPLoader",
+            "vae": "qwen_image_2.1_vae_bf16.safetensors"
+          },
+          "provenance": {
+            "jobHash": "cc2ec7e4aa69115da1710c7c2ba22b8166ff64b2786ab279147f97ef4d125f85",
+            "presetStack": [],
+            "presetContrib": {
+              "an adult 35-year-old gardener outside a stone cottage at dusk": "",
+              "overcast light": "",
+              "35mm": ""
+            },
+            "derivedFlags": [],
+            "overrides": [],
+            "presetDefinitions": [],
+            "marks": null
+          },
+          "draft": {
+            "persona": "man",
+            "fantasyRace": "catgirl",
+            "age": "30",
+            "heritage": "Mexican",
+            "body": "voluptuous",
+            "hairColor": "ash blonde",
+            "hairLength": "waist-length",
+            "hairStyle": "hime cut with blunt bangs",
+            "eyeColor": "dark brown",
+            "bodyDetail": "cellulite",
+            "expression": "passionate",
+            "theme": "undressing for bed",
+            "look": "hyperrealistic photo",
+            "cameraAngle": "cowboy shot",
+            "scene": "office",
+            "finish": "photoreal skin texture"
+          },
+          "createdAt": 1797508848424,
+          "hash": "cc2ec7e4aa69115da1710c7c2ba22b8166ff64b2786ab279147f97ef4d125f85"
+        }
+      },
+      "client_id": "16a43d23-68b5-4b6c-9f59-8f07cb35b049",
+      "create_time": 1797508848437
+    },
+    [
+      "9"
+    ]
+  ],
+  "outputs": {
+    "9": {
+      "images": [
+        {
+          "filename": "HOTPROMPTER_cc2ec7e4_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 480,
+            "height": 640
+          }
+        }
+      ]
+    }
+  },
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "b5473191-d128-48c8-9fd9-203144b928dd",
+          "timestamp": 1797508848440
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "prompt_id": "b5473191-d128-48c8-9fd9-203144b928dd",
+          "timestamp": 1797508848448
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "b5473191-d128-48c8-9fd9-203144b928dd",
+          "timestamp": 1797509059194
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "9": {
+      "node_id": "9",
+      "display_node": "9",
+      "parent_node": null,
+      "real_node_id": "9"
+    }
+  }
+}

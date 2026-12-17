@@ -1,0 +1,67 @@
+{
+  "baseline": [
+    {
+      "file": "app/components/gallery.tsx",
+      "line": 113,
+      "rule": "@next/next/no-img-element",
+      "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element"
+    },
+    {
+      "file": "app/components/gallery.tsx",
+      "line": 138,
+      "rule": "@next/next/no-img-element",
+      "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element"
+    },
+    {
+      "file": "app/components/hotprompter.tsx",
+      "line": 122,
+      "rule": "react-hooks/exhaustive-deps",
+      "message": "React Hook useEffect has missing dependencies: 'generateImage', 'onClearStack', and 'onRestoreStack'. Either include them or remove the dependency array. If 'onClearStack' changes too often, find the parent component that defines it and wrap that definition in useCallback."
+    },
+    {
+      "file": "app/components/image-job.tsx",
+      "line": 39,
+      "rule": "@next/next/no-img-element",
+      "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element"
+    },
+    {
+      "file": "app/components/job-detail.tsx",
+      "line": 14,
+      "rule": "react-hooks/exhaustive-deps",
+      "message": "React Hook useEffect has missing dependencies: 'onClose' and 'update'. Either include them or remove the dependency array. If 'onClose' changes too often, find the parent component that defines it and wrap that definition in useCallback."
+    }
+  ],
+  "current": [
+    {
+      "file": "app/components/gallery.tsx",
+      "line": 113,
+      "rule": "@next/next/no-img-element",
+      "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element"
+    },
+    {
+      "file": "app/components/gallery.tsx",
+      "line": 138,
+      "rule": "@next/next/no-img-element",
+      "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element"
+    },
+    {
+      "file": "app/components/hotprompter.tsx",
+      "line": 121,
+      "rule": "react-hooks/exhaustive-deps",
+      "message": "React Hook useEffect has missing dependencies: 'generateImage', 'onClearStack', and 'onRestoreStack'. Either include them or remove the dependency array. If 'onClearStack' changes too often, find the parent component that defines it and wrap that definition in useCallback."
+    },
+    {
+      "file": "app/components/image-job.tsx",
+      "line": 39,
+      "rule": "@next/next/no-img-element",
+      "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element"
+    },
+    {
+      "file": "app/components/job-detail.tsx",
+      "line": 14,
+      "rule": "react-hooks/exhaustive-deps",
+      "message": "React Hook useEffect has missing dependencies: 'onClose' and 'update'. Either include them or remove the dependency array. If 'onClose' changes too often, find the parent component that defines it and wrap that definition in useCallback."
+    }
+  ],
+  "introduced": []
+}

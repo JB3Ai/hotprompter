@@ -15,7 +15,7 @@ export const GENERATION_PRESETS: Record<GenerationPresetId, {
 }> = {
   draft: {
     label: "Draft",
-    steps: 12,
+    steps: 20,
     cfg: 1,
     groups: { qualityFloor: false, anatomy: false, text: false, artifacts: false },
   },

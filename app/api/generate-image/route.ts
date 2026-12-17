@@ -6,6 +6,9 @@ import { validateNegativePrompt } from "@/lib/negative";
 import { freezeJob } from "@/lib/snapshot";
 import { comboValues, selectEncoder, warnEncoderFallback, type ObjectInfo } from "@/lib/comfy-encoder";
 import { MAX_IMAGE_DIMENSION } from "@/lib/comfy-config";
+import { resolveImageSettings } from "@/lib/image-settings";
+import { PixelLimitError } from "@/lib/dimensions";
+import { validateSettings, generationSettingsSchema } from "@/lib/generation-settings";
 import { saveFrozenRecord } from "@/lib/job-records";
 import { captureProvenance } from "@/lib/provenance-server";
 import {
@@ -14,17 +17,12 @@ import {
   comfyFetch,
   firstHistoryImage,
   imageViewerUrl,
-  resolveCfg
+  assertWorkflowSettings
 } from "@/lib/comfyui";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-function normalizeDimension(value: unknown): number {
-  const numeric = Number(value);
-  if (!Number.isFinite(numeric)) return 512;
-  return Math.round(Math.min(MAX_IMAGE_DIMENSION, Math.max(256, numeric)) / 16) * 16;
-}
 
 function newSeed(): number {
   return Math.floor(Math.random() * 0x1_0000_0000);
@@ -37,10 +35,6 @@ function normalizeSeed(value: unknown): number {
   return Math.min(0xffff_ffff, Math.max(0, Math.floor(numeric)));
 }
 
-function normalizeSteps(value: unknown): number {
-  const numeric = Number(value);
-  return Number.isFinite(numeric) ? Math.min(50, Math.max(8, Math.round(numeric))) : 12;
-}
 
 function normalizeCfg(value: unknown): number {
   const numeric = Number(value);
@@ -99,6 +93,7 @@ export async function GET(req: Request) {
         missing,
         encoder,
         maxImageDimension: MAX_IMAGE_DIMENSION,
+        generationSettingsSchema: generationSettingsSchema(info),
         workflow: "Qwen Image 2.1 GGUF · CPU/RAM"
       });
     } catch {
@@ -178,24 +173,35 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "The negative prompt is too long." }, { status: 422 });
   }
 
-  const width = normalizeDimension(body.width);
-  const height = normalizeDimension(body.height);
+  let settings;
+  try { settings = resolveImageSettings(body); }
+  catch (error) {
+    if (error instanceof PixelLimitError) {
+      return NextResponse.json({ error: error.message, pixelCount: error.pixelCount, width: error.width, height: error.height }, { status: 400 });
+    }
+    return NextResponse.json({ error: error instanceof Error ? error.message : "Invalid image settings." }, { status: 422 });
+  }
+  const { width, height, steps, sampler, scheduler } = settings;
   const seed = normalizeSeed(body.seed);
-  const steps = normalizeSteps(body.steps);
   const requestedCfg = normalizeCfg(body.cfg);
-  const cfg = resolveCfg(negativeValidation.value, requestedCfg);
+  const cfg = requestedCfg;
   const clientId = randomUUID();
   let provenance;
   try { provenance = await captureProvenance(prompt, body.presetStack ?? [], sanitizeDraft(body.manualDraft ?? {}, allowExplicit)); }
   catch(error){return NextResponse.json({error:error instanceof Error ? error.message : "Invalid preset provenance."},{status:422});}
   let encoder;
+  let generationSettings;
+  let loraNames: string[] = [];
   try {
     const infoResponse = await comfyFetch("/object_info", {}, 8_000);
     if (!infoResponse.ok) throw new Error("ComfyUI model inventory is unavailable.");
-    encoder = selectEncoder(await infoResponse.json() as ObjectInfo);
+    const info = await infoResponse.json() as ObjectInfo;
+    loraNames = comboValues(info,"LoraLoaderModelOnly","lora_name");
+    generationSettings = validateSettings({...body, cfg:requestedCfg, seed:body.seed === "" || body.seed === undefined ? null : body.seed}, loraNames);
+    encoder = selectEncoder(info);
     warnEncoderFallback(encoder);
   } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : "ComfyUI encoder is unavailable." }, { status: 503 });
+    return NextResponse.json({ error: error instanceof Error ? error.message : "ComfyUI encoder is unavailable." }, { status: 400 });
   }
   const snapshot = freezeJob({
     id: randomUUID(),
@@ -206,14 +212,16 @@ export async function POST(req: Request) {
     seed,
     steps,
     cfg,
-    sampler: "euler",
-    scheduler: "simple",
+    sampler,
+    scheduler,
     denoise: 1,
+    generationSettings,
     models: { unet: COMFY_MODELS.unet, clip: encoder.filename, clipLoader: encoder.loader, vae: COMFY_MODELS.vae },
     provenance,
     draft
   });
-  const workflow = buildQwenWorkflow(snapshot);
+  const workflow = buildQwenWorkflow(snapshot, loraNames);
+  assertWorkflowSettings(workflow, snapshot, loraNames);
 
   try {
     // Persist before submission so ambiguous network failures retain the record.

@@ -1,6 +1,7 @@
+import { resolveDimensions } from "./dimensions";
 import { assertLocalAiUrl } from "./local-comfy-url";
 import type { FrozenJob } from "./snapshot";
-import { COMFY_MODELS } from "./comfy-config";
+import { COMFY_MODELS, MAX_PIXELS } from "./comfy-config";
 export { COMFY_MODELS } from "./comfy-config";
 
 export type ComfyWorkflow = Record<
@@ -42,8 +43,9 @@ export function resolveCfg(negativePrompt: string, requested: number): number {
   return 3;
 }
 
-export function buildQwenWorkflow(job: FrozenJob): ComfyWorkflow {
-  return {
+export function buildQwenWorkflow(job: FrozenJob, loraNames: string[] = []): ComfyWorkflow {
+  for(const name of job.generationSettings?.loras??[])if(!loraNames.includes(name))throw new Error(`Unknown LoRA: ${name}`);
+  const workflow: ComfyWorkflow = {
     "1": {
       class_type: "UnetLoaderGGUF",
       inputs: { unet_name: job.models?.unet ?? COMFY_MODELS.unet },
@@ -108,8 +110,8 @@ export function buildQwenWorkflow(job: FrozenJob): ComfyWorkflow {
       _meta: { title: "Sample image" }
     },
     "8": {
-      class_type: "VAEDecode",
-      inputs: { samples: ["7", 0], vae: ["3", 0] },
+      class_type: "VAEDecodeTiled",
+      inputs: { samples: ["7", 0], vae: ["3", 0], tile_size: 512, overlap: 64, temporal_size: 64, temporal_overlap: 8 },
       _meta: { title: "Decode image" }
     },
     "9": {
@@ -121,6 +123,62 @@ export function buildQwenWorkflow(job: FrozenJob): ComfyWorkflow {
       _meta: { title: "Return image to HOTPROMPTER" }
     }
   };
+  const settings = job.generationSettings;
+  let model: [string,number] = ["1",0];
+  for (const [index, name] of (settings?.loras ?? []).entries()) {
+    if (index >= 3) throw new Error("At most three LoRAs.");
+    const id = String(30+index);
+    workflow[id] = {class_type:"LoraLoaderModelOnly",inputs:{model,lora_name:name,strength_model:settings?.loraWeights[name] ?? 0.8}};
+    model = [id,0];
+  }
+  workflow["7"].inputs.model = model;
+  if (settings?.finishing) {
+    const crop = Math.round(Math.min(320,0.4*Math.min(job.width,job.height))/16)*16;
+    const x = Math.max(0,Math.min(job.width-crop,Math.round(0.42*job.width)-crop/2));
+    const y = Math.max(0,Math.min(job.height-crop,Math.round(0.40*job.height)-crop/2));
+    workflow["40"]={class_type:"ImageCrop",inputs:{image:["8",0],width:crop,height:crop,x,y}};
+    workflow["41"]={class_type:"ImageScale",inputs:{image:["40",0],upscale_method:"lanczos",width:crop*2,height:crop*2,crop:"disabled"}};
+    workflow["42"]={class_type:"VAEEncode",inputs:{pixels:["41",0],vae:["3",0]}};
+    workflow["43"]={class_type:"KSampler",inputs:{...workflow["7"].inputs,latent_image:["42",0],steps:10,denoise:0.38}};
+    workflow["44"]={class_type:"VAEDecodeTiled",inputs:{samples:["43",0],vae:["3",0],tile_size:512,overlap:64,temporal_size:64,temporal_overlap:8}};
+    workflow["45"]={class_type:"ImageScale",inputs:{image:["44",0],upscale_method:"lanczos",width:crop,height:crop,crop:"disabled"}};
+    workflow["46"]={class_type:"SolidMask",inputs:{value:1,width:crop,height:crop}};
+    workflow["47"]={class_type:"FeatherMask",inputs:{mask:["46",0],left:16,top:16,right:16,bottom:16}};
+    workflow["48"]={class_type:"ImageCompositeMasked",inputs:{destination:["8",0],source:["45",0],x,y,resize_source:false,mask:["47",0]}};
+    workflow["9"].inputs.images=["48",0];
+  }
+  return workflow;
+}
+
+export function assertWorkflowSettings(workflow: ComfyWorkflow, job: FrozenJob, loraNames: string[] = []): void {
+  if (job.width%16 || job.height%16 || job.width*job.height>MAX_PIXELS) throw new Error("Invalid workflow dimensions.");
+  const settings=job.generationSettings;
+  if(settings){
+    const dims=resolveDimensions(settings.aspectRatio,settings.longEdge);
+    if(dims.width!==job.width||dims.height!==job.height)throw new Error("Workflow dimensions mismatch.");
+    for(const [index,name] of settings.loras.entries()){
+      if(!loraNames.includes(name))throw new Error(`Unknown LoRA: ${name}`);
+      const emitted=workflow[String(30+index)];
+      if(emitted?.class_type!=="LoraLoaderModelOnly"||emitted.inputs.lora_name!==name||
+        emitted.inputs.strength_model!==(settings.loraWeights[name]??0.8)||
+        JSON.stringify(emitted.inputs.model)!==JSON.stringify([index?String(29+index):"1",0]))throw new Error("LoRA chain mismatch.");
+    }
+    if(JSON.stringify(workflow['7'].inputs.model)!==JSON.stringify([settings.loras.length?String(29+settings.loras.length):"1",0]))throw new Error("Sampler model mismatch.");
+    if(workflow['8'].inputs.tile_size!==512)throw new Error("Tiled decode mismatch.");
+    const expected=settings.finishing?'48':'8';
+    if(JSON.stringify(workflow['9'].inputs.images)!==JSON.stringify([expected,0]))throw new Error("SaveImage mismatch.");
+    if(settings.finishing){const c=workflow['40'].inputs; if(Number(c.width)%16||Number(c.x)<0||Number(c.y)<0||Number(c.x)+Number(c.width)>job.width||Number(c.y)+Number(c.height)>job.height)throw new Error("Invalid crop bounds.");}
+  }
+  const latent = workflow["5"]?.inputs;
+  const sampler = workflow["7"]?.inputs;
+  if (latent?.width !== job.width || latent?.height !== job.height ||
+      sampler?.steps !== job.steps || sampler?.sampler_name !== job.sampler ||
+      sampler?.scheduler !== job.scheduler || sampler?.seed !== job.seed ||
+      sampler?.cfg !== job.cfg || sampler?.denoise !== 1 ||
+      workflow["8"]?.class_type !== "VAEDecodeTiled" ||
+      JSON.stringify(workflow["8"]?.inputs.samples) !== '["7",0]') {
+    throw new Error("Single-pass workflow does not match the requested image settings.");
+  }
 }
 
 export function firstHistoryImage(historyEntry: unknown): ComfyImage | null {
