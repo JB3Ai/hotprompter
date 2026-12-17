@@ -65,6 +65,22 @@ assert.notEqual(job.hash,freezeJob({...input,models:{...job.models,clip:fallback
   assert(Object.isFrozen(detailed.generationSettings.loraWeights));
   assert.throws(()=>buildQwenWorkflow(detailed,[]),/one.safetensors/);
   require('../lib/comfyui.ts').assertWorkflowSettings(detailedGraph,detailed,loraNames);
+  const {resolveFinishingCrop,assertWorkflowSettings:assertFinishing}=require('../lib/comfyui.ts');
+  for(const [framing,crop,y] of [['full body',128,307],['extreme wide shot',128,307],['cowboy shot',192,224],['medium shot',192,224],['close-up',320,128],['extreme close-up',320,128],['macro detail',320,128]]){
+    const framed=freezeJob({...input,width:480,height:640,draft:{cameraAngle:framing},generationSettings});
+    const workflow=buildQwenWorkflow(framed,loraNames);
+    assert.equal(workflow['40'].inputs.width,crop);assert.equal(workflow['40'].inputs.height,crop);
+    assert.equal(workflow['40'].inputs.x,240-crop/2);assert.equal(workflow['40'].inputs.y,y);
+    assert.equal(workflow['41'].inputs.width,crop*2);
+    assert.deepEqual(workflow['48'].inputs.x,workflow['40'].inputs.x);assert.deepEqual(workflow['48'].inputs.y,y);
+    assertFinishing(workflow,framed,loraNames);
+    assert.throws(()=>assertFinishing({...workflow,'40':{...workflow['40'],inputs:{...workflow['40'].inputs,y:0}}},framed,loraNames),/crop/);
+  }
+  const smallCrop=resolveFinishingCrop(512,288,'macro detail');
+  assert.equal(smallCrop.crop,288);assert.equal(smallCrop.y,0);
+  assert.deepEqual(resolveFinishingCrop(480,640),{crop:192,x:144,y:224});
+  const fullCrop=resolveFinishingCrop(480,640,'full body');
+  assert(fullCrop.y<=350&&fullCrop.y+fullCrop.crop>350,'Known face position must be inside the full-body crop');
   const {POST}=require('../app/api/generate-image/route.ts');
   const response=await POST(new Request('http://127.0.0.1/api/generate-image',{method:'POST',body:JSON.stringify({...input,cfg:1,width:2048,height:2048,longEdge:640,aspectRatio:"1:1",sampler:"dpmpp_2m",scheduler:"beta"})}));
   assert.equal(response.status,202);const result=await response.json();

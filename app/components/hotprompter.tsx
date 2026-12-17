@@ -3,7 +3,7 @@
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import type { DashboardStatusResponse } from "@/lib/dashboard-contract";
-import { EXPLICIT_KEYS, FIELD_DEFS, emptyDraft, hasExplicitSelections, type Draft } from "@/lib/options";
+import { EXPLICIT_KEYS, FIELD_DEFS, emptyDraft, defaultDraft, randomizeDraft, hasExplicitSelections, type Draft } from "@/lib/options";
 import { GROUPS, SUBJECT_GROUP, EXPLICIT_GROUP, LOOK_GROUP, SCENE_GROUP } from "@/lib/constants";
 import { buildPrompt, resolveDraft, validatePrompt, type ValidationResult } from "@/lib/prompt";
 import { buildNegativePrompt, GENERATION_PRESETS, validateNegativePrompt, type NegativeGroups } from "@/lib/negative";
@@ -32,6 +32,7 @@ function waitForPoll(delayMs: number, signal: AbortSignal) {
 export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt, seedRequest, onDraftChange, onPromptChange, composition, lockedKeys, onToggleKey, presetStack, panelRequest, onClearStack, onRestoreStack }: { dashboardStatus: DashboardStatusResponse | null; onQueueRefresh: () => void; onShowPrompt: () => void; seedRequest?: { value: number; nonce: number } | null; onDraftChange:(draft:Draft)=>void;onPromptChange:(prompt:string)=>void;composition:{stack:LibraryPreset[];resetManual:boolean;nonce:number}|null;lockedKeys:string[];onToggleKey:(key:string)=>void;presetStack:LibraryPreset[];panelRequest:PanelRequest|null;onClearStack:()=>void;onRestoreStack:(stack:LibraryPreset[])=>void }) {
   const [explicitMode, setExplicitMode] = useState(false);
   const [draft, setDraft] = useState<Draft>(emptyDraft);
+  const initializedDraft = useRef(false);
   const basePrompt = buildPrompt(draft, { allowExplicit: explicitMode });
   const [activePrompt, setActivePrompt] = useState(basePrompt);
   const [promptSource, setPromptSource] = useState<PromptSource>("controls");
@@ -87,6 +88,12 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
   const latestJobActive = Boolean(job && !job.image && !job.error);
 
   useEffect(() => { setMounted(true); }, []);
+  useEffect(() => {
+    if (initializedDraft.current) return;
+    initializedDraft.current = true;
+    const initial = { ...emptyDraft, ...resolveDraft(randomizeDraft()), attire: defaultDraft.attire };
+    setDraft(current => Object.values(current).some(value => value.trim()) ? current : initial);
+  }, []);
   useEffect(()=>{onDraftChange(draft)},[draft,onDraftChange]);
   useEffect(()=>{onPromptChange(activePrompt)},[activePrompt,onPromptChange]);
   useEffect(()=>{
@@ -256,7 +263,8 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
     editActivePrompt(notepadText, "notepad");
   }
 
-  const fieldsForGroup=(group:string)=>FIELD_DEFS.filter(f=>(f.key==="finish"?SCENE_GROUP:f.group)===group);
+  const fieldsForGroup=(group:string)=>FIELD_DEFS.filter(f=>(f.key==="finish"?SCENE_GROUP:
+    f.key==="bodyDetail"||f.key==="expression"?LOOK_GROUP:f.group)===group);
   const eligibleForGroup=(group:string)=>fieldsForGroup(group).filter(f=>!lockedKeys.includes(f.key)&&(!f.explicit||explicitMode)&&f.options.some(v=>!NULL_VALUES.has(v)));
   function randomizeGroup(group:string){
     const fields=eligibleForGroup(group);if(!fields.length)return;
@@ -275,8 +283,10 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
       <div id={id} hidden={isCollapsed}>
       {group===EXPLICIT_GROUP&&!explicitMode&&<p className="muted small">Enable explicit content options to edit these.</p>}
       <div className="rotary-grid">{fields.map(field=><fieldset key={field.key} className="prompt-field" disabled={Boolean(field.explicit&&!explicitMode)} aria-disabled={Boolean(field.explicit&&!explicitMode)}>
-      <RotaryField id={`prompt-${field.key}`} label={field.label} value={draft[field.key]} options={field.options} onChange={value=>{manualDraftRef.current[field.key]=value;setDraft(old=>({...old,[field.key]:value}));setPromptSource("controls")}}/>
-      <button type="button" className="control-pin" aria-pressed={lockedKeys.includes(field.key)} aria-label={`Pin ${field.label}`} onClick={()=>onToggleKey(field.key)}>{lockedKeys.includes(field.key)?"Pinned":"Pin"}</button></fieldset>)}</div></div>
+      <RotaryField id={`prompt-${field.key}`} label={field.label} value={draft[field.key]} options={field.options}
+        labelAction={<button type="button" className="control-pin" aria-pressed={lockedKeys.includes(field.key)} aria-label={`Pin ${field.label}`} title={`${lockedKeys.includes(field.key)?"Unpin":"Pin"} ${field.label}`} onClick={()=>onToggleKey(field.key)}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M8 3h8l-1 7 4 4H5l4-4-1-7ZM12 14v7"/></svg></button>}
+        onChange={value=>{manualDraftRef.current[field.key]=value;setDraft(old=>({...old,[field.key]:value}));setPromptSource("controls")}}/>
+      </fieldset>)}</div></div>
     </section>;
   }
 
@@ -333,9 +343,10 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
       <div className="workbench-grid">
         <section className="panel-card stack controls-panel">
           <div><p className="eyebrow">Prompt controls</p><h2>Build with controls</h2></div>
-          <label className="check-row warn"><input type="checkbox" checked={explicitMode} onChange={(event) => { const on = event.target.checked; setExplicitMode(on); setPromptSource("controls"); if (!on) { const clean = { ...draft }; for (const key of EXPLICIT_KEYS) clean[key] = ""; setDraft(clean); } }} /><span>Enable explicit content options (18+)</span></label>
+          <label className="check-row explicit-toggle"><input type="checkbox" checked={explicitMode} onChange={(event) => { const on = event.target.checked; setExplicitMode(on); setPromptSource("controls"); if (!on) { const clean = { ...draft }; for (const key of EXPLICIT_KEYS) clean[key] = ""; setDraft(clean); } }} /><span>Explicit (18+)</span></label>
           <div className="control-groups">
-            {renderFieldGroup(SUBJECT_GROUP)}{renderFieldGroup(EXPLICIT_GROUP)}<div className="control-group-stack">{renderFieldGroup(LOOK_GROUP)}{renderFieldGroup(SCENE_GROUP)}</div>
+            <div className="control-column">{renderFieldGroup(SUBJECT_GROUP)}{renderFieldGroup(SCENE_GROUP)}</div>
+            <div className="control-column">{renderFieldGroup(EXPLICIT_GROUP)}{renderFieldGroup(LOOK_GROUP)}</div>
           </div>
         </section>
 
@@ -352,7 +363,7 @@ export function HotprompterPanel({ dashboardStatus, onQueueRefresh, onShowPrompt
             {!loraNames.length&&<p className="muted small">No installed LoRAs available.</p>}{settings.loras.map(name=><div key={name}><span>{name}</span><input aria-label={`Weight ${name}`} type="range" min={0} max={1} step={0.05} value={settings.loraWeights[name]??0.8} onChange={e=>setSettings(old=>({...old,loraWeights:{...old.loraWeights,[name]:Number(e.target.value)}}))}/><button type="button" aria-label={`Remove ${name}`} onClick={()=>setSettings(old=>({...old,loras:old.loras.filter(n=>n!==name)}))}>Remove</button></div>)}</fieldset>
             <details><summary>Model / encoder and sampling</summary><small>{comfyStatus?.workflow}</small><p>{comfyStatus?.encoder?.filename}</p><label>Sampler<select value={settings.sampler} onChange={e=>setSettings(old=>({...old,sampler:e.target.value as GenerationSettings['sampler']}))}>{IMAGE_SAMPLERS.map(v=><option key={v}>{v}</option>)}</select></label><label>Scheduler<select value={settings.scheduler} onChange={e=>setSettings(old=>({...old,scheduler:e.target.value as GenerationSettings['scheduler']}))}>{IMAGE_SCHEDULERS.map(v=><option key={v}>{v}</option>)}</select></label></details>
             <details><summary>Negative groups</summary><fieldset disabled={negativeLocked||requestedCfg<2.5}>{(["qualityFloor","anatomy","text","artifacts"] as Array<keyof NegativeGroups>).map(key=><label key={key}><input type="checkbox" checked={negativeGroups[key]} onChange={e=>updateNegativeGroup(key,e.target.checked)}/>{key}</label>)}</fieldset></details>
-            <button type="button" onClick={checkComfyUI} disabled={checkingComfy}>{checkingComfy?"Checking?":"Refresh engine"}</button><span role="status">{checkingComfy?"checking":engineError?"error":"idle"}</span>{engineError&&<span className="error-chip" role="alert">{engineError}</span>}
+            <div className="engine-status"><button type="button" onClick={checkComfyUI} disabled={checkingComfy}>{checkingComfy?"Checking…":"Refresh engine"}</button><span role="status">{checkingComfy?"checking":engineError?"error":"idle"}</span></div>{engineError&&<span className="error-chip" role="alert">{engineError}</span>}
           </section></details>
           <section className="panel-card stack-sm">
             <p className="eyebrow">Image to prompt</p><h2>Describe image</h2>

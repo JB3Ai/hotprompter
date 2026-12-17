@@ -1,0 +1,48 @@
+--- Crop rules ---
+
+lib\comfyui.ts:50:  const [centerY, requestedCrop] = tier === "full" || tier === "wide" ? [0.58, 128]
+lib\comfyui.ts:51:    : tier === "cowboy" || tier === "medium" ? [0.50, 192] : [0.45, 320];
+
+
+
+
+app\components\hotprompter.tsx:6:import { EXPLICIT_KEYS, FIELD_DEFS, emptyDraft, defaultDraft, randomizeDraft,
+hasExplicitSelections, type Draft } from "@/lib/options";
+app\components\hotprompter.tsx:35:  const initializedDraft = useRef(false);
+app\components\hotprompter.tsx:92:    if (initializedDraft.current) return;
+app\components\hotprompter.tsx:93:    initializedDraft.current = true;
+app\components\hotprompter.tsx:94:    const initial = { ...emptyDraft, ...resolveDraft(randomizeDraft()), attire:
+defaultDraft.attire };
+app\components\hotprompter.tsx:95:    setDraft(current => Object.values(current).some(value => value.trim()) ? current
+: initial);
+app\components\hotprompter.tsx:280:      <button type="button" aria-label={`Pin all ${group}`}
+aria-pressed={allPinned} onClick={()=>{for(const f of
+fields)if(lockedKeys.includes(f.key)!==!allPinned)onToggleKey(f.key)}}>Pin all</button>
+app\components\hotprompter.tsx:287:        labelAction={<button type="button" className="control-pin"
+aria-pressed={lockedKeys.includes(field.key)} aria-label={`Pin ${field.label}`}
+title={`${lockedKeys.includes(field.key)?"Unpin":"Pin"} ${field.label}`} onClick={()=>onToggleKey(field.key)}><svg
+viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7"
+aria-hidden="true"><path d="M8 3h8l-1 7 4 4H5l4-4-1-7ZM12 14v7"/></svg></button>}
+
+
+
+
+app\components\rotary-field.tsx:13:    <div className="field-label-row"><label
+htmlFor={id}>{label}</label>{labelAction}</div>
+
+
+
+
+app\globals.css:3:html,body { max-width:100vw; overflow-x:clip; background:linear-gradient(180deg,#0d1015 0%,#121723
+100%); color:var(--text); font:14px/1.45 Inter,Segoe UI,system-ui,sans-serif; }
+app\globals.css:245:/* Balanced stacks: Subject + Scene beside Explicit + Look, in DOM focus order. */
+app\globals.css:249:.config-column { position:sticky;top:var(--header-h);align-self:start;max-height:calc(100dvh -
+var(--header-h) - 100px);overflow-y:auto;scrollbar-gutter:stable; }
+app\globals.css:257:.field-label-row {
+display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0; }
+app\globals.css:258:.field-label-row label { color:var(--muted);font-size:12px; }
+app\globals.css:259:.field-label-row .control-pin {
+display:grid;place-items:center;width:28px;height:28px;min-height:28px;min-width:28px;padding:0;border:1px solid
+transparent;border-radius:4px; }
+app\globals.css:260:.field-label-row .control-pin:hover,.field-label-row .control-pin[aria-pressed=true] {
+border-color:var(--line);background:var(--panel2); }

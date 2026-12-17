@@ -1,8 +1,8 @@
 "use client";
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 
-export function RotaryField({ id, label, value, options, onChange }: {
-  id: string; label: string; value: string; options: readonly string[]; onChange: (value: string) => void;
+export function RotaryField({ id, label, labelAction, value, options, onChange }: {
+  id: string; label: string; labelAction?: ReactNode; value: string; options: readonly string[]; onChange: (value: string) => void;
 }) {
   const values = ["", ...options];
   const index = Math.max(0, values.indexOf(value));
@@ -10,7 +10,7 @@ export function RotaryField({ id, label, value, options, onChange }: {
   const suppressClick = useRef(false);
   const select = (next: number) => onChange(values[Math.max(0, Math.min(values.length - 1, next))]);
   return <div className="field-row rotary-field">
-    <label htmlFor={id}>{label}</label>
+    <div className="field-label-row"><label htmlFor={id}>{label}</label>{labelAction}</div>
     <div className="rotary-control">
       <button type="button" className="rotary-knob" aria-label={`Adjust ${label}: ${value || "not selected"}`}
         title="Click for next option. Drag up/down or use arrow keys. Home clears; End selects last."

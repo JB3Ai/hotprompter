@@ -2,6 +2,7 @@ import { resolveDimensions } from "./dimensions";
 import { assertLocalAiUrl } from "./local-comfy-url";
 import type { FrozenJob } from "./snapshot";
 import { COMFY_MODELS, MAX_PIXELS } from "./comfy-config";
+import { FRAMING_TIER } from "./prompt-rules";
 export { COMFY_MODELS } from "./comfy-config";
 
 export type ComfyWorkflow = Record<
@@ -41,6 +42,17 @@ export function resolveCfg(negativePrompt: string, requested: number): number {
   if (!negativePrompt.trim()) return 1;
   if (requested >= MIN_CFG_WITH_NEGATIVE) return requested;
   return 3;
+}
+
+/** Framing-based hint, not face detection. Keep the crop within the decoded canvas. */
+export function resolveFinishingCrop(width: number, height: number, cameraAngle = "") {
+  const tier = FRAMING_TIER[cameraAngle] ?? "medium";
+  const [centerY, requestedCrop] = tier === "full" || tier === "wide" ? [0.58, 128]
+    : tier === "cowboy" || tier === "medium" ? [0.50, 192] : [0.45, 320];
+  const crop = Math.min(Math.round(requestedCrop / 16) * 16, Math.floor(Math.min(width, height) / 16) * 16);
+  const x = Math.max(0, Math.min(width - crop, Math.round(0.5 * width) - crop / 2));
+  const y = Math.max(0, Math.min(height - crop, Math.round(centerY * height) - crop / 2));
+  return { crop, x, y };
 }
 
 export function buildQwenWorkflow(job: FrozenJob, loraNames: string[] = []): ComfyWorkflow {
@@ -133,9 +145,7 @@ export function buildQwenWorkflow(job: FrozenJob, loraNames: string[] = []): Com
   }
   workflow["7"].inputs.model = model;
   if (settings?.finishing) {
-    const crop = Math.round(Math.min(320,0.4*Math.min(job.width,job.height))/16)*16;
-    const x = Math.max(0,Math.min(job.width-crop,Math.round(0.42*job.width)-crop/2));
-    const y = Math.max(0,Math.min(job.height-crop,Math.round(0.40*job.height)-crop/2));
+    const { crop, x, y } = resolveFinishingCrop(job.width, job.height, job.draft?.cameraAngle);
     workflow["40"]={class_type:"ImageCrop",inputs:{image:["8",0],width:crop,height:crop,x,y}};
     workflow["41"]={class_type:"ImageScale",inputs:{image:["40",0],upscale_method:"lanczos",width:crop*2,height:crop*2,crop:"disabled"}};
     workflow["42"]={class_type:"VAEEncode",inputs:{pixels:["41",0],vae:["3",0]}};
@@ -167,7 +177,13 @@ export function assertWorkflowSettings(workflow: ComfyWorkflow, job: FrozenJob, 
     if(workflow['8'].inputs.tile_size!==512)throw new Error("Tiled decode mismatch.");
     const expected=settings.finishing?'48':'8';
     if(JSON.stringify(workflow['9'].inputs.images)!==JSON.stringify([expected,0]))throw new Error("SaveImage mismatch.");
-    if(settings.finishing){const c=workflow['40'].inputs; if(Number(c.width)%16||Number(c.x)<0||Number(c.y)<0||Number(c.x)+Number(c.width)>job.width||Number(c.y)+Number(c.height)>job.height)throw new Error("Invalid crop bounds.");}
+    if(settings.finishing){
+      const c=workflow['40'].inputs;
+      const expectedCrop=resolveFinishingCrop(job.width,job.height,job.draft?.cameraAngle);
+      if(c.width!==expectedCrop.crop||c.height!==expectedCrop.crop||c.x!==expectedCrop.x||c.y!==expectedCrop.y||
+        Number(c.width)%16||Number(c.x)<0||Number(c.y)<0||Number(c.x)+Number(c.width)>job.width||Number(c.y)+Number(c.height)>job.height)
+        throw new Error("Invalid crop bounds.");
+    }
   }
   const latent = workflow["5"]?.inputs;
   const sampler = workflow["7"]?.inputs;

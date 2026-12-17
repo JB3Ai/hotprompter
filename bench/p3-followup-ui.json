@@ -1,0 +1,146 @@
+{
+  "errors": [],
+  "initialDraft": {
+    "provider-model": "gemma-4-e2b-uncensored-hauhaucs-aggressive-q4_k_p",
+    "persona": "androgynous person",
+    "fantasyRace": "alien",
+    "age": "55",
+    "heritage": "Pakistani",
+    "body": "tall and statuesque",
+    "hairColor": "auburn",
+    "hairLength": "mid-back length",
+    "hairStyle": "",
+    "eyeColor": "",
+    "theme": "",
+    "scene": "art loft",
+    "finish": "",
+    "breastSize": "small breasts",
+    "buttSize": "firm butt",
+    "attire": "completely naked",
+    "adultAction": "facial",
+    "genitalDetail": "",
+    "fluids": "",
+    "bodyDetail": "",
+    "expression": "adventurous",
+    "look": "pixel art",
+    "cameraAngle": "mirror reflection"
+  },
+  "pinCount": 22,
+  "pinLabelAlignment": [
+    0.0078125,
+    0.0078125,
+    0.0078125,
+    0.0078125,
+    0.0078125,
+    0.0078125,
+    0.0078125,
+    0.0078125,
+    0.0078125,
+    0.0078125,
+    0.0078125,
+    0.0078125,
+    0.0078125,
+    0.0078125,
+    0.0078125,
+    0.0078125,
+    0.0078125,
+    0.0078125,
+    0.0078125,
+    0.0078125,
+    0.0078125,
+    0.0078125
+  ],
+  "displayGroups": [
+    {
+      "name": "Subject",
+      "fields": 9
+    },
+    {
+      "name": "Scene & Theme",
+      "fields": 3
+    },
+    {
+      "name": "Explicit (18+)",
+      "fields": 6
+    },
+    {
+      "name": "Look & Camera",
+      "fields": 4
+    }
+  ],
+  "otherGroupDicePreserveSubject": true,
+  "ancestors": [
+    {
+      "tag": "DIV",
+      "className": "workbench-grid",
+      "overflowX": "visible",
+      "overflowY": "visible"
+    },
+    {
+      "tag": "DIV",
+      "className": "prompt-workspace",
+      "overflowX": "visible",
+      "overflowY": "visible"
+    },
+    {
+      "tag": "SECTION",
+      "className": "tab-panel",
+      "overflowX": "visible",
+      "overflowY": "visible"
+    },
+    {
+      "tag": "MAIN",
+      "className": "app-shell",
+      "overflowX": "visible",
+      "overflowY": "visible"
+    },
+    {
+      "tag": "BODY",
+      "className": "",
+      "overflowX": "clip",
+      "overflowY": "visible"
+    },
+    {
+      "tag": "HTML",
+      "className": "",
+      "overflowX": "clip",
+      "overflowY": "visible"
+    }
+  ],
+  "stickyBefore": 140,
+  "stickyAfter": 140,
+  "columns": 2,
+  "groupBounds": [
+    {
+      "name": "Subject",
+      "x": 41,
+      "y": 68.796875,
+      "width": 525,
+      "height": 1108
+    },
+    {
+      "name": "Scene & Theme",
+      "x": 41,
+      "y": 1188.796875,
+      "width": 525,
+      "height": 412
+    },
+    {
+      "name": "Explicit (18+)",
+      "x": 578,
+      "y": 68.796875,
+      "width": 525,
+      "height": 777.390625
+    },
+    {
+      "name": "Look & Camera",
+      "x": 578,
+      "y": 858.1875,
+      "width": 525,
+      "height": 528
+    }
+  ],
+  "engineSameRow": true,
+  "screenshot": "bench/p3-followup-controls.png",
+  "status": "passed"
+}
